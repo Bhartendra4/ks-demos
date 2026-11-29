@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brudairs Bakery — Main Street, Charleville, Co. Cork</title>
+<meta name="description" content="Brudairs Bakery, Main Street, Charleville, Co. Cork: handcrafted celebration cakes, party buns, cream buns, tarts, Danishes, crusty breads and soda breads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf6ee;--paper:#fffdf9;--crust:#8a4b22;--crust-d:#5e3114;--ink:#2b211a;--muted:#6f6158;--line:#eadfce;--green:#2f6b4f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.ribbon{background:var(--ink);color:#f3e9dc;font-size:.8rem;text-align:center;padding:.45rem 1rem}
+.ribbon a{color:#f6c58f;text-decoration:none}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(251,246,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:1.3rem;color:var(--crust-d);text-decoration:none}
+.nav nav{display:flex;gap:1.2rem;font-size:.92rem}
+.nav nav a{text-decoration:none;color:var(--muted)}
+.nav nav a:hover{color:var(--crust)}
+@media(max-width:640px){.nav nav{display:none}}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,18,10,.15) 0%,rgba(30,18,10,.75) 100%)}
+.hero .txt{position:relative;z-index:1;max-width:1100px;margin:0 auto;width:100%;padding:3rem 1rem 3.5rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;opacity:.9}
+.hero h1{font-family:Fraunces,serif;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;margin:.4rem 0 .8rem}
+.hero p{max-width:34rem;font-size:1.08rem;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.25rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:#f6c58f;color:var(--ink)}
+.btn.o{border:1.5px solid rgba(255,255,255,.8);color:#fff}
+.btn.d{background:var(--crust);color:#fff}
+.btn.l{border:1.5px solid var(--crust);color:var(--crust)}
+section{padding:4.5rem 1rem}
+.wrap{max-width:1100px;margin:auto}
+h2{font-family:Fraunces,serif;font-size:clamp(1.8rem,4vw,2.5rem);color:var(--crust-d);line-height:1.15}
+.lead{color:var(--muted);max-width:40rem;margin-top:.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2.2rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(94,49,20,.07)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .b{padding:1.2rem 1.3rem 1.4rem}
+.card h3{font-family:Fraunces,serif;font-size:1.3rem;margin-bottom:.35rem}
+.card p{color:var(--muted);font-size:.95rem}
+.card ul{margin:.7rem 0 0 1.1rem;color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;margin-top:.8rem;font-size:.8rem;color:var(--green);font-weight:600}
+.about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.feat{display:grid;gap:.9rem;margin-top:1.5rem}
+.feat div{display:flex;gap:.8rem;align-items:flex-start}
+.feat span{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:#f3e3cf;display:grid;place-items:center;color:var(--crust)}
+.order{background:var(--crust-d);color:#fbeee0;border-radius:22px;padding:2rem}
+.order h3{font-family:Fraunces,serif;font-size:1.6rem;color:#fff}
+.order p{opacity:.9;margin:.5rem 0 1.2rem}
+.order ol{margin-left:1.2rem;display:grid;gap:.4rem;font-size:.95rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2rem}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+.box h3{font-family:Fraunces,serif;font-size:1.2rem;margin-bottom:.6rem;color:var(--crust-d)}
+.box p,.box li{color:var(--muted);font-size:.95rem}
+.map{border:0;width:100%;height:320px;border-radius:18px;margin-top:1.4rem;filter:saturate(.85)}
+.contact{text-align:center}
+.contact .btns{justify-content:center}
+footer{background:var(--ink);color:#cdbfb2;font-size:.82rem;padding:2rem 1rem;text-align:center}
+footer .wrap>*+*{margin-top:.6rem}
+footer a{color:#f6c58f}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--crust);color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by <a href="https://www.ksdigitalstudio.in" target="_blank" rel="noopener">KS Digital Studio</a> — for Brudairs Bakery</div>
+
+<header class="nav"><div class="in">
+  <a class="brand" href="#top">Brudairs Bakery</a>
+  <nav><a href="#bakes">Our Bakes</a><a href="#order">Cake Orders</a><a href="#visit">Visit</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <img src="img/hero.jpg" alt="Freshly baked crusty loaves on a wooden board" fetchpriority="high">
+  <div class="txt">
+    <div class="eyebrow">Main Street · Charleville · Co. Cork</div>
+    <h1>Brudairs Bakery</h1>
+    <p>Handcrafted celebration cakes, sweet treats and crusty breads, baked fresh in the heart of Charleville.</p>
+    <div class="btns">
+      <a class="btn p" href="tel:+3536381547">📞 Call +353 63 81547</a>
+      <a class="btn o" href="mailto:brudairsbakery@live.ie?subject=Cake%20order%20enquiry">✉ Email us</a>
+    </div>
+  </div>
+</section>
+
+<section id="bakes">
+  <div class="wrap">
+    <h2>Fresh from our ovens</h2>
+    <p class="lead">From your morning loaf to the cake at the centre of the party, everything here is made by hand.</p>
+    <div class="cards">
+      <article class="card reveal"><img src="img/cakes.jpg" alt="Layered fresh cream cake with strawberries" loading="lazy"><div class="b">
+        <h3>Celebration Cakes</h3><p>Birthday cakes, photo cakes, novelty cakes and fresh cream cakes made to order for every occasion.</p>
+        <ul><li>Birthday &amp; novelty cakes</li><li>Photo cakes</li><li>Fresh cream &amp; buttercream</li></ul>
+        <span class="tag">Price on request</span></div></article>
+      <article class="card reveal"><img src="img/pastries.jpg" alt="Glazed Danish pastries" loading="lazy"><div class="b">
+        <h3>Buns, Tarts &amp; Danishes</h3><p>Party buns, fresh cream and buttercream buns, tarts and Danishes. Treats for the tea break or for a crowd.</p>
+        <ul><li>Party buns</li><li>Cream &amp; buttercream buns</li><li>Tarts &amp; Danishes</li></ul>
+        <span class="tag">Price on request</span></div></article>
+      <article class="card reveal"><img src="img/bread.jpg" alt="Traditional Irish soda bread with a cross cut" loading="lazy"><div class="b">
+        <h3>Crusty &amp; Soda Breads</h3><p>A daily selection of crusty breads and traditional soda breads, the way a proper Irish bakery should.</p>
+        <ul><li>Crusty loaves</li><li>Brown &amp; white soda bread</li></ul>
+        <span class="tag">Price on request</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="order">
+  <div class="wrap two">
+    <div class="reveal">
+      <h2>A Main Street bakery, made for celebrations</h2>
+      <p class="lead">Whether it's a first birthday, a christening, a communion or just a Friday treat for the office, we'll bake something that fits the day.</p>
+      <div class="feat">
+        <div><span>🎂</span><p><strong>Custom cakes</strong><br>Tell us the occasion, the size and the theme, and we'll take it from there.</p></div>
+        <div><span>🧁</span><p><strong>Party buns by the tray</strong><br>Ideal for kids' parties, school events and get-togethers.</p></div>
+        <div><span>🥖</span><p><strong>Baked fresh</strong><br>Crusty and soda breads, ready for the table.</p></div>
+      </div>
+    </div>
+    <div class="order reveal">
+      <h3>Ordering a cake?</h3>
+      <p>Getting in touch early helps, especially for weekends and big occasions.</p>
+      <ol>
+        <li>Call or email us with the date and occasion</li>
+        <li>Choose size, flavour and design</li>
+        <li>Collect from our shop on Main Street</li>
+      </ol>
+      <div class="btns">
+        <a class="btn p" href="mailto:brudairsbakery@live.ie?subject=Cake%20order%20enquiry">Email a cake enquiry</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <h2>Visit the shop</h2>
+    <div class="info">
+      <div class="box reveal"><h3>📍 Find us</h3><p>Brudairs Bakery<br>Main Street, Rathgoggan Middle<br>Charleville, Co. Cork, Ireland</p></div>
+      <div class="box reveal"><h3>🕘 Opening hours</h3><p>Please call ahead for today's opening hours.<br><em>(Your real hours will go here.)</em></p></div>
+      <div class="box reveal"><h3>☎ Get in touch</h3><p>Phone: <a href="tel:+3536381547">+353 63 81547</a><br>Email: <a href="mailto:brudairsbakery@live.ie">brudairsbakery@live.ie</a></p></div>
+    </div>
+    <iframe class="map" loading="lazy" title="Map of Main Street, Charleville" src="https://www.google.com/maps?q=Main+Street,+Charleville,+Co.+Cork,+Ireland&output=embed"></iframe>
+  </div>
+</section>
+
+<section class="contact about" id="contact">
+  <div class="wrap">
+    <h2>Let's bake something for you</h2>
+    <p class="lead" style="margin-inline:auto">Call the shop or send us an email with your order or question. We'll get back to you as soon as we can.</p>
+    <div class="btns">
+      <a class="btn d" href="tel:+3536381547">📞 Call the bakery</a>
+      <a class="btn l" href="mailto:brudairsbakery@live.ie">✉ brudairsbakery@live.ie</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="y"></span> Brudairs Bakery · Main Street, Charleville, Co. Cork</p>
+    <p>Sample photos: Loaves by Editor B (CC BY 2.0) · Strawberry Cream Cake by kimberlykv (CC BY 2.0) · Danish Pastry by Hammer51012 (CC BY-SA 2.0) · Irish Soda Bread - Mmmmm! by TheLizardQueen (CC BY 2.0). Real photos of your business will replace these.</p>
+    <p>Demo website designed by <a href="https://www.ksdigitalstudio.in" target="_blank" rel="noopener">KS Digital Studio</a></p>
+  </div>
+</footer>
+
+<a class="fab" href="tel:+3536381547" aria-label="Call Brudairs Bakery">📞</a>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('on')),1500);
+</script>
+</body>
+</html>
