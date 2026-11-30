@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Purdy Lodge | Family-Run Hotel, Bar &amp; Grill and Café near Bamburgh, Northumberland</title>
+<meta name="description" content="Purdy Lodge is a family-run hotel at Adderstone Services, Belford, just off the A1 – en-suite rooms, a bar &amp; grill restaurant, a 24-hour café and holiday cottages close to Bamburgh, Seahouses and Holy Island.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2a27;--muted:#5d6b66;--bg:#fbf8f3;--card:#fff;--line:#e7e0d4;--accent:#2f5d50;--accent2:#b9783f;--soft:#eef3ef}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.ribbon{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:600;text-decoration:none;color:var(--accent)}
+.logo small{display:block;font-family:Inter;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-top:-2px}
+.links{display:flex;gap:24px;align-items:center}
+.links a{text-decoration:none;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#244a40}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-ghost{border-color:#fff;color:#fff}
+.links .btn{color:#fff;padding:9px 18px}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+.hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;color:#fff;background:#2b3a35 url(img/hero.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.25) 40%,rgba(10,20,18,.78) 100%)}
+.hero .wrap{position:relative;padding-bottom:70px;padding-top:120px}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.9}
+.hero h1{font-size:clamp(34px,6vw,62px);margin:12px 0 16px;max-width:780px}
+.hero p{font-size:clamp(16px,2vw,19px);max-width:620px;opacity:.95}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{background:var(--card);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.fact{padding:22px 18px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-size:15px}
+.fact span{font-size:14px;color:var(--muted)}
+section{padding:84px 0}
+.head{max-width:680px;margin-bottom:40px}
+.head h2{font-size:clamp(28px,4vw,40px);margin:8px 0 12px}
+.head p{color:var(--muted)}
+.eyebrow.dark{color:var(--accent2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .body{padding:22px 22px 26px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:12px;background:var(--soft);color:var(--accent);padding:5px 10px;border-radius:999px;font-weight:500}
+.rooms{background:var(--soft)}
+.roomgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.room{background:#fff;border-radius:14px;padding:20px;border:1px solid var(--line)}
+.room h3{font-size:18px;margin-bottom:6px}
+.room p{font-size:14px;color:var(--muted)}
+.inc{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;color:var(--ink);font-size:15px}
+.inc span:before{content:"✓";color:var(--accent);font-weight:700;margin-right:8px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.why div{padding:24px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.why .ic{font-size:26px;margin-bottom:10px}
+.why h3{font-size:18px;margin-bottom:6px}
+.why p{font-size:14px;color:var(--muted)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.split img{border-radius:20px;aspect-ratio:4/3;object-fit:cover}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.places div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:500;font-size:15px}
+.enquire{background:var(--ink);color:#fff}
+.enquire .head p{color:#c9d3cf}
+.formwrap{display:grid;grid-template-columns:1fr 1.3fr;gap:40px}
+.contact-list{display:flex;flex-direction:column;gap:14px}
+.contact-list a,.contact-list div{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.06);text-decoration:none}
+.contact-list small{display:block;color:#aab8b3;font-size:13px}
+form{background:#fff;color:var(--ink);border-radius:20px;padding:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fdfcfa;margin-bottom:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.ok{display:none;background:var(--soft);color:var(--accent);padding:14px;border-radius:10px;margin-top:12px;font-size:14px}
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.map iframe{width:100%;height:360px;border:0;display:block}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.faq summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:"+";color:var(--accent);font-size:20px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin-top:10px;color:var(--muted);font-size:15px}
+footer{background:#141c1a;color:#aab8b3;padding:48px 0 90px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:28px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+footer a{color:#d6dfdb;text-decoration:none}
+.credits{border-top:1px solid #26312e;padding-top:18px;font-size:12px;line-height:1.7}
+.credits a{text-decoration:underline}
+.sticky{position:fixed;bottom:0;left:0;right:0;display:none;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px;gap:8px}
+.sticky a{flex:1;text-align:center;padding:12px 6px;border-radius:12px;font-weight:600;font-size:14px;text-decoration:none}
+@media(max-width:960px){
+ .cards{grid-template-columns:1fr 1fr}.roomgrid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:1fr 1fr}
+ .split,.formwrap{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr 1fr}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:760px){
+ .links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);flex-direction:column;padding:18px;border-bottom:1px solid var(--line);gap:16px}
+ .links.open{display:flex}.burger{display:block}
+ .cards,.why{grid-template-columns:1fr}.row{grid-template-columns:1fr}
+ section{padding:60px 0}.hero{min-height:74vh}.sticky{display:flex}
+ footer .cols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for Purdy Lodge</div>
+<header>
+ <div class="wrap nav">
+  <a href="#top" class="logo">Purdy Lodge<small>Belford · Northumberland</small></a>
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+  <nav class="links">
+   <a href="#stay">Stay &amp; Eat</a>
+   <a href="#rooms">Rooms</a>
+   <a href="#area">The Area</a>
+   <a href="#faq">FAQ</a>
+   <a href="#enquire" class="btn btn-primary">Enquire</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <div class="wrap">
+  <div class="eyebrow">Family-run hotel · Just off the A1</div>
+  <h1>Your Northumberland base, minutes from Bamburgh and the coast</h1>
+  <p>Comfortable en-suite rooms, a bar &amp; grill restaurant serving local produce, a café that never closes and holiday cottages nearby — all at Adderstone Services, Belford.</p>
+  <div class="cta">
+   <a href="#enquire" class="btn btn-light">Check availability</a>
+   <a href="tel:+441668213000" class="btn btn-ghost">Call 01668 213000</a>
+  </div>
+ </div>
+</section>
+
+<div class="facts">
+ <div class="wrap">
+  <div class="fact"><b>En-suite rooms</b><span>Doubles, twins &amp; family rooms</span></div>
+  <div class="fact"><b>Bar &amp; Grill</b><span>Serving 12–9pm every day</span></div>
+  <div class="fact"><b>Cafe One</b><span>Open 24 hours, 7 days</span></div>
+  <div class="fact"><b>EV charging</b><span>Tesla charging points on site</span></div>
+ </div>
+</div>
+
+<section id="stay">
+ <div class="wrap">
+  <div class="head">
+   <div class="eyebrow dark">Everything in one place</div>
+   <h2>Stay, dine and explore</h2>
+   <p>Whether you are breaking a long journey north or planning a few days on the Northumberland coast, Purdy Lodge has you covered from morning to night.</p>
+  </div>
+  <div class="cards">
+   <article class="card">
+    <img src="img/rooms.jpg" alt="Sample hotel bedroom" loading="lazy">
+    <div class="body">
+     <h3>Hotel Rooms</h3>
+     <p>Cosy en-suite rooms with tea and coffee making facilities and views over open fields — ideal for solo business trips, couples or the whole family.</p>
+     <div class="tags"><span class="tag">En-suite</span><span class="tag">Family rooms</span><span class="tag">Field views</span></div>
+    </div>
+   </article>
+   <article class="card">
+    <img src="img/dining.jpg" alt="Sample cooked breakfast" loading="lazy">
+    <div class="body">
+     <h3>Bar &amp; Grill and Cafe One</h3>
+     <p>Freshly prepared meals using local ingredients in the bar &amp; grill (12–9pm daily), plus a 24-hour café for breakfasts, main meals, burgers and light bites — eat in or take away.</p>
+     <div class="tags"><span class="tag">Residents &amp; visitors</span><span class="tag">Takeaway</span><span class="tag">Coach parties welcome</span></div>
+    </div>
+   </article>
+   <article class="card">
+    <img src="img/area.jpg" alt="Sample Northumberland beach" loading="lazy">
+    <div class="body">
+     <h3>Warenford Cottages</h3>
+     <p>Prefer your own space? Our sister business, Warenford Cottages, offers country cottages less than a mile away — perfect for a longer break in Northumberland.</p>
+     <div class="tags"><span class="tag">Self-catering</span><span class="tag">Under a mile away</span></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="rooms" class="rooms">
+ <div class="wrap">
+  <div class="head">
+   <div class="eyebrow dark">Rooms</div>
+   <h2>A room for every kind of trip</h2>
+   <p>Choose the room that suits you and send an enquiry below — we'll confirm availability and the best direct rate.</p>
+  </div>
+  <div class="roomgrid">
+   <div class="room"><h3>Double</h3><p>For couples or solo travellers.</p></div>
+   <div class="room"><h3>King Size</h3><p>Extra space to unwind.</p></div>
+   <div class="room"><h3>Twin</h3><p>Two single beds — great for friends or colleagues.</p></div>
+   <div class="room"><h3>Family for 3</h3><p>Room for a small family.</p></div>
+   <div class="room"><h3>Family for 4</h3><p>Space for the whole family.</p></div>
+  </div>
+  <div class="inc"><span>All rooms en-suite</span><span>Tea &amp; coffee facilities</span><span>Views over open fields</span><span>EV charging on site</span></div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="head">
+   <div class="eyebrow dark">Why guests choose us</div>
+   <h2>Easy to find, easy to love</h2>
+  </div>
+  <div class="why">
+   <div><div class="ic">🛣️</div><h3>Right on the A1</h3><p>At the junction of the A1 and B1341 — no detours, perfect for breaking a long journey.</p></div>
+   <div><div class="ic">🏰</div><h3>Close to the coast</h3><p>Direct access to Bamburgh, Seahouses, Alnwick, Berwick and Holy Island.</p></div>
+   <div><div class="ic">🍽️</div><h3>Food any time</h3><p>A bar &amp; grill for evening meals and a café open around the clock.</p></div>
+   <div><div class="ic">👪</div><h3>Family-run</h3><p>Warm Northumbrian hospitality from a family who know the area well.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="area" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+ <div class="wrap split">
+  <div>
+   <div class="eyebrow dark">The Area</div>
+   <h2 style="font-size:clamp(28px,4vw,40px);margin:8px 0 12px">An area of outstanding natural beauty on your doorstep</h2>
+   <p style="color:var(--muted)">Castles, golden beaches and island causeways — North Northumberland is made for exploring, and Purdy Lodge puts it all within easy reach.</p>
+   <div class="places">
+    <div>🏰 Bamburgh</div><div>⚓ Seahouses</div><div>🏯 Alnwick</div><div>🌉 Berwick-upon-Tweed</div><div>🏝️ Holy Island of Lindisfarne</div><div>⛳ Leisure activities</div>
+   </div>
+  </div>
+  <img src="img/hero.jpg" alt="Sample view of Bamburgh Castle" loading="lazy">
+ </div>
+</section>
+
+<section id="enquire" class="enquire">
+ <div class="wrap">
+  <div class="head">
+   <div class="eyebrow" style="color:#e0b78f">Enquiries &amp; bookings</div>
+   <h2>Send us an enquiry</h2>
+   <p>Tell us your dates or your group size and we'll get back to you. For the best rates, always book direct.</p>
+  </div>
+  <div class="formwrap">
+   <div class="contact-list">
+    <a href="tel:+441668213000"><span>📞</span><span><small>Call reception</small>01668 213000</span></a>
+    <a href="mailto:reception@purdylodge.co.uk"><span>✉️</span><span><small>Email</small>reception@purdylodge.co.uk</span></a>
+    <div><span>📍</span><span><small>Find us</small>Adderstone Services, Belford, Northumberland NE70 7JU</span></div>
+   </div>
+   <form id="f" novalidate>
+    <div class="tabs" role="tablist">
+     <button type="button" class="on" data-t="Room booking">Room</button>
+     <button type="button" data-t="Table booking">Table</button>
+     <button type="button" data-t="Group / coach party">Group / coach</button>
+     <button type="button" data-t="Cottage enquiry">Cottage</button>
+    </div>
+    <input type="hidden" id="type" value="Room booking">
+    <div class="row">
+     <div><label for="n">Name</label><input id="n" required placeholder="Your name"></div>
+     <div><label for="p">Phone</label><input id="p" type="tel" placeholder="Phone number"></div>
+    </div>
+    <label for="e">Email</label><input id="e" type="email" required placeholder="you@example.com">
+    <div class="row">
+     <div><label for="d1">Arrival / date</label><input id="d1" type="date"></div>
+     <div><label for="g">Guests</label><select id="g"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option><option>Group (10+)</option></select></div>
+    </div>
+    <label for="m">Message</label><textarea id="m" rows="3" placeholder="Room type, number of nights, any requests…"></textarea>
+    <button class="btn btn-primary" type="submit" style="width:100%">Send enquiry</button>
+    <div class="ok" id="ok">Thanks! This is a demo form — on the live site your enquiry would go straight to reception.</div>
+    <p class="note">Demo only: this form does not send anything.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="head"><div class="eyebrow dark">Location</div><h2>Easy to find, just off the A1</h2><p>Close to the junction of the A1 &amp; B1341 at Adderstone Services, Belford, NE70 7JU.</p></div>
+  <div class="map"><iframe title="Map to Purdy Lodge" loading="lazy" src="https://www.google.com/maps?q=Purdy+Lodge,+Adderstone+Services,+Belford+NE70+7JU&output=embed"></iframe></div>
+ </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+ <div class="wrap" style="max-width:820px">
+  <div class="head"><div class="eyebrow dark">FAQ</div><h2>Good to know</h2></div>
+  <div class="faq">
+   <details><summary>Are all rooms en-suite?</summary><p>Yes — every room is en-suite with tea and coffee making facilities.</p></details>
+   <details><summary>What types of room do you have?</summary><p>Double, king size, twin and family rooms for three or four guests.</p></details>
+   <details><summary>Can non-residents eat in the restaurant?</summary><p>Yes. The bar &amp; grill serves 12–9pm every day and is open to residents and anyone passing by. To book a table, call or email us.</p></details>
+   <details><summary>When is the café open?</summary><p>Cafe One is open 24 hours a day, 7 days a week, and all food can be eaten in or taken away.</p></details>
+   <details><summary>Do you welcome coach parties and groups?</summary><p>Yes, coach parties and large groups are welcome — send a group enquiry above.</p></details>
+   <details><summary>Can I charge an electric car?</summary><p>Yes, we have Tesla vehicle charging points on site.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><b>Purdy Lodge</b>Family-run hotel, bar &amp; grill and café<br>Adderstone Services, Belford, Northumberland NE70 7JU</div>
+   <div><b>Contact</b><a href="tel:+441668213000">01668 213000</a><br><a href="mailto:reception@purdylodge.co.uk">reception@purdylodge.co.uk</a></div>
+   <div><b>Explore</b><a href="#stay">Stay &amp; Eat</a><br><a href="#rooms">Rooms</a><br><a href="#area">The Area</a></div>
+  </div>
+  <div class="credits">Sample photos: “Bamburgh Castle” by alexbrn (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>), “Hotel Bedroom” by terren in Virginia (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>), “Full English Breakfast” by garryknight (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>), “Northumberland Coast Walk” by Effervescing Elephant (<a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a>), via Flickr. Real photos of your business will replace these.<br>Demo design by KS Digital Studio · ksdigitalstudio.in</div>
+ </div>
+</footer>
+
+<div class="sticky">
+ <a href="tel:+441668213000" style="background:var(--soft);color:var(--accent)">📞 Call</a>
+ <a href="mailto:reception@purdylodge.co.uk" style="background:var(--soft);color:var(--accent)">✉️ Email</a>
+ <a href="#enquire" style="background:var(--accent);color:#fff">Enquire</a>
+</div>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('type').value=b.dataset.t;});});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.links').classList.remove('open')})});
+</script>
+</body>
+</html>
