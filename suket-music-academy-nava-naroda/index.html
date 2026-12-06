@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Suket Music Academy — Guitar, Keyboard, Tabla &amp; Singing Classes in Nava Naroda, Ahmedabad</title>
+<meta name="description" content="Suket Music Academy, Nava Naroda, Ahmedabad — guitar, keyboard, tabla and singing classes for beginners and experienced learners.">
+<style>
+:root{--ink:#1b1712;--muted:#6b6259;--paper:#fbf7f1;--card:#fff;--gold:#c08a2e;--gold-d:#9a6b1c;--deep:#231a12;--line:#eadfce;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.ribbon{background:var(--deep);color:#e9dcc6;font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.ribbon b{color:#f3c77a;font-weight:600}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;text-decoration:none;letter-spacing:.01em}
+.brand span{color:var(--gold)}
+.nav ul{display:flex;gap:22px;list-style:none}
+.nav ul a{text-decoration:none;font-size:14.5px;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+.nav .cta{background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;text-decoration:none;font-weight:600}
+@media(max-width:760px){.nav ul{display:none}}
+.hero{position:relative;min-height:84vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.25) 0%,rgba(20,14,8,.55) 45%,rgba(20,14,8,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:70px;padding-top:120px}
+.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#f3c77a;margin-bottom:14px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,7vw,72px);line-height:1.04;font-weight:700;max-width:760px}
+.hero p.lead{font-size:clamp(16px,2.2vw,19px);max-width:560px;margin:18px 0 6px;color:#efe6d8}
+.hero .guj{font-size:15px;color:#d9c7a8;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s ease,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#1b1309}
+.btn.gold:hover{background:#d39b39}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.65);color:#fff}
+.btn.wa{background:#1fa855;color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+section{padding:84px 0}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head .eyebrow{color:var(--gold-d)}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.4vw,40px);line-height:1.15}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:16.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 14px 34px rgba(60,40,15,.12);transform:translateY(-3px)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:19px}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.tag{font-size:12.5px;color:var(--gold-d);font-weight:600;letter-spacing:.03em}
+.why{background:var(--deep);color:#efe6d8}
+.why h2{color:#fff}
+.why .sec-head p{color:#cbbba3}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.feat div{border:1px solid rgba(243,199,122,.22);border-radius:var(--r);padding:22px}
+.feat h4{color:#f3c77a;font-size:16.5px;margin-bottom:6px}
+.feat p{font-size:14.8px;color:#d7c9b3}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:800px){.info{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.panel h3{font-family:Georgia,serif;font-size:22px;margin-bottom:14px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);list-style:none;font-size:15.5px}
+.hours li:last-child{border:0}
+.note{font-size:13.5px;color:var(--muted);margin-top:12px}
+.addr{font-size:16px;margin-bottom:16px}
+.map{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+.map iframe{width:100%;height:240px;border:0;display:block}
+.contact{background:linear-gradient(135deg,#f6ead6,#fbf7f1)}
+.contact .box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px;text-align:center;box-shadow:0 20px 50px rgba(60,40,15,.08)}
+.contact .box p{color:var(--muted);max-width:560px;margin:12px auto 26px}
+.contact .btns{justify-content:center}
+.contact .lines{margin-top:22px;font-size:15px;color:var(--muted)}
+.contact .lines a{color:var(--ink);font-weight:600;text-decoration:none}
+footer{background:var(--deep);color:#bfae94;font-size:13.5px;padding:34px 0 90px}
+footer .brand{color:#fff;display:block;margin-bottom:8px}
+footer .credits{margin-top:14px;font-size:12px;color:#9c8b72;line-height:1.55}
+footer .credits a{color:#c9b38c}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;gap:10px}
+.fab a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.fab .w{background:#1fa855}.fab .c{background:var(--gold)}
+.fab svg{width:24px;height:24px;fill:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Demo design by <b>KS Digital Studio</b> — for Suket Music Academy</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Suket <span>Music</span> Academy</a>
+    <ul>
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#why">Why us</a></li>
+      <li><a href="#visit">Timings &amp; Location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="cta" href="tel:+918401521958">Call now</a>
+  </div>
+</header>
+
+<section class="hero" id="top" style="padding:0">
+  <img src="img/hero.jpg" alt="Close-up of an acoustic guitar fretboard and strings" fetchpriority="high">
+  <div class="wrap">
+    <span class="eyebrow">Music classes · Nava Naroda, Ahmedabad · Since 2020</span>
+    <h1>Learn music that stays with you for life.</h1>
+    <p class="lead">Guitar, keyboard, tabla and singing classes at Suket Music Academy — for beginners and experienced learners, at a pace that suits each student.</p>
+    <p class="guj">સંગીત શીખો, આત્મવિશ્વાસ વધારો</p>
+    <div class="btns">
+      <a class="btn gold" href="#contact">Book a trial class</a>
+      <a class="btn wa" href="https://wa.me/918401521958?text=Hello%20Suket%20Music%20Academy%2C%20I%20would%20like%20to%20know%20about%20your%20classes." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg>
+        WhatsApp us</a>
+    </div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our classes</span>
+      <h2>Four instruments. One supportive academy.</h2>
+      <p>Classes tailored to each student's level — whether you are picking up an instrument for the first time or polishing skills you already have.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <img src="img/guitar.jpg" alt="Acoustic guitar resting beside a keyboard" loading="lazy">
+        <div class="body"><span class="tag">Guitar</span><h3>Guitar Classes</h3><p>Chords, strumming patterns, finger-style and songs you love — step by step from your very first chord.</p></div>
+      </article>
+      <article class="card reveal">
+        <img src="img/keyboard.jpg" alt="Close-up of piano keys" loading="lazy">
+        <div class="body"><span class="tag">Keyboard</span><h3>Keyboard Classes</h3><p>Notes, scales, both-hand coordination and popular melodies — a strong base for any style of music.</p></div>
+      </article>
+      <article class="card reveal">
+        <img src="img/tabla.jpg" alt="A pair of tabla drums on cushions" loading="lazy">
+        <div class="body"><span class="tag">Tabla</span><h3>Tabla Classes</h3><p>Bols, taal and rhythm practice in the Indian classical tradition, for children and adults alike.</p></div>
+      </article>
+      <article class="card reveal">
+        <img src="img/singing.jpg" alt="Studio microphone" loading="lazy">
+        <div class="body"><span class="tag">Vocals</span><h3>Singing Classes</h3><p>Voice training, sur and breathing practice, and songs — to help you sing with confidence.</p></div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:22px">Fees &amp; batch timings: price on request — call or WhatsApp us for details.</p>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="color:#f3c77a">Why learn with us</span>
+      <h2>An enjoyable journey for anyone passionate about music.</h2>
+      <p>A supportive atmosphere that encourages practice, collaboration and steady growth.</p>
+    </div>
+    <div class="feat">
+      <div class="reveal"><h4>All levels welcome</h4><p>Beginners and experienced musicians each get guidance suited to where they are today.</p></div>
+      <div class="reveal"><h4>Personal attention</h4><p>Lessons tailored to each student's needs, goals and pace.</p></div>
+      <div class="reveal"><h4>Build real confidence</h4><p>Practice that helps you play and sing in front of family, friends and an audience.</p></div>
+      <div class="reveal"><h4>Close to home</h4><p>Conveniently located at Pearl Plaza, near Haridarshan Cross Road, Nava Naroda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Visit us</span>
+      <h2>Timings &amp; location</h2>
+    </div>
+    <div class="info">
+      <div class="panel reveal">
+        <h3>Class timings</h3>
+        <ul class="hours">
+          <li><span>Monday – Saturday</span><span>Batch-wise</span></li>
+          <li><span>Sunday</span><span>Call to confirm</span></li>
+          <li><span>Trial class</span><span>On appointment</span></li>
+        </ul>
+        <p class="note">Batch timings vary by instrument and level. Please call or WhatsApp to pick a slot that suits you.</p>
+      </div>
+      <div class="panel reveal">
+        <h3>Find us</h3>
+        <p class="addr">310, 3rd Floor, Pearl Plaza,<br>Near Maharshi Sandipani School,<br>Nr. Haridarshan Cross Road, Nava Naroda,<br>Ahmedabad, Gujarat 382330</p>
+        <div class="map"><iframe title="Map to Suket Music Academy" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pearl%20Plaza%2C%20Haridarshan%20Cross%20Road%2C%20Nava%20Naroda%2C%20Ahmedabad&output=embed"></iframe></div>
+        <div class="btns" style="margin-top:16px"><a class="btn dark" href="https://www.google.com/maps/dir/?api=1&destination=Suket+Music+Academy+Pearl+Plaza+Haridarshan+Cross+Road+Nava+Naroda+Ahmedabad" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="box reveal">
+      <span class="eyebrow" style="color:var(--gold-d)">Get in touch</span>
+      <h2>Start your music journey this month.</h2>
+      <p>Tell us which instrument you'd like to learn and for whom — we'll suggest a suitable batch and set up a trial class.</p>
+      <div class="btns">
+        <a class="btn gold" href="tel:+918401521958">Call 84015 21958</a>
+        <a class="btn wa" href="https://wa.me/918401521958?text=Hello%20Suket%20Music%20Academy%2C%20I%20would%20like%20to%20book%20a%20trial%20class." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn dark" href="mailto:suketmusic@gmail.com?subject=Enquiry%20about%20music%20classes">Email us</a>
+      </div>
+      <div class="lines">Also on <a href="tel:+918866566520">88665 66520</a> · <a href="mailto:suketmusic@gmail.com">suketmusic@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand" style="font-family:Georgia,serif;font-size:18px">Suket Music Academy</span>
+    Guitar · Keyboard · Tabla · Singing — Nava Naroda, Ahmedabad<br>
+    © <span id="yr"></span> Suket Music Academy. Website design by KS Digital Studio.
+    <p class="credits" id="credits">Sample photos: “acoustic guitar” by Markus Grossalber (CC BY 2.0); “Guitar” by ishane (CC BY 2.0); “Piano keys” by OnceCaptured (CC BY 2.0); “Tabla” by Lestat (CC BY-SA 3.0); “Studio Microphone” by smaedli (CC BY 2.0). Real photos of your business will replace these.</p>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="w" href="https://wa.me/918401521958" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg></a>
+  <a class="c" href="tel:+918401521958" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+</div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){var els=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},2500);})();
+</script>
+</body>
+</html>
