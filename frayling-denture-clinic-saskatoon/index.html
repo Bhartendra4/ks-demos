@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Frayling Denture Clinic — Dentures, Repairs &amp; Relines in Saskatoon</title>
+<meta name="description" content="Licensed denture care in Hampton Village, Saskatoon. Complete and partial dentures, same-day repairs, relines, mouth guards and implant-retained overdentures. No referral needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2a33;--muted:#5b6b75;--teal:#1f6f78;--teal-d:#164f56;--sand:#f6f1ea;--line:#e4ddd2;--gold:#c79a5b;--white:#fff;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.wrap{width:min(1140px,92%);margin:auto}
+.ribbon{background:var(--ink);color:#e9e4dc;text-align:center;font-size:13px;padding:7px 12px}
+.ribbon b{color:var(--gold);font-weight:600}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:38px;height:38px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff;font-family:Fraunces,serif;font-size:20px}
+.brand span{font-family:Fraunces,serif;font-size:19px;font-weight:600;line-height:1.1}
+.brand small{display:block;font-family:Inter;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-size:15px;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:.2s}
+.btn-p{background:var(--teal);color:#fff}.btn-p:hover{background:var(--teal-d)}
+.btn-o{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn-o:hover{border-color:var(--teal);color:var(--teal)}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+.hero{position:relative;min-height:620px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,36,42,.88) 0%,rgba(18,36,42,.62) 50%,rgba(18,36,42,.2) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:80px 0}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px}
+.hero h1{font-size:clamp(36px,5.4vw,62px);max-width:680px;margin-bottom:20px}
+.hero p{font-size:18px;max-width:540px;color:#dfe7e8;margin-bottom:30px}
+.hero .btn-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;font-size:14px}
+section{padding:90px 0}
+.head{max-width:640px;margin-bottom:46px}
+.head h2{font-size:clamp(30px,3.6vw,42px);margin:8px 0 12px}
+.head p{color:var(--muted);font-size:17px}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:#fff;transition:.25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(29,42,51,.35);border-color:transparent}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--sand);display:grid;place-items:center;margin-bottom:18px;color:var(--teal)}
+.svc h3{font-size:21px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:15px}
+.feature{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.feature .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/3.3}
+.feature .ph img{width:100%;height:100%;object-fit:cover}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:14px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li:before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.sand{background:var(--sand)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why div{background:#fff;border-radius:var(--r);padding:26px}
+.why h3{font-size:18px;margin-bottom:6px}
+.why p{font-size:14.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{position:relative;padding:28px 26px 26px;border-left:2px solid var(--line)}
+.step:before{counter-increment:s;content:"0" counter(s);font-family:Fraunces,serif;font-size:34px;color:var(--gold);display:block;margin-bottom:8px}
+.step h3{font-size:19px;margin-bottom:6px}.step p{color:var(--muted);font-size:15px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+.gal figure{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.card{background:#fff;border-radius:24px;padding:34px;box-shadow:0 24px 60px -30px rgba(29,42,51,.35)}
+form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
+.note{font-size:13px;color:var(--muted)}
+.ok{display:none;background:#e8f4f1;color:var(--teal-d);padding:14px;border-radius:12px;font-weight:500}
+.info{display:grid;gap:18px}
+.info .it{display:flex;gap:14px;align-items:flex-start}
+.info .it .ico{margin:0;flex:none;background:#fff}
+.info b{display:block}
+.info a{text-decoration:none;color:var(--teal);font-weight:600}
+.map{border-radius:20px;overflow:hidden;height:260px;border:1px solid var(--line);margin-top:8px}
+.map iframe{width:100%;height:100%;border:0}
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;color:var(--teal);line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+.band{background:var(--teal);color:#fff;border-radius:28px;padding:54px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.band h2{font-size:clamp(26px,3vw,36px);max-width:560px}
+.band .btn-p{background:#fff;color:var(--teal)}
+footer{background:var(--ink);color:#b9c3c8;padding:56px 0 30px;margin-top:90px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:34px}
+footer h4{color:#fff;font-family:Fraunces,serif;font-size:18px;margin-bottom:12px;font-weight:600}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.credits{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:12.5px;color:#8996a0}
+.credits a{text-decoration:underline}
+.mbar{display:none}
+@media (max-width:900px){
+ .links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;border-bottom:1px solid var(--line);gap:16px}
+ .links.open{display:flex}
+ .burger{display:block}
+ .grid3,.why,.steps{grid-template-columns:1fr 1fr}
+ .feature,.book{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+ section{padding:64px 0}
+ .hero{min-height:560px}
+ .hero p{font-size:16px}
+ .grid3,.why,.steps,.gal,.row2{grid-template-columns:1fr}
+ .band{padding:34px 26px}
+ .card{padding:24px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.06)}
+ .mbar a{padding:14px;text-align:center;font-weight:600;text-decoration:none;font-size:15px}
+ .mbar a:first-child{background:var(--teal);color:#fff}
+ footer{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by <b>KS Digital Studio</b> — for Frayling Denture Clinic</div>
+
+<header>
+ <div class="wrap nav">
+  <a href="#top" class="brand"><div class="mark">F</div><span>Frayling Denture Clinic<small>Saskatoon · Hampton Village</small></span></a>
+  <nav class="links" id="menu">
+   <a href="#services">Services</a>
+   <a href="#why">Why us</a>
+   <a href="#visit">Your visit</a>
+   <a href="#faq">FAQ</a>
+   <a href="#book" class="btn btn-p" style="color:#fff">Request appointment</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu">☰</button>
+ </div>
+</header>
+
+<section class="hero" id="top" style="padding:0">
+ <img src="img/hero.jpg" alt="Bright, modern treatment room">
+ <div class="wrap">
+  <span class="eyebrow">Licensed denture care · Saskatoon</span>
+  <h1>Dentures that fit well, look natural and feel like yours.</h1>
+  <p>Complete and partial dentures, relines, repairs and custom mouth guards, made with care in Hampton Village. New patients welcome, no referral needed.</p>
+  <div class="cta-row">
+   <a href="#book" class="btn btn-p">Book a free consultation</a>
+   <a href="tel:+13063827767" class="btn btn-o">Call 306-382-7767</a>
+  </div>
+  <div class="chips"><span>Complimentary consultations</span><span>Lab work on premises</span><span>Wheelchair accessible</span></div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <div class="head"><span class="kicker">What we do</span><h2>Everything for your dentures, under one roof</h2><p>The clinic focuses only on dentures and mouth guards, so every patient gets close attention to detail and fit.</p></div>
+  <div class="grid3">
+   <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-3 0-7 1-7 5 0 5 2 13 4 13s2-5 3-5 1 5 3 5 4-8 4-13c0-4-4-5-7-5z"/></svg></div><h3>Complete dentures</h3><p>Immediate dentures ready on the day of your extractions, and conventional dentures once your gums have healed or to replace a worn set.</p></div>
+   <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M8 8v8M16 8v8"/></svg></div><h3>Partial dentures</h3><p>Replace a few missing teeth with a comfortable partial that fills the gap and supports the teeth you still have.</p></div>
+   <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg></div><h3>Repairs</h3><p>Cracked or broken denture? Repairs are usually done the same day, bringing it back close to its original condition.</p></div>
+   <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></div><h3>Relines</h3><p>If your denture has become loose as your mouth changes, a reline can restore the fit. Usually done within one day.</p></div>
+   <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Mouth guards</h3><p>Custom-fitted guards for contact sports, and for people who grind their teeth or deal with TMJ discomfort.</p></div>
+   <div class="svc"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M9 8h6l-1 14h-4z"/></svg></div><h3>Implant overdentures</h3><p>Implant-retained overdentures that stay put, so you can eat, speak and laugh with confidence. Provided with your dentist or oral surgeon.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sand">
+ <div class="wrap feature">
+  <div class="ph"><img src="img/craft.jpg" alt="Technician finishing a denture by hand" loading="lazy"></div>
+  <div>
+   <span class="kicker">Made here, fitted here</span>
+   <h2 style="font-size:clamp(28px,3.4vw,40px);margin:8px 0 14px">Lab work done on premises, for a faster, better fit</h2>
+   <p style="color:var(--muted)">Because the lab work happens in the clinic, adjustments, repairs and relines don't have to be sent away. You talk directly with the person making your denture.</p>
+   <ul class="ticks">
+    <li>Personalized treatment options explained clearly, so you can decide with confidence</li>
+    <li>Routine check-ups for dentures and mouth guards, recommended once a year</li>
+    <li>Member of the Denturist Society of Saskatchewan</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="why">
+ <div class="wrap">
+  <div class="head"><span class="kicker">Why patients choose us</span><h2>Simple, friendly and focused on your comfort</h2></div>
+  <div class="why">
+   <div style="background:var(--sand)"><h3>No referral needed</h3><p>Call or request an appointment directly. New patients are always welcome.</p></div>
+   <div style="background:var(--sand)"><h3>Free consultation</h3><p>It's free to talk. We'll look at your situation and go through your options.</p></div>
+   <div style="background:var(--sand)"><h3>Quick turnaround</h3><p>Repairs and relines are usually completed the same or next day.</p></div>
+   <div style="background:var(--sand)"><h3>Accessible clinic</h3><p>Wheelchair accessible, in the heart of Hampton Village.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="visit" class="sand">
+ <div class="wrap">
+  <div class="head"><span class="kicker">Your first visit</span><h2>What getting new dentures looks like</h2></div>
+  <div class="steps">
+   <div class="step"><h3>Consultation &amp; exam</h3><p>We review your medical history, examine your mouth and talk through every option and fee before anything begins.</p></div>
+   <div class="step"><h3>Impressions &amp; design</h3><p>If you decide to go ahead, we take impressions of your mouth for a customized fit and natural look.</p></div>
+   <div class="step"><h3>Fitting &amp; follow-up</h3><p>We fit your new denture, make adjustments and help you settle in. Questions are always welcome.</p></div>
+  </div>
+  <div class="gal" style="margin-top:40px">
+   <figure><img src="img/lab.jpg" alt="Denture model on a lab table" loading="lazy"><figcaption>Precise models for a custom fit</figcaption></figure>
+   <figure><img src="img/partial.jpg" alt="Acrylic partial denture" loading="lazy"><figcaption>Partial dentures</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="book">
+ <div class="wrap book">
+  <div>
+   <span class="kicker">Request an appointment</span>
+   <h2 style="font-size:clamp(28px,3.4vw,40px);margin:8px 0 14px">Book your complimentary consultation</h2>
+   <p style="color:var(--muted);margin-bottom:28px">Send a request and the clinic will call you back to confirm a time. Prefer to talk? Call us during clinic hours.</p>
+   <div class="info">
+    <div class="it"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><b>Phone</b><a href="tel:+13063827767">306-382-7767</a></div></div>
+    <div class="it"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div><div><b>Email</b><a href="mailto:fraylingdenture@sasktel.net">fraylingdenture@sasktel.net</a></div></div>
+    <div class="it"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Address</b>35-102 Hampton Circle, Saskatoon, SK S7R 0L5</div></div>
+    <div class="it"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><b>Hours</b>Monday – Thursday: 8am – 4pm</div></div>
+   </div>
+  </div>
+  <div class="card">
+   <form id="f" novalidate>
+    <div class="row2">
+     <div><label for="n">Full name</label><input id="n" required placeholder="Your name"></div>
+     <div><label for="p">Phone</label><input id="p" type="tel" required placeholder="306-…"></div>
+    </div>
+    <div><label for="e">Email</label><input id="e" type="email" placeholder="you@example.com"></div>
+    <div class="row2">
+     <div><label for="s">I'm interested in</label><select id="s"><option>Free consultation</option><option>Complete dentures</option><option>Partial dentures</option><option>Repair</option><option>Reline</option><option>Mouth guard</option><option>Implant overdentures</option></select></div>
+     <div><label for="d">Preferred day</label><select id="d"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Any day</option></select></div>
+    </div>
+    <div><label for="m">Message (optional)</label><textarea id="m" rows="3" placeholder="Tell us a little about what you need"></textarea></div>
+    <button class="btn btn-p" type="submit">Send request</button>
+    <p class="note">Demo form — in the live site, requests go straight to the clinic's inbox.</p>
+    <div class="ok" id="ok">Thank you! This is a demo, so nothing was sent. On the real site the clinic would receive your request.</div>
+   </form>
+  </div>
+ </div>
+ <div class="wrap"><div class="map"><iframe title="Map to Frayling Denture Clinic" loading="lazy" src="https://www.google.com/maps?q=35-102+Hampton+Circle,+Saskatoon,+SK+S7R+0L5&output=embed"></iframe></div></div>
+</section>
+
+<section id="faq" class="sand">
+ <div class="wrap faq">
+  <div class="head"><span class="kicker">FAQ</span><h2>Common questions</h2></div>
+  <details open><summary>What's involved in getting new dentures?</summary><p>Your first appointment includes a medical history form and a full mouth exam, and all services and fees are discussed. If you choose to go ahead, impressions are taken for a customized fit. If extractions or other preparation are needed, we'll talk through the options.</p></details>
+  <details><summary>Do I need a referral from my dentist?</summary><p>No. Referrals are not required — you can contact the clinic directly to book.</p></details>
+  <details><summary>What is an immediate denture?</summary><p>It's for first-time denture wearers who want a smile right after extractions. The denture is made before your extraction date, and your dentist fits it immediately after the teeth are removed.</p></details>
+  <details><summary>How long does a repair or reline take?</summary><p>Repairs can usually be done the same day, and relines can usually be completed within one day.</p></details>
+  <details><summary>How should I clean my dentures?</summary><p>Brush them at least once a day with a denture brush, and soak them daily in a denture cleaner. Remember to clean your tongue, cheeks and the roof of your mouth too.</p></details>
+  <details><summary>Will I be able to eat normally?</summary><p>Yes. Start with softer foods while you adjust, and cut tougher foods into smaller pieces. Most people get comfortable fairly quickly.</p></details>
+ </div>
+</section>
+
+<section style="padding-bottom:0">
+ <div class="wrap band">
+  <h2>Loose, worn or broken denture? Let's get you smiling comfortably again.</h2>
+  <div class="cta-row"><a href="#book" class="btn btn-p">Request appointment</a><a href="tel:+13063827767" class="btn btn-o" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)">Call now</a></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><h4>Frayling Denture Clinic Ltd.</h4><p>Licensed denture care professionals in Hampton Village, Saskatoon. Complete &amp; partial dentures, repairs, relines, mouth guards and implant overdentures.</p></div>
+   <div><h4>Contact</h4><p><a href="tel:+13063827767">306-382-7767</a><br><a href="mailto:fraylingdenture@sasktel.net">fraylingdenture@sasktel.net</a><br>35-102 Hampton Circle<br>Saskatoon, SK S7R 0L5</p></div>
+   <div><h4>Hours</h4><p>Monday – Thursday<br>8:00am – 4:00pm</p></div>
+  </div>
+  <div class="credits" id="credits">Sample photos: <a href="https://www.rawpixel.com/image/6020787/dental-clinic-free-public-domain-cc0-photo" target="_blank" rel="noopener">Dental clinic</a> — Public domain (CC0 1.0); <a href="https://www.rawpixel.com/image/5925538/free-teeth-model-image-public-domain-cc0-photo" target="_blank" rel="noopener">Free teeth model image</a> — Public domain (CC0 1.0); <a href="https://www.flickr.com/photos/161389331@N04/46520569922" target="_blank" rel="noopener">Dental Technician Finishing Digitally Ma</a> — Formlabs Inc. (CC BY 2.0); <a href="https://commons.wikimedia.org/w/index.php?curid=18913125" target="_blank" rel="noopener">Prothèse dentaire partielle en résine</a> — Schnäggli (CC BY-SA 3.0). Real photos of your business will replace these.</div>
+ </div>
+</footer>
+
+<div class="mbar"><a href="tel:+13063827767">📞 Call</a><a href="#book">Book visit</a></div>
+
+<script>
+document.getElementById('burger').addEventListener('click',function(){document.getElementById('menu').classList.toggle('open')});
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('n'),p=document.getElementById('p');if(!n.value.trim()||!p.value.trim()){(n.value.trim()?p:n).focus();return}document.getElementById('ok').style.display='block';this.reset()});
+</script>
+</body>
+</html>
