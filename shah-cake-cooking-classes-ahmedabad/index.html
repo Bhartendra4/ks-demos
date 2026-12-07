@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shah Cake &amp; Cooking Classes — Ahmedabad</title>
+<meta name="description" content="Hands-on cake, baking and cooking classes in Ahmedabad.">
+<style>
+:root{--cream:#fbf5ee;--cocoa:#3b2418;--cocoa2:#5a3a2a;--rose:#c8503f;--gold:#c99a5b;--ink:#2a1d16;--muted:#7a6559;--card:#fff;--line:#eadccd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+.ribbon{background:var(--cocoa);color:#f3e5d6;font-size:.78rem;text-align:center;padding:.45rem 1rem;letter-spacing:.02em}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(251,245,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1rem}
+.brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.15rem;color:var(--cocoa);text-decoration:none}
+.brand span{color:var(--rose)}
+.nav nav a{text-decoration:none;margin-left:1.2rem;font-size:.92rem;color:var(--cocoa2)}
+@media(max-width:700px){.nav nav{display:none}}
+.hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;color:#fff;background:#2a1d16 url(img/hero.jpg) center 40%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,18,12,.25) 0%,rgba(30,18,12,.55) 45%,rgba(30,18,12,.9) 100%)}
+.hero .in{position:relative;max-width:1100px;margin:auto;width:100%;padding:3rem 1rem 4rem}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:.3rem .8rem;border-radius:99px;font-size:.82rem;margin-bottom:1rem}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;max-width:14ch}
+.hero p{max-width:40ch;margin:1rem 0 1.6rem;font-size:1.08rem;color:#f4e6d8}
+.gu{font-size:1rem;color:var(--gold);margin-top:.6rem;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:99px;font-weight:600;text-decoration:none;font-size:.95rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--rose);color:#fff}
+.btn.g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.d{background:var(--cocoa);color:#fff}
+section{padding:4.5rem 1rem}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{color:var(--rose);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,4vw,2.5rem);color:var(--cocoa);margin:.3rem 0 .8rem}
+.lead{color:var(--muted);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2.2rem}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(59,36,24,.08);border:1px solid var(--line);display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+.card .b{padding:1.2rem 1.3rem 1.4rem;flex:1;display:flex;flex-direction:column}
+.card h3{font-family:Georgia,serif;color:var(--cocoa);font-size:1.25rem;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.card ul{margin:.7rem 0 0 1.1rem;color:var(--cocoa2);font-size:.9rem}
+.price{margin-top:1rem;font-size:.85rem;font-weight:600;color:var(--rose)}
+.why{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2rem}
+.feat{padding:1.3rem;border-radius:14px;background:var(--cream);border:1px solid var(--line)}
+.feat b{display:block;color:var(--cocoa);font-size:1.02rem;margin-bottom:.3rem}
+.feat span{color:var(--muted);font-size:.92rem}
+.ic{width:38px;height:38px;border-radius:10px;background:var(--cocoa);color:var(--gold);display:grid;place-items:center;font-weight:700;margin-bottom:.8rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2rem}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.panel h3{font-family:Georgia,serif;color:var(--cocoa);margin-bottom:.8rem}
+.row{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.row:last-child{border:0}
+.row span:last-child{color:var(--muted);text-align:right}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-top:1rem;aspect-ratio:16/10;background:#eee}
+.map iframe{width:100%;height:100%;border:0}
+.contact{background:var(--cocoa);color:#f3e5d6;text-align:center}
+.contact h2{color:#fff}
+.contact .lead{color:#e0cbb8;margin:0 auto 1.8rem}
+.contact .btns{justify-content:center}
+form{max-width:520px;margin:2rem auto 0;display:grid;gap:.7rem;text-align:left}
+input,select,textarea{width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+input::placeholder,textarea::placeholder{color:#cdb6a2}
+select option{color:#222}
+footer{background:#24160f;color:#b9a393;font-size:.8rem;padding:2rem 1rem;text-align:center}
+footer p{max-width:900px;margin:.4rem auto}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--rose);color:#fff;border-radius:99px;padding:.8rem 1.1rem;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for Shah Cake &amp; Cooking Classes</div>
+<header class="nav"><div class="in">
+  <a class="brand" href="#top">Shah <span>Cake &amp; Cooking</span></a>
+  <nav><a href="#classes">Classes</a><a href="#why">Why us</a><a href="#visit">Timings</a><a href="#contact">Enquire</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-label="Welcome">
+  <div class="in">
+    <span class="tag">Baking &amp; cooking classes · Ahmedabad</span>
+    <h1>Shah Cake &amp; Cooking Classes</h1>
+    <p>Learn to bake beautiful cakes and cook restaurant-style dishes at home — in friendly, hands-on batches.
+      <span class="gu">શીખો, બનાવો, માણો</span></p>
+    <div class="btns">
+      <a class="btn p" href="#contact">Enquire about next batch</a>
+      <a class="btn g" href="mailto:mittalshah512@gmail.com?subject=Class%20enquiry">Email us</a>
+    </div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="wrap">
+    <div class="eyebrow">What you can learn</div>
+    <h2>Our classes</h2>
+    <p class="lead">Small batches, step-by-step guidance and recipes you can repeat at home. Ask us for the current batch schedule.</p>
+    <div class="grid">
+      <article class="card"><img src="img/cakes.jpg" alt="Swirled chocolate frosting on a cupcake" loading="lazy" width="900" height="900">
+        <div class="b"><h3>Cake &amp; Baking</h3><p>From soft sponges to piping and frosting — learn the basics and the finishing touches.</p>
+          <ul><li>Cakes &amp; cupcakes</li><li>Frosting &amp; piping</li><li>Eggless options — ask us</li></ul><div class="price">Fees: price on request</div></div></article>
+      <article class="card"><img src="img/pizza.jpg" alt="Pizza with tomatoes, basil and mushrooms" loading="lazy" width="900" height="596">
+        <div class="b"><h3>Pizza Making</h3><p>Dough, sauce and toppings from scratch, baked the way you like it at home.</p>
+          <ul><li>Pizza base &amp; dough</li><li>Homemade sauce</li><li>Toppings &amp; baking</li></ul><div class="price">Fees: price on request</div></div></article>
+      <article class="card"><img src="img/cooking.jpg" alt="Paneer butter masala in a serving dish" loading="lazy" width="900" height="668">
+        <div class="b"><h3>Restaurant-style Punjabi</h3><p>Rich gravies and favourite dishes, made the restaurant way in your own kitchen.</p>
+          <ul><li>Gravies &amp; curries</li><li>Paneer dishes</li><li>Tips for home cooks</li></ul><div class="price">Fees: price on request</div></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why">
+  <div class="wrap">
+    <div class="eyebrow">How classes work</div>
+    <h2>Learn by doing</h2>
+    <div class="feats">
+      <div class="feat"><div class="ic">1</div><b>Pick a class</b><span>Baking, pizza or cooking — tell us what you'd like to learn.</span></div>
+      <div class="feat"><div class="ic">2</div><b>Join a batch</b><span>We share the next available date and timing with you.</span></div>
+      <div class="feat"><div class="ic">3</div><b>Cook hands-on</b><span>Follow along step by step and ask questions as you go.</span></div>
+      <div class="feat"><div class="ic">4</div><b>Make it at home</b><span>Leave with the recipe and confidence to recreate it.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="eyebrow">Plan your class</div>
+    <h2>Timings &amp; location</h2>
+    <div class="two">
+      <div class="panel"><h3>Batch timings</h3>
+        <div class="row"><span>Weekday batches</span><span>Timing on request</span></div>
+        <div class="row"><span>Weekend batches</span><span>Timing on request</span></div>
+        <div class="row"><span>Workshops</span><span>Announced on our page</span></div>
+        <div class="row"><span>Enquiries</span><span>By email, anytime</span></div>
+      </div>
+      <div class="panel"><h3>Where</h3>
+        <p style="color:var(--muted)">Ahmedabad, Gujarat — exact class address is shared on enquiry.</p>
+        <div class="map"><iframe title="Map of Ahmedabad" loading="lazy" src="https://www.google.com/maps?q=Ahmedabad,Gujarat&output=embed"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--gold)">Join the next batch</div>
+    <h2>Enquire now</h2>
+    <p class="lead">Tell us which class you're interested in and we'll reply with dates and fees.</p>
+    <div class="btns">
+      <a class="btn p" href="mailto:mittalshah512@gmail.com?subject=Class%20enquiry">mittalshah512@gmail.com</a>
+      <a class="btn g" href="https://www.facebook.com/shahcakeandcookingclasses" target="_blank" rel="noopener">Facebook page</a>
+    </div>
+    <form id="f">
+      <input id="n" required placeholder="Your name">
+      <select id="c"><option>Cake &amp; Baking</option><option>Pizza Making</option><option>Restaurant-style Punjabi</option><option>Not sure yet</option></select>
+      <textarea id="m" rows="3" placeholder="Preferred days / any questions"></textarea>
+      <button class="btn p" type="submit" style="border:0;cursor:pointer;justify-content:center">Send enquiry by email</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<a class="fab" href="#contact">Enquire</a>
+
+<footer>
+  <p>© <span id="y"></span> Shah Cake &amp; Cooking Classes · Ahmedabad</p>
+  <p id="credits"></p>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+  var b='Name: '+document.getElementById('n').value+'\nClass: '+document.getElementById('c').value+'\n\n'+document.getElementById('m').value;
+  location.href='mailto:mittalshah512@gmail.com?subject='+encodeURIComponent('Class enquiry')+'&body='+encodeURIComponent(b);});
+document.getElementById('credits').textContent="Sample photos: Heart-shaped chocolate cake by quizzycal (CC0 1.0); Cupcake frosting by Ruth and Dave (CC BY 2.0); Popular Indian dish, Paneer Butter Masala by Akash128 (CC BY-SA 4.0); Mmm... Pizza Margherita by jeffreyw (CC BY 2.0). Real photos of your business will replace these.";
+</script>
+</body>
+</html>
