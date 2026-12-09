@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beauty Point Waterfront Hotel | Waterfront Dining, Bar & Motel on the Tamar River</title>
+<meta name="description" content="Waterfront bistro, bar, bottle shop and nine-room motel overlooking the Beauty Point Marina and the Tamar River, Tasmania.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f2230;--deep:#12384d;--tide:#1f6f8b;--sand:#f4efe6;--brass:#c58b3c;--muted:#5d6b75;--line:#e3ddd2;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;font-weight:700}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.ribbon{background:var(--brass);color:#fff;text-align:center;font-size:13px;padding:7px 12px;font-weight:500}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:Fraunces,serif;font-weight:700;font-size:19px;text-decoration:none;line-height:1.1}
+.logo small{display:block;font-family:Inter;font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--tide)}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover{color:var(--tide)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--deep);color:#fff}.btn-p:hover{background:var(--tide)}
+.btn-g{background:var(--brass);color:#fff}
+.btn-o{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.6)}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+.hero{position:relative;min-height:84vh;display:flex;align-items:flex-end;color:#fff;background:url(img/hero.jpg) center/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,45,.15) 0%,rgba(10,30,45,.35) 45%,rgba(10,30,45,.85) 100%)}
+.hero .wrap{position:relative;padding-bottom:70px;padding-top:120px}
+.eyebrow{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#f3d6a8}
+.hero h1{font-size:clamp(38px,6vw,68px);margin:14px 0 16px;max-width:780px}
+.hero p{font-size:clamp(16px,2vw,19px);max-width:600px;opacity:.95}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.strip{background:var(--deep);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.strip div{padding:22px 18px;border-right:1px solid rgba(255,255,255,.12)}
+.strip div:last-child{border:0}
+.strip b{display:block;font-family:Fraunces,serif;font-size:18px}
+.strip span{font-size:14px;opacity:.8}
+section{padding:90px 0}
+.sh{max-width:640px;margin-bottom:44px}
+.sh h2{font-size:clamp(30px,4vw,44px);margin:10px 0 12px}
+.sh p{color:var(--muted);font-size:17px}
+.k{color:var(--tide)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.card img{height:230px;object-fit:cover;width:100%}
+.card .b{padding:24px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:23px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.card a{margin-top:16px;font-weight:600;color:var(--tide);text-decoration:none}
+.sand{background:var(--sand)}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.split img{border-radius:var(--r);height:100%;min-height:380px;object-fit:cover}
+.rooms{display:grid;gap:18px;margin-top:24px}
+.room{background:#fff;border-radius:12px;padding:20px 22px;border:1px solid var(--line)}
+.room h3{font-size:20px}
+.room ul{list-style:none;margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.room li{font-size:13px;background:var(--sand);padding:5px 11px;border-radius:999px}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hcard{border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.hcard h3{font-size:20px;margin-bottom:12px}
+.hcard dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.hcard dt{color:var(--muted)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.f{padding:26px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.f .i{width:44px;height:44px;border-radius:12px;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.f h3{font-size:19px;margin-bottom:6px}
+.f p{color:var(--muted);font-size:15px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.why div{border-top:3px solid var(--brass);padding-top:16px}
+.why h3{font-size:19px;margin-bottom:6px}
+.why p{color:var(--muted);font-size:15px}
+.dark{background:var(--ink);color:#fff}
+.dark .sh p{color:#b9c6cf}
+.att{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.att ul{list-style:none;display:grid;gap:10px}
+.att li{padding:12px 16px;background:rgba(255,255,255,.06);border-radius:10px;font-size:15px}
+.att li b{color:#f3d6a8;font-weight:600;margin-right:6px}
+.formbox{background:#fff;border-radius:18px;padding:34px;box-shadow:0 20px 50px rgba(15,34,48,.12)}
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px Inter;cursor:pointer}
+.tab.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #cfd6db;border-radius:10px;font:15px Inter;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--tide);border-color:transparent}
+.fld{margin-bottom:14px}
+.ok{display:none;margin-top:14px;padding:14px;border-radius:10px;background:#e8f4ef;color:#1d5b43;font-size:14px}
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.cl{display:grid;gap:14px;margin:22px 0}
+.cl a,.cl div{display:flex;gap:14px;align-items:center;text-decoration:none;font-size:16px}
+.cl .ic{width:42px;height:42px;border-radius:50%;background:var(--sand);display:grid;place-items:center;flex:none}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.map iframe{width:100%;height:280px;border:0;display:block}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+details summary:after{content:"+";font-size:22px;color:var(--tide)}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+.faq{max-width:780px}
+footer{background:#0a1822;color:#aab7c0;padding:50px 0 28px;font-size:14px}
+footer .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:30px}
+footer h4{color:#fff;font-family:Fraunces,serif;font-size:18px;margin-bottom:10px}
+footer a{text-decoration:none}
+.credits{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;font-size:12px;opacity:.75}
+.rg{font-size:12px;opacity:.7;margin-top:8px}
+.mbar{display:none}
+@media(max-width:900px){
+ .links{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;padding:18px;gap:14px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+ .burger{display:block}
+ .strip .wrap,.cards,.hours,.feat,.why,.att,.split,.contact,footer .fg{grid-template-columns:1fr}
+ .strip .wrap{grid-template-columns:1fr 1fr}
+ .strip div{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
+ section{padding:64px 0}
+ .split img{min-height:260px}
+ .grid2{grid-template-columns:1fr}
+ .formbox{padding:24px}
+ body{padding-bottom:64px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--deep)}
+ .mbar a{color:#fff;text-align:center;padding:14px 6px;text-decoration:none;font-weight:600;font-size:14px;border-right:1px solid rgba(255,255,255,.15)}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for Beauty Point Waterfront Hotel</div>
+<header>
+ <div class="wrap nav">
+  <a href="#top" class="logo">Beauty Point Waterfront Hotel<small>Tamar River · Tasmania</small></a>
+  <nav class="links" id="links">
+   <a href="#stay">Stay</a><a href="#dine">Dine</a><a href="#hours">Hours</a><a href="#explore">Explore</a><a href="#faq">FAQ</a>
+   <a href="#book" class="btn btn-p">Book / Enquire</a>
+  </nav>
+  <button class="burger" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="wrap">
+  <div class="eyebrow">Beauty Point · North Tasmania</div>
+  <h1>Eat. Stay. Enjoy — right on the Tamar River.</h1>
+  <p>A waterfront bistro, bar and nine-room motel overlooking the Beauty Point Marina, with views across the Tamar towards Bell Bay.</p>
+  <div class="cta">
+   <a href="#book" class="btn btn-g">Book a room</a>
+   <a href="tel:+61367105000" class="btn btn-o">Call (03) 6710 5000</a>
+  </div>
+ </div>
+</section>
+
+<div class="strip">
+ <div class="wrap">
+  <div><b>9 motel units</b><span>Water views, recently upgraded</span></div>
+  <div><b>80-seat restaurant</b><span>Wood fire &amp; waterfront deck</span></div>
+  <div><b>Sports bar</b><span>5 screens · 5 beers on tap</span></div>
+  <div><b>Function room</b><span>Birthdays, weddings, groups</span></div>
+ </div>
+</div>
+
+<section id="explore-cards">
+ <div class="wrap">
+  <div class="sh"><span class="eyebrow k">Everything in one place</span><h2>Your waterfront base on the Tamar</h2><p>Stay the night, book a table, catch the game or plan a celebration — all at one iconic Beauty Point landmark.</p></div>
+  <div class="cards">
+   <div class="card"><img src="img/room.jpg" alt="Comfortable motel room with queen bed" loading="lazy"><div class="b"><h3>Motel rooms</h3><p>Nine bright, sunny units overlooking the water — standard and family rooms for couples, families and travellers.</p><a href="#stay">See rooms →</a></div></div>
+   <div class="card"><img src="img/dining.jpg" alt="Seafood plate" loading="lazy"><div class="b"><h3>Waterfront dining</h3><p>Seafood and pub favourites in our 80-seat restaurant, by the wood fire or out on the alfresco deck.</p><a href="#dine">Restaurant &amp; bar →</a></div></div>
+   <div class="card"><img src="img/river.jpg" alt="Calm water at Beauty Point, Tasmania" loading="lazy"><div class="b"><h3>Functions &amp; events</h3><p>A private function room for birthdays, anniversaries, weddings and social groups, plus regular live entertainment.</p><a href="#book">Enquire about a function →</a></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sand" id="stay">
+ <div class="wrap split">
+  <img src="img/room.jpg" alt="Motel room interior" loading="lazy">
+  <div>
+   <span class="eyebrow k">Stay</span>
+   <h2 style="font-size:clamp(30px,4vw,42px);margin:10px 0 12px">Wake up to views of the Tamar River</h2>
+   <p style="color:var(--muted)">Our nine motel units sit right on the waterfront — just steps from dinner, a drink by the fire and the marina.</p>
+   <div class="rooms">
+    <div class="room"><h3>Standard Room</h3><ul><li>1 Queen bed</li><li>Fold-out sofa bed</li><li>Private bathroom</li></ul></div>
+    <div class="room"><h3>Family Room</h3><ul><li>1 Queen bed</li><li>1 Bunk bed</li><li>1 Single bed (separate room)</li><li>Private bathroom</li></ul></div>
+   </div>
+   <p class="note">Booking within 48 hours? Please call us on (03) 6710 5000 so we can confirm your room straight away.</p>
+   <a href="#book" class="btn btn-p" style="margin-top:18px">Check availability</a>
+  </div>
+ </div>
+</section>
+
+<section id="dine">
+ <div class="wrap">
+  <div class="sh"><span class="eyebrow k">Dine &amp; drink</span><h2>Waterfront dining like no other</h2><p>Enjoy our range of seafood and more — lunch every day, dinner every night, and takeaways too. For table bookings, call or send an enquiry below.</p></div>
+  <div class="feat">
+   <div class="f"><div class="i">🔥</div><h3>Restaurant by the fire</h3><p>80 seats with a large wood fire for those cooler Tassie days and nights.</p></div>
+   <div class="f"><div class="i">🌊</div><h3>Alfresco deck</h3><p>Enjoy views of the Tamar River from our waterfront deck.</p></div>
+   <div class="f"><div class="i">📺</div><h3>Sports bar</h3><p>Foxtel and five screens with live sport every day, and five beers on tap including local Boag's.</p></div>
+   <div class="f"><div class="i">🎤</div><h3>Live entertainment</h3><p>Regular weekend bands and comedy nights — follow our events for the next date.</p></div>
+   <div class="f"><div class="i">🎱</div><h3>Eight ball</h3><p>Challenge your mates to a game, with two teams in the West Tamar Eight Ball Association.</p></div>
+   <div class="f"><div class="i">🍷</div><h3>Bottle shop</h3><p>All the classics and a wide range of local Tasmanian wines. Can't find it? Ask and we'll try to get it in.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sand" id="hours">
+ <div class="wrap">
+  <div class="sh"><span class="eyebrow k">Opening hours</span><h2>When to find us</h2><p>Hours may change without notice subject to trade — call ahead on public holidays.</p></div>
+  <div class="hours">
+   <div class="hcard"><h3>Lunch &amp; takeaway</h3><dl><dt>Mon – Sun</dt><dd>11:30am – 2:00pm</dd></dl></div>
+   <div class="hcard"><h3>Dinner &amp; takeaway</h3><dl><dt>Sun – Wed</dt><dd>5:00pm – 7:30pm</dd><dt>Thu – Sat</dt><dd>5:00pm – 8:00pm</dd></dl></div>
+   <div class="hcard"><h3>Bar</h3><dl><dt>Mon – Fri</dt><dd>11:30am – 9:30pm</dd><dt>Saturday</dt><dd>10:30am – 9:30pm</dd><dt>Sunday</dt><dd>11:30am – 9:30pm</dd></dl></div>
+   <div class="hcard"><h3>Bottle shop</h3><dl><dt>Sun – Wed</dt><dd>11am – 7pm</dd><dt>Thursday</dt><dd>11am – 8pm</dd><dt>Fri – Sat</dt><dd>10am – 8pm</dd></dl></div>
+   <div class="hcard"><h3>Gift vouchers</h3><p style="color:var(--muted);font-size:15px">The perfect gift for dining, drinks and great moments by the water — available to buy online.</p></div>
+   <div class="hcard"><h3>Bookings</h3><p style="color:var(--muted);font-size:15px">Tables, rooms and functions: call <a href="tel:+61367105000"><b>(03) 6710 5000</b></a> or use the enquiry form.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="sh"><span class="eyebrow k">Why stay with us</span><h2>An iconic Beauty Point landmark</h2></div>
+  <div class="why">
+   <div><h3>Right on the water</h3><p>Overlooking the Beauty Point Marina with views down the Tamar towards Bell Bay.</p></div>
+   <div><h3>Stay, eat, drink</h3><p>Room, restaurant, bar and bottle shop under one roof — no need to drive after dinner.</p></div>
+   <div><h3>Central north-coast base</h3><p>About 50 minutes from Launceston Airport and a similar drive to Devonport and the Spirit of Tasmania.</p></div>
+   <div><h3>For young and old</h3><p>Family rooms, a kids-friendly bistro and a private room for your celebrations.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="dark" id="explore">
+ <div class="wrap">
+  <div class="sh"><span class="eyebrow">Explore the Tamar</span><h2>Plenty to see and do from Beauty Point</h2><p>An ideal place to base yourself for a few days near the mouth of the Tamar River.</p></div>
+  <div class="att">
+   <ul>
+    <li><b>15 min</b>Seahorse World &amp; Platypus House</li>
+    <li><b>15 min</b>Beaconsfield Grubb Shaft Gold &amp; Heritage Museum</li>
+    <li><b>15 min</b>Narawntapu National Park &amp; Greens Beach</li>
+    <li><b>15 min</b>Tamar Valley Wine Route</li>
+    <li><b>15 min</b>Holwell Gorge &amp; Grindelwald</li>
+   </ul>
+   <ul>
+    <li><b>Over the Batman Bridge</b>Low Head Lighthouse &amp; penguin colonies</li>
+    <li><b>~50 min</b>Launceston Airport</li>
+    <li><b>~50 min</b>Devonport &amp; Spirit of Tasmania</li>
+    <li><b>~60 min</b>Bridport &amp; Barnbougle Dunes golf</li>
+    <li><b>~90 min</b>Burnie</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sand" id="book">
+ <div class="wrap contact">
+  <div>
+   <span class="eyebrow k">Book &amp; enquire</span>
+   <h2 style="font-size:clamp(30px,4vw,42px);margin:10px 0 12px">Plan your visit</h2>
+   <p style="color:var(--muted)">Send us a room, table or function enquiry and our team will get back to you to confirm.</p>
+   <div class="cl">
+    <a href="tel:+61367105000"><span class="ic">📞</span>(03) 6710 5000</a>
+    <a href="mailto:beautypointhotel@bigpond.com"><span class="ic">✉️</span>beautypointhotel@bigpond.com</a>
+    <div><span class="ic">📍</span>116 Flinders Street (Cnr Wharf Road), Beauty Point TAS 7270</div>
+   </div>
+   <div class="map"><iframe title="Map" loading="lazy" src="https://maps.google.com/maps?q=116%20Flinders%20Street%20Beauty%20Point%20TAS%207270&z=15&output=embed"></iframe></div>
+  </div>
+  <div class="formbox">
+   <div class="tabs" role="tablist">
+    <button class="tab on" data-t="Room">Room</button><button class="tab" data-t="Table">Table</button><button class="tab" data-t="Function">Function</button>
+   </div>
+   <form id="enq" novalidate>
+    <div class="grid2">
+     <div class="fld"><label for="n">Name</label><input id="n" required placeholder="Your name"></div>
+     <div class="fld"><label for="p">Phone</label><input id="p" type="tel" required placeholder="04xx xxx xxx"></div>
+    </div>
+    <div class="fld"><label for="e">Email</label><input id="e" type="email" placeholder="you@example.com"></div>
+    <div class="grid2">
+     <div class="fld"><label for="d" id="dl">Check-in date</label><input id="d" type="date"></div>
+     <div class="fld"><label for="g">Guests</label><select id="g"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+    </div>
+    <div class="fld" id="rt"><label for="r">Room type</label><select id="r"><option>Standard Room</option><option>Family Room</option></select></div>
+    <div class="fld"><label for="m">Message</label><textarea id="m" rows="3" placeholder="Anything we should know?"></textarea></div>
+    <button class="btn btn-p" type="submit" style="width:100%;justify-content:center">Send enquiry</button>
+    <div class="ok" id="ok">Thanks! This is a demo form — on the live site your enquiry would go straight to the hotel's inbox.</div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap faq">
+  <div class="sh"><span class="eyebrow k">FAQ</span><h2>Good to know</h2></div>
+  <details><summary>How do I book a room?</summary><p>Send an enquiry above or book online. If you're arriving within 48 hours, please call (03) 6710 5000 — your booking is confirmed once our team contacts you.</p></details>
+  <details><summary>Do I need to book a table?</summary><p>Bookings are recommended, especially on weekends. Call us on (03) 6710 5000 to speak with our team.</p></details>
+  <details><summary>Do you do takeaway?</summary><p>Yes — takeaway is available during lunch and dinner service.</p></details>
+  <details><summary>Can I hold a private function?</summary><p>Yes. Our function room suits birthdays, anniversaries, weddings, social groups or a simple catch-up. Choose "Function" in the enquiry form.</p></details>
+  <details><summary>Are you family friendly?</summary><p>Absolutely — we have family motel rooms and a bistro for young and old.</p></details>
+  <details><summary>Do you sell gift vouchers?</summary><p>Yes, gift vouchers for dining and drinks can be purchased online.</p></details>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><h4>Beauty Point Waterfront Hotel</h4><p>116 Flinders Street (Cnr Wharf Road)<br>Beauty Point, Tasmania 7270</p></div>
+   <div><h4>Contact</h4><p><a href="tel:+61367105000">(03) 6710 5000</a><br><a href="mailto:beautypointhotel@bigpond.com">beautypointhotel@bigpond.com</a></p></div>
+   <div><h4>Visit</h4><p><a href="#stay">Stay</a> · <a href="#dine">Dine</a> · <a href="#hours">Hours</a> · <a href="#book">Book</a></p></div>
+  </div>
+  <p class="rg">We practise responsible service of alcohol. Gambling Help Line: 1800 858 858.</p>
+  <p class="credits" id="credits">Sample photos: loading… Real photos of your business will replace these.</p>
+ </div>
+</footer>
+
+<div class="mbar"><a href="tel:+61367105000">📞 Call</a><a href="mailto:beautypointhotel@bigpond.com">✉️ Email</a><a href="#book">📅 Book</a></div>
+
+<script>
+(function(){
+ var credits=[
+  {f:"hero.jpg",t:"Batman Bridge, Tasmania",c:"Steven Penton",l:"CC BY 2.0"},
+  {f:"room.jpg",t:"hotel bedroom",c:"Sean MacEntee",l:"CC BY 2.0"},
+  {f:"dining.jpg",t:"Seafood plate at the Fish Market",c:"magical-world",l:"CC BY-SA 2.0"},
+  {f:"river.jpg",t:"Beauty Point, Tasmania.",c:"Steven Penton",l:"CC BY 2.0"}
+ ];
+ document.getElementById('credits').textContent="Sample photos: "+credits.map(function(x){return '"'+x.t+'" by '+x.c+' ('+x.l+')';}).join('; ')+". Real photos of your business will replace these.";
+ var tabs=document.querySelectorAll('.tab'),dl=document.getElementById('dl'),rt=document.getElementById('rt');
+ tabs.forEach(function(b){b.addEventListener('click',function(){
+  tabs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  var t=b.getAttribute('data-t');
+  dl.textContent=t==='Room'?'Check-in date':(t==='Table'?'Date':'Event date');
+  rt.style.display=t==='Room'?'block':'none';
+ });});
+ document.getElementById('enq').addEventListener('submit',function(e){
+  e.preventDefault();document.getElementById('ok').style.display='block';
+ });
+ document.querySelectorAll('#links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('links').classList.remove('open')})});
+})();
+</script>
+</body>
+</html>
