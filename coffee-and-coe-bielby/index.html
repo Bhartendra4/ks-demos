@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coffee &amp; Coe — Village Tea Room, Bielby, East Yorkshire</title>
+<meta name="description" content="Coffee &amp; Coe — a small village tea room in Bielby, near York. Coffee, tea, homemade cakes and scones.">
+<style>
+:root{--cream:#fbf6ee;--paper:#fffdf9;--ink:#2e2620;--muted:#6f6258;--sage:#5f7a61;--sage-d:#465c48;--rose:#b5544b;--line:#e8ddcf;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.15}
+a{color:inherit}
+img{display:block;max-width:100%}
+.ribbon{background:var(--ink);color:#f3e9dc;font-size:.78rem;text-align:center;padding:.45rem 1rem;letter-spacing:.02em}
+.ribbon b{color:#fff;font-weight:600}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(251,246,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem}
+.logo{font-family:Georgia,serif;font-size:1.35rem;text-decoration:none}
+.logo span{color:var(--rose)}
+.nav-in nav a{font-size:.9rem;text-decoration:none;margin-left:1.2rem;color:var(--muted)}
+.nav-in nav a:hover{color:var(--ink)}
+@media(max-width:640px){.nav-in nav{display:none}}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,22,16,.15) 0%,rgba(30,22,16,.35) 45%,rgba(30,22,16,.82) 100%)}
+.hero-in{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:3rem 1.2rem 3.5rem;width:100%}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;opacity:.9}
+.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);margin:.4rem 0 .6rem}
+.hero p{max-width:34rem;font-size:1.08rem;opacity:.95}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.25rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--sage);color:#fff}.btn-p:hover{background:var(--sage-d)}
+.btn-l{background:rgba(255,255,255,.95);color:var(--ink)}
+.btn-o{border:1.5px solid var(--ink);color:var(--ink)}
+section{padding:4.5rem 1.2rem}
+.wrap{max-width:1080px;margin:auto}
+.sec-h{text-align:center;max-width:40rem;margin:0 auto 2.6rem}
+.sec-h h2{font-size:clamp(1.9rem,4.5vw,2.6rem);margin-bottom:.5rem}
+.sec-h p{color:var(--muted)}
+.intro{background:var(--paper);border-bottom:1px solid var(--line)}
+.intro .wrap{display:grid;gap:2rem;grid-template-columns:1fr;align-items:center}
+.intro blockquote{font-family:Georgia,serif;font-size:clamp(1.35rem,3.2vw,1.8rem);line-height:1.35}
+.intro blockquote em{color:var(--rose);font-style:normal}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.feat{border:1px solid var(--line);border-radius:var(--r);padding:1rem;background:var(--cream)}
+.feat b{display:block;font-family:Georgia,serif;font-weight:normal;font-size:1.1rem}
+.feat small{color:var(--muted)}
+@media(min-width:820px){.intro .wrap{grid-template-columns:1.2fr 1fr}}
+.cards{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--paper);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 22px rgba(60,40,20,.06);display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card div{padding:1.2rem 1.3rem 1.4rem;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:1.4rem;margin-bottom:.35rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.price{margin-top:.9rem;font-size:.82rem;color:var(--sage-d);font-weight:600;letter-spacing:.03em}
+.info{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid2{display:grid;gap:1.4rem;grid-template-columns:1fr}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;background:var(--cream)}
+.box h3{font-size:1.5rem;margin-bottom:.8rem}
+.box p{color:var(--muted);margin-bottom:.6rem}
+.hours li{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed var(--line);list-style:none}
+.hours li span:last-child{color:var(--muted)}
+.map{margin-top:1rem;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#e9e2d6}
+.map iframe{width:100%;height:100%;border:0}
+.contact{text-align:center}
+.contact .btns{justify-content:center}
+.contact .sm{color:var(--muted);font-size:.9rem;margin-top:1.2rem}
+footer{background:var(--ink);color:#cfc2b4;padding:2.4rem 1.2rem 6rem;font-size:.85rem}
+footer .wrap{display:grid;gap:.8rem}
+footer .logo{color:#fff;font-size:1.2rem}
+footer .credits{font-size:.72rem;opacity:.75;line-height:1.5}
+footer .credits a{color:#cfc2b4}
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:20;display:flex;gap:.5rem}
+.fab a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:.72rem;font-weight:700}
+.fab .wa{background:#25D366}.fab .ph{background:var(--sage)}
+svg{width:18px;height:18px;fill:currentColor}
+.fab svg{width:24px;height:24px}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Demo design by <b>KS Digital Studio</b> — for Coffee &amp; Coe</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="#top" class="logo">Coffee <span>&amp;</span> Coe</a>
+    <nav><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <img src="img/hero.jpg" alt="A Victoria sponge cake with jam and cream" fetchpriority="high">
+  <div class="hero-in">
+    <div class="eyebrow">Village tea room · Bielby, East Yorkshire</div>
+    <h1>Coffee &amp; Coe</h1>
+    <p>A small, friendly village tea room — good coffee, a proper pot of tea and homemade cakes, a short drive from York and Pocklington.</p>
+    <div class="btns">
+      <a class="btn btn-p" href="tel:+447495080802"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>Call us</a>
+      <a class="btn btn-l" href="#menu">See what we serve</a>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <blockquote>Pull up a chair, slow down for a while and enjoy a <em>cuppa and a slice of something homemade</em> in the heart of the village.</blockquote>
+    <div class="feats">
+      <div class="feat"><b>Fresh coffee</b><small>Made to order</small></div>
+      <div class="feat"><b>Pots of tea</b><small>The proper way</small></div>
+      <div class="feat"><b>Homemade bakes</b><small>Cakes &amp; scones</small></div>
+      <div class="feat"><b>Village setting</b><small>Bielby, YO42</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>From our counter</h2>
+      <p>A taste of what you can enjoy with us. Our full menu changes with the seasons — just ask when you visit.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="img/coffee.jpg" alt="A cappuccino with latte art" loading="lazy">
+        <div><h3>Coffee &amp; Hot Drinks</h3><p>Cappuccinos, lattes, Americanos and hot chocolate, made fresh to order — the perfect excuse to stop by.</p><span class="price">Price on request</span></div>
+      </article>
+      <article class="card">
+        <img src="img/scones.jpg" alt="Scones with jam, butter and a pot of tea" loading="lazy">
+        <div><h3>Tea &amp; Scones</h3><p>A pot of tea with warm scones, jam and butter — a timeless tea-room treat for a slow afternoon.</p><span class="price">Price on request</span></div>
+      </article>
+      <article class="card">
+        <img src="img/cake.jpg" alt="A slice of Victoria sponge with raspberries" loading="lazy">
+        <div><h3>Homemade Cakes</h3><p>A changing selection of homemade cakes and bakes. Ask us about whole cakes for celebrations.</p><span class="price">Price on request</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="visit">
+  <div class="wrap">
+    <div class="sec-h"><h2>Visit us</h2><p>Find us in the village of Bielby, near York.</p></div>
+    <div class="grid2">
+      <div class="box">
+        <h3>Opening times</h3>
+        <ul class="hours">
+          <li><span>Monday – Friday</span><span>To be confirmed</span></li>
+          <li><span>Saturday</span><span>To be confirmed</span></li>
+          <li><span>Sunday</span><span>To be confirmed</span></li>
+        </ul>
+        <p style="margin-top:1rem;font-size:.9rem">Times can change with the seasons — give us a quick call before you set off.</p>
+      </div>
+      <div class="box">
+        <h3>Where to find us</h3>
+        <p>Coffee &amp; Coe<br>Hollycroft Court<br>Bielby, York<br>YO42 4JL</p>
+        <div class="map"><iframe title="Map of Bielby YO42 4JL" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=YO42%204JL&amp;z=14&amp;output=embed"></iframe></div>
+        <div class="btns"><a class="btn btn-o" href="https://maps.google.com/?q=YO42+4JL" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-h"><h2>Get in touch</h2><p>Questions, table bookings or a cake for a special day? We'd love to hear from you.</p></div>
+    <div class="btns">
+      <a class="btn btn-p" href="tel:+447495080802"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>07495 080802</a>
+      <a class="btn btn-o" href="https://wa.me/447495080802" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-o" href="mailto:richard.hollycroft@gmail.com">Email us</a>
+    </div>
+    <p class="sm">richard.hollycroft@gmail.com</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Coffee &amp; Coe</div>
+    <div>Village tea room · Hollycroft Court, Bielby, York YO42 4JL · 07495 080802</div>
+    <div class="credits" id="credits">Sample photos: <a href="https://commons.wikimedia.org/w/index.php?curid=71320918" target="_blank" rel="noopener">Victoria Sponge Cake</a> by Simone Coletta (CC BY-SA 3.0); <a href="https://www.flickr.com/photos/36076466@N08/27714541964" target="_blank" rel="noopener">Cappuccino, coffee cup</a> by Epicantus (CC BY 2.0); <a href="https://www.flickr.com/photos/74105777@N00/225393333" target="_blank" rel="noopener">Tea and scones</a> by adactio (CC BY 2.0); <a href="https://www.flickr.com/photos/21607251@N05/7362895754" target="_blank" rel="noopener">Victoria Sponge Slice</a> by Carwyn Lloyd Jones - Dylunio Creadigol (CC BY 2.0). Real photos of your business will replace these.</div>
+    <div class="credits">Demo website designed by KS Digital Studio · ksdigitalstudio.in</div>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="wa" href="https://wa.me/447495080802" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg></a>
+  <a class="ph" href="tel:+447495080802" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+</div>
+
+</body>
+</html>
