@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bacca Bakery — Organic Sourdough in Tākaka, Golden Bay</title>
+<meta name="description" content="Bacca Bakery, Tākaka: organic stone-milled sourdough, traditional breads and pastries. Shop & bakery Wed–Sat 8am–3pm.">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{--crust:#8a4b1f;--crust-d:#5e3112;--flour:#fbf6ee;--rye:#2b211a;--wheat:#e8c98f;--ink:#2b211a;--muted:#6f6257;--line:#eadfce}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Helvetica Neue",Arial,system-ui,sans-serif;color:var(--ink);background:var(--flour);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15}
+a{color:inherit}
+img{display:block;max-width:100%}
+.ribbon{background:var(--rye);color:#f3e6cf;font-size:.78rem;text-align:center;padding:.45rem 1rem;letter-spacing:.02em}
+.ribbon b{color:var(--wheat);font-weight:600}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem}
+.logo{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--crust-d);text-decoration:none;letter-spacing:.01em}
+.logo span{display:block;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.links{display:flex;gap:1.4rem;font-size:.92rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--crust)}
+@media(max-width:720px){.links{display:none}}
+.hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;color:#fff;background:#3a2414 url(img/hero.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,18,8,.15) 0%,rgba(30,18,8,.55) 50%,rgba(30,18,8,.88) 100%)}
+.hero .in{position:relative;max-width:1100px;width:100%;margin:auto;padding:3rem 1.2rem 3.6rem}
+.tag{display:inline-block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(232,201,143,.18);border:1px solid rgba(232,201,143,.6);color:var(--wheat);padding:.35rem .8rem;border-radius:99px;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.5rem,7vw,4.6rem);margin-bottom:.7rem;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.hero p{font-size:clamp(1rem,2.4vw,1.2rem);max-width:560px;opacity:.95;margin-bottom:1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.35rem;border-radius:10px;font-weight:600;text-decoration:none;font-size:.97rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.btn-p{background:var(--wheat);color:var(--rye)}
+.btn-g{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn-d{background:var(--crust);color:#fff}
+.strip{background:var(--crust-d);color:#f6e8d0}
+.strip .in{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1.3rem 1.2rem;text-align:center;font-size:.92rem}
+.strip b{display:block;color:var(--wheat);font-family:Georgia,serif;font-size:1.05rem}
+@media(max-width:640px){.strip .in{grid-template-columns:1fr;gap:.8rem}}
+section{padding:4.5rem 1.2rem}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{color:var(--crust);font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:1rem;color:var(--rye)}
+.lead{color:var(--muted);max-width:640px;font-size:1.05rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(60,35,15,.05);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(60,35,15,.12)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .b{padding:1.3rem 1.3rem 1.5rem}
+.card h3{font-size:1.3rem;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.95rem}
+.card .pr{margin-top:.9rem;font-size:.82rem;font-weight:600;color:var(--crust)}
+.about{background:#f3e9d8}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:2rem}}
+.about img{border-radius:18px;box-shadow:0 18px 40px rgba(60,35,15,.18);aspect-ratio:4/3;object-fit:cover;width:100%}
+.ticks{list-style:none;margin-top:1.4rem;display:grid;gap:.7rem}
+.ticks li{padding-left:1.8rem;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.45rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--crust);box-shadow:0 0 0 4px rgba(138,75,31,.15)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2rem}
+@media(max-width:760px){.info{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem}
+.box h3{font-size:1.25rem;margin-bottom:1rem}
+.hours{width:100%;border-collapse:collapse;font-size:.97rem}
+.hours td{padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.off td:last-child{color:var(--muted);font-weight:400}
+.hours tr.today td{color:var(--crust)}
+.note{font-size:.82rem;color:var(--muted);margin-top:.9rem}
+.map{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:1rem;aspect-ratio:16/10;background:#eee}
+.map iframe{width:100%;height:100%;border:0}
+.contact{background:var(--rye);color:#f3e6cf;text-align:center}
+.contact h2{color:#fff}
+.contact .lead{color:#d6c6ad;margin:0 auto 2rem}
+.contact .btns{justify-content:center}
+.mail{margin-top:1.4rem;font-size:.95rem;color:#d6c6ad}
+.mail a{color:var(--wheat)}
+footer{background:#1d1611;color:#a8998a;font-size:.8rem;padding:2rem 1.2rem;text-align:center;line-height:1.7}
+footer .wrap>*+*{margin-top:.6rem}
+footer a{color:#cdbfae}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--crust);color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);text-decoration:none}
+.fab svg{width:24px;height:24px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Demo design by <b>KS Digital Studio</b> — for Bacca Bakery</div>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#top">Bacca Bakery<span>Tākaka · Golden Bay</span></a>
+    <nav class="links">
+      <a href="#bake">What we bake</a>
+      <a href="#about">Our bread</a>
+      <a href="#visit">Visit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Bacca Bakery">
+    <div class="in">
+      <span class="tag">Organic · Stone-milled · Sourdough</span>
+      <h1>Bacca Bakery</h1>
+      <p>Slow-fermented organic sourdough, traditional breads and pastries, baked fresh in Tākaka, Golden Bay.</p>
+      <div class="btns">
+        <a class="btn btn-p" href="#visit">Opening hours</a>
+        <a class="btn btn-g" href="mailto:baccafoods@gmail.com?subject=Enquiry%20for%20Bacca%20Bakery">Email us</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="in">
+      <div><b>Wed – Sat</b>8am – 3pm</div>
+      <div><b>2 Motupipi Street</b>Tākaka 7110</div>
+      <div><b>Organic</b>Stone-milled flour</div>
+    </div>
+  </div>
+
+  <section id="bake">
+    <div class="wrap">
+      <p class="eyebrow reveal">Fresh from the oven</p>
+      <h2 class="reveal">What we bake</h2>
+      <p class="lead reveal">Everything is made by hand in small batches. Here is a taste of what you'll find on the shelves — ask in store for today's bake.</p>
+      <div class="cards">
+        <article class="card reveal">
+          <img src="img/bread.jpg" alt="Seeded wholemeal sourdough loaves" loading="lazy" width="900" height="600">
+          <div class="b">
+            <h3>Sourdough &amp; traditional breads</h3>
+            <p>Organic, stone-milled sourdough with a deep crust and open crumb, alongside classic everyday loaves.</p>
+            <div class="pr">Price on request</div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="img/pastry.jpg" alt="Basket of golden croissants" loading="lazy" width="900" height="505">
+          <div class="b">
+            <h3>Pastries</h3>
+            <p>Flaky, buttery bakes including spelt croissants and wholemeal danishes — perfect with your morning coffee.</p>
+            <div class="pr">Price on request</div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="img/sweet.jpg" alt="Glazed cinnamon rolls" loading="lazy" width="900" height="675">
+          <div class="b">
+            <h3>Specialty &amp; sweet treats</h3>
+            <p>Seasonal specials and sweet bakes such as rye brownies — check our pages for restaurant pop-ups and specials.</p>
+            <div class="pr">Price on request</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap two">
+      <div class="reveal">
+        <p class="eyebrow">Our bread</p>
+        <h2>Real bread, made slowly</h2>
+        <p class="lead">We bake with organic, stone-milled flour and give our dough the time it needs. The result is bread with real flavour, a crackling crust and a crumb that keeps well all week.</p>
+        <ul class="ticks">
+          <li>Organic, stone-milled flours</li>
+          <li>Naturally leavened sourdough</li>
+          <li>Small batches, baked fresh</li>
+          <li>Wheelchair-accessible shop</li>
+        </ul>
+      </div>
+      <img class="reveal" src="img/hero.jpg" alt="Freshly baked sourdough loaves cooling on a rack" loading="lazy" width="1600" height="900">
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <p class="eyebrow reveal">Come and see us</p>
+      <h2 class="reveal">Hours &amp; location</h2>
+      <div class="info">
+        <div class="box reveal">
+          <h3>Shop &amp; bakery hours</h3>
+          <table class="hours" id="hours">
+            <tr data-d="1" class="off"><td>Monday</td><td>Closed</td></tr>
+            <tr data-d="2" class="off"><td>Tuesday</td><td>Closed</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>8:00am – 3:00pm</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>8:00am – 3:00pm</td></tr>
+            <tr data-d="5"><td>Friday</td><td>8:00am – 3:00pm</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>8:00am – 3:00pm</td></tr>
+            <tr data-d="0" class="off"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+          <p class="note">Hours can change with the seasons — drop us an email if you're making a special trip.</p>
+        </div>
+        <div class="box reveal">
+          <h3>Find us</h3>
+          <p><b>Bacca Bakery</b><br>2 Motupipi Street<br>Tākaka 7110, Golden Bay<br>New Zealand</p>
+          <div class="map">
+            <iframe title="Map to Bacca Bakery" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=2+Motupipi+Street,+Takaka+7110,+New+Zealand&amp;output=embed"></iframe>
+          </div>
+          <div class="btns" style="margin-top:1rem">
+            <a class="btn btn-d" href="https://www.google.com/maps/dir/?api=1&amp;destination=2+Motupipi+Street,+Takaka+7110,+New+Zealand" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow reveal" style="color:var(--wheat)">Say hello</p>
+      <h2 class="reveal">Orders &amp; enquiries</h2>
+      <p class="lead reveal">Want to reserve loaves, ask about a special bake or check what's on this week? Send us a quick email and we'll get back to you.</p>
+      <div class="btns reveal">
+        <a class="btn btn-p" href="mailto:baccafoods@gmail.com?subject=Bread%20order%20enquiry">Email an order enquiry</a>
+        <a class="btn btn-g" href="https://www.google.com/maps/dir/?api=1&amp;destination=2+Motupipi+Street,+Takaka+7110,+New+Zealand" target="_blank" rel="noopener">Directions</a>
+      </div>
+      <p class="mail reveal">Email: <a href="mailto:baccafoods@gmail.com">baccafoods@gmail.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="yr">2026</span> Bacca Bakery · 2 Motupipi Street, Tākaka 7110, Golden Bay, New Zealand</p>
+    <p id="credits">Sample photos: Sourdough bread loaves baked in parchment paper and cooling on racks by Nutrition, Food Safety &amp; Health (CC0 1.0) · Loaves using six-seed wholemeal dough by treehouse1977 (CC BY-SA 2.0) · cinnamon rolls by EvelynGiggles (CC BY 2.0) · Free croissant bakery's display image via rawpixel (CC0 1.0). Real photos of your business will replace these.</p>
+    <p>Demo website designed by <a href="https://www.ksdigitalstudio.in" target="_blank" rel="noopener">KS Digital Studio</a></p>
+  </div>
+</footer>
+
+<a class="fab" href="mailto:baccafoods@gmail.com" aria-label="Email Bacca Bakery">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</a>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var d=new Date().getDay(),r=document.querySelector('#hours tr[data-d="'+d+'"]');
+  if(r)r.classList.add('today');
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
