@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plus Point Tailors &amp; Cloth — Gota, Ahmedabad</title>
+<meta name="description" content="Plus Point Tailors & Cloth — custom stitching, alterations and fabric in Vandemataram City, New S.G. Road, Gota, Ahmedabad.">
+<style>
+:root{--ink:#1d2340;--indigo:#26306b;--gold:#c99a3b;--cream:#faf6ee;--muted:#5d6278;--line:#e7dfcf;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.ribbon{background:var(--ink);color:#e9e3d4;font-size:.78rem;text-align:center;padding:.45rem 1rem;letter-spacing:.02em}
+.ribbon b{color:var(--gold);font-weight:600}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(250,246,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.25rem}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:700;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--gold)}
+.nav-links{display:none;gap:1.6rem;font-size:.95rem}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.35rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;transition:transform .15s,box-shadow .15s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(29,35,64,.18)}
+.btn-gold{background:var(--gold);color:#1d1606}
+.btn-wa{background:#1f9d55;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.btn-dark{background:var(--indigo);color:#fff}
+.btn-sm{padding:.55rem 1rem;font-size:.85rem}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,35,64,.25) 0%,rgba(29,35,64,.55) 45%,rgba(20,24,46,.92) 100%)}
+.hero-in{position:relative;z-index:2;max-width:1120px;margin:auto;width:100%;padding:3rem 1.25rem 4rem}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:600}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.08;font-weight:700;max-width:14ch}
+.hero .gu{font-size:1.1rem;margin:.9rem 0 .4rem;color:#f1e6cc}
+.hero p.lead{font-size:1.08rem;max-width:42ch;color:#e3e5ef;margin-bottom:1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+section{padding:4.5rem 1.25rem}
+.wrap{max-width:1120px;margin:auto}
+.sec-head{max-width:640px;margin-bottom:2.5rem}
+.sec-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;margin:.3rem 0 .7rem}
+.sec-head p{color:var(--muted)}
+.kicker{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.strip{background:var(--indigo);color:#fff;padding:1.4rem 1.25rem}
+.strip .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;text-align:center;font-size:.92rem}
+.strip b{display:block;font-family:Georgia,serif;font-size:1.05rem;color:var(--gold)}
+.cards{display:grid;gap:1.4rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(29,35,64,.12)}
+.card img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.card-body{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;flex:1}
+.card h3{font-family:Georgia,serif;font-size:1.3rem;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.card ul{list-style:none;margin:.9rem 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.card li{font-size:.78rem;background:var(--cream);border:1px solid var(--line);padding:.25rem .65rem;border-radius:999px}
+.price{font-size:.85rem;font-weight:600;color:var(--indigo)}
+.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;gap:1.2rem;counter-reset:s}
+.step{padding:1.5rem;border-radius:var(--radius);background:var(--cream);border:1px solid var(--line);position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--gold);color:#1d1606;font-weight:700;margin-bottom:.8rem}
+.step h3{font-size:1.05rem;margin-bottom:.3rem}
+.step p{color:var(--muted);font-size:.93rem}
+.info{display:grid;gap:1.4rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+.panel h3{font-family:Georgia,serif;font-size:1.35rem;margin-bottom:1rem}
+.hours{width:100%;border-collapse:collapse;font-size:.95rem}
+.hours td{padding:.6rem 0;border-bottom:1px dashed var(--line)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--indigo)}
+.open-badge{display:inline-block;margin-top:1rem;font-size:.82rem;padding:.3rem .8rem;border-radius:999px;background:var(--cream);border:1px solid var(--line)}
+.addr{font-style:normal;color:var(--muted);margin-bottom:1rem}
+.map{border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#eee}
+.map iframe{width:100%;height:100%;border:0}
+.contact{background:var(--ink);color:#fff}
+.contact .sec-head p{color:#c5c9db}
+.c-grid{display:grid;gap:1rem}
+.c-item{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.3rem;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-decoration:none;transition:background .15s}
+.c-item:hover{background:rgba(255,255,255,.12)}
+.c-ico{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1d1606;flex:none}
+.c-ico svg{width:1.2rem;height:1.2rem}
+.c-item small{display:block;color:#aeb3c9;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}
+.c-item span{font-weight:600;word-break:break-all}
+form.enq{margin-top:2rem;display:grid;gap:.8rem;background:rgba(255,255,255,.04);padding:1.5rem;border-radius:var(--radius);border:1px solid rgba(255,255,255,.12)}
+form.enq h3{font-family:Georgia,serif;font-size:1.25rem}
+form.enq label{font-size:.82rem;color:#c5c9db}
+form.enq input,form.enq select,form.enq textarea{width:100%;padding:.8rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+form.enq select option{color:#111}
+form.enq textarea{min-height:90px;resize:vertical}
+.note{font-size:.8rem;color:#aeb3c9}
+footer{background:#14182e;color:#9da2bb;font-size:.82rem;padding:2rem 1.25rem 6rem}
+footer .wrap{display:grid;gap:.8rem}
+footer .credits{font-size:.74rem;color:#7d8299}
+footer .credits a{color:#9da2bb}
+.fab{position:fixed;bottom:1rem;left:1rem;right:1rem;z-index:30;display:flex;gap:.6rem}
+.fab a{flex:1;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+@media(min-width:720px){
+ .nav-links{display:flex}
+ .strip .wrap{grid-template-columns:repeat(4,1fr)}
+ .cards{grid-template-columns:repeat(3,1fr)}
+ .steps{grid-template-columns:repeat(4,1fr)}
+ .info{grid-template-columns:1fr 1.3fr}
+ .c-grid{grid-template-columns:repeat(3,1fr)}
+ .fab{display:none}
+ footer{padding-bottom:2rem}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by <b>KS Digital Studio</b> — for Plus Point Tailors &amp; Cloth</div>
+
+<header class="nav">
+ <div class="nav-in">
+  <a class="logo" href="#top">Plus Point <span>Tailors</span></a>
+  <nav class="nav-links">
+   <a href="#services">Services</a><a href="#how">How it works</a><a href="#visit">Visit</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-dark btn-sm" href="tel:+919726560071">Call now</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+ <img src="img/hero.jpg" alt="Tailor stitching fabric on a sewing machine" fetchpriority="high">
+ <div class="hero-in">
+  <span class="eyebrow">Gota · New S.G. Road · Ahmedabad</span>
+  <h1>Plus Point Tailors &amp; Cloth</h1>
+  <p class="gu">માપ તમારું, ફિટિંગ પરફેક્ટ</p>
+  <p class="lead">Made-to-measure stitching, neat alterations and quality cloth — all under one roof in Vandemataram City.</p>
+  <div class="cta">
+   <a class="btn btn-wa" href="https://wa.me/919726560071?text=Hello%20Plus%20Point%20Tailors%2C%20I%20would%20like%20to%20ask%20about%20stitching." target="_blank" rel="noopener">WhatsApp us</a>
+   <a class="btn btn-gold" href="tel:+919726560071">Call 97265 60071</a>
+   <a class="btn btn-ghost" href="#visit">Shop timings</a>
+  </div>
+ </div>
+</section>
+
+<div class="strip">
+ <div class="wrap">
+  <div><b>Custom stitching</b>Made to your measurements</div>
+  <div><b>Alterations</b>Fitting, length &amp; repairs</div>
+  <div><b>Cloth</b>Choose fabric in-store</div>
+  <div><b>Open 7 days</b>Mon–Sat till 10 pm</div>
+ </div>
+</div>
+
+<section id="services">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="kicker">What we do</span>
+   <h2>Clothes that fit the way they should</h2>
+   <p>Bring your own fabric or pick cloth at the shop — we take your measurements and stitch it with care.</p>
+  </div>
+  <div class="cards">
+   <article class="card">
+    <img src="img/c1.jpg" alt="Tailoring scissors, measuring tape and pin cushion on suit fabric" loading="lazy">
+    <div class="card-body">
+     <h3>Custom Stitching</h3>
+     <p>Garments made from scratch to your exact measurements, with the fit and finish you ask for.</p>
+     <ul><li>Shirts &amp; trousers</li><li>Ethnic wear</li><li>Occasion wear</li></ul>
+     <span class="price">Price on request</span>
+    </div>
+   </article>
+   <article class="card">
+    <img src="img/c2.jpg" alt="Colourful printed fabric" loading="lazy">
+    <div class="card-body">
+     <h3>Cloth &amp; Fabric</h3>
+     <p>See and feel fabric in-store, then get it stitched right here — no running between shops.</p>
+     <ul><li>Shirting</li><li>Suiting</li><li>Dress material</li></ul>
+     <span class="price">Visit the shop to see the range</span>
+    </div>
+   </article>
+   <article class="card">
+    <img src="img/c3.jpg" alt="Row of colourful thread spools" loading="lazy">
+    <div class="card-body">
+     <h3>Alterations &amp; Repairs</h3>
+     <p>Loose, tight, too long? We adjust ready-made and old clothes so they feel new again.</p>
+     <ul><li>Fitting</li><li>Length</li><li>Zips &amp; buttons</li></ul>
+     <span class="price">Price on request</span>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="how" id="how">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="kicker">How it works</span>
+   <h2>Simple, from measurement to delivery</h2>
+  </div>
+  <div class="steps">
+   <div class="step"><h3>Message or visit</h3><p>WhatsApp us what you need, or just drop in at the shop.</p></div>
+   <div class="step"><h3>Pick your cloth</h3><p>Bring your fabric or choose from what we have.</p></div>
+   <div class="step"><h3>Measurements</h3><p>We note your measurements and the style you want.</p></div>
+   <div class="step"><h3>Trial &amp; pickup</h3><p>Collect on the agreed date — we fix any small fitting change.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="visit">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="kicker">Visit us</span>
+   <h2>Timings &amp; location</h2>
+  </div>
+  <div class="info">
+   <div class="panel">
+    <h3>Opening hours</h3>
+    <table class="hours" id="hours">
+     <tr data-d="1"><td>Monday</td><td>9:00 am – 10:00 pm</td></tr>
+     <tr data-d="2"><td>Tuesday</td><td>9:00 am – 10:00 pm</td></tr>
+     <tr data-d="3"><td>Wednesday</td><td>9:00 am – 10:00 pm</td></tr>
+     <tr data-d="4"><td>Thursday</td><td>9:00 am – 10:00 pm</td></tr>
+     <tr data-d="5"><td>Friday</td><td>9:00 am – 10:00 pm</td></tr>
+     <tr data-d="6"><td>Saturday</td><td>9:00 am – 10:00 pm</td></tr>
+     <tr data-d="0"><td>Sunday</td><td>9:00 am – 7:00 pm</td></tr>
+    </table>
+    <span class="open-badge" id="openBadge">Open 7 days a week</span>
+   </div>
+   <div class="panel">
+    <h3>Find the shop</h3>
+    <address class="addr">Shop No. 14, 1st Floor, Shukan Apartment,<br>Vandemataram City, New S.G. Road,<br>Gota, Ahmedabad, Gujarat 382481</address>
+    <div class="map"><iframe title="Map to Plus Point Tailors & Cloth" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Shukan+Apartment+Vandemataram+City+Gota+Ahmedabad&amp;output=embed"></iframe></div>
+    <p style="margin-top:1rem"><a class="btn btn-dark btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Shukan+Apartment+Vandemataram+City+Gota+Ahmedabad" target="_blank" rel="noopener">Get directions</a></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="kicker">Contact</span>
+   <h2>Talk to us about your next outfit</h2>
+   <p>Call, WhatsApp or email — we usually reply during shop hours.</p>
+  </div>
+  <div class="c-grid">
+   <a class="c-item" href="tel:+919726560071"><span class="c-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><small>Call</small><span>97265 60071</span></div></a>
+   <a class="c-item" href="https://wa.me/919726560071" target="_blank" rel="noopener"><span class="c-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1 5 5 0 0 1-1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.9 2.1a.6.6 0 0 1 0 .5 2 2 0 0 1-.3.5l-.4.5c-.2.2-.3.3-.1.7a8.2 8.2 0 0 0 1.5 1.9 7.4 7.4 0 0 0 2.2 1.3c.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3a2.4 2.4 0 0 1-.1 1.3z"/></svg></span><div><small>WhatsApp</small><span>Chat with us</span></div></a>
+   <a class="c-item" href="mailto:pluspointailor@gmail.com"><span class="c-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg></span><div><small>Email</small><span>pluspointailor@gmail.com</span></div></a>
+  </div>
+
+  <form class="enq" id="enq">
+   <h3>Send a quick enquiry</h3>
+   <div><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
+   <div><label for="s">What do you need?</label>
+    <select id="s"><option>Custom stitching</option><option>Alteration / repair</option><option>Cloth / fabric</option><option>Something else</option></select></div>
+   <div><label for="m">Details (optional)</label><textarea id="m" placeholder="e.g. 2 shirts, need by next week"></textarea></div>
+   <button class="btn btn-wa" type="submit">Send on WhatsApp</button>
+   <p class="note">Opens WhatsApp with your message ready — nothing is stored on this page.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b style="color:#e9e3d4">Plus Point Tailors &amp; Cloth</b> · Shop 14, Shukan Apartment, Vandemataram City, New S.G. Road, Gota, Ahmedabad 382481 · <a href="tel:+919726560071">97265 60071</a> · <a href="https://www.facebook.com/pluspointailor/" target="_blank" rel="noopener">Facebook</a></div>
+  <div class="credits">Sample photos: <a href="https://commons.wikimedia.org/w/index.php?curid=29106159" target="_blank" rel="noopener">“Tailor sewing machine”</a> by Sajid213 (CC BY-SA 3.0); <a href="https://www.flickr.com/photos/141761303@N08/36756249676" target="_blank" rel="noopener">“Tailoring Tools”</a> by amtec_photos (CC BY-SA 2.0); <a href="https://stocksnap.io/photo/colorful-sari-DC17RTS8K9" target="_blank" rel="noopener">“Colorful Sari”</a> by Seacoast Sage (CC0 1.0); <a href="https://stocksnap.io/photo/thread-spools-OT78IG5U1C" target="_blank" rel="noopener">“Thread Spools”</a> by Patryk Dziejma (CC0 1.0). Real photos of your business will replace these.</div>
+  <div>Demo website design by KS Digital Studio · <a href="https://www.ksdigitalstudio.in" target="_blank" rel="noopener">ksdigitalstudio.in</a></div>
+ </div>
+</footer>
+
+<div class="fab">
+ <a class="btn btn-gold" href="tel:+919726560071">Call</a>
+ <a class="btn btn-wa" href="https://wa.me/919726560071" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+ var now=new Date(), d=now.getDay(), h=now.getHours()+now.getMinutes()/60;
+ var row=document.querySelector('#hours tr[data-d="'+d+'"]'); if(row) row.className='today';
+ var close=d===0?19:22, open=h>=9&&h<close;
+ document.getElementById('openBadge').textContent=open?'● Open now — closes '+(d===0?'7 pm':'10 pm'):'Closed now — opens 9 am';
+ document.getElementById('enq').addEventListener('submit',function(e){
+  e.preventDefault();
+  var t='Hello Plus Point Tailors, I am '+document.getElementById('n').value+'. I need: '+document.getElementById('s').value+'. '+document.getElementById('m').value;
+  window.open('https://wa.me/919726560071?text='+encodeURIComponent(t),'_blank','noopener');
+ });
+})();
+</script>
+</body>
+</html>
