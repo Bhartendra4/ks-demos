@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wimmera Bakery — Nhill, Victoria</title>
+<meta name="description" content="Wimmera Bakery, 16 Nelson Street, Nhill VIC. Fresh bread, pies, sausage rolls, cakes and slices baked locally.">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{--cream:#fbf6ee;--crust:#8a4b1f;--crust-dk:#5e3012;--wheat:#e7b765;--ink:#2a1d14;--muted:#6f5d4f;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.ribbon{background:var(--ink);color:#f3e6d3;font-size:.8rem;text-align:center;padding:.45rem 1rem}
+.ribbon a{color:var(--wheat)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1rem}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(251,246,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.2rem;color:var(--crust-dk);text-decoration:none;letter-spacing:.3px}
+.logo span{color:var(--wheat)}
+nav a{text-decoration:none;font-size:.92rem;margin-left:1.1rem;color:var(--muted)}
+nav a:hover{color:var(--crust)}
+@media(max-width:640px){nav a:not(.cta-sm){display:none}}
+.cta-sm{background:var(--crust);color:#fff!important;padding:.4rem .85rem;border-radius:999px}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,16,6,.25) 0%,rgba(30,16,6,.55) 45%,rgba(30,16,6,.88) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:3.2rem;padding-top:6rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;color:var(--wheat);font-weight:600}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;margin:.4rem 0 .8rem}
+.hero p{max-width:540px;font-size:1.08rem;color:#f4e9da}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:600;padding:.8rem 1.3rem;border-radius:999px;font-size:.98rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--wheat);color:var(--ink)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn-dark{background:var(--crust);color:#fff}
+.btn-line{border:1.5px solid var(--crust);color:var(--crust)}
+section{padding:4.5rem 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 2.6rem}
+.sec-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,4.5vw,2.5rem);color:var(--crust-dk);margin:.3rem 0 .6rem}
+.sec-head p{color:var(--muted)}
+.eyebrow.dk{color:var(--crust)}
+.grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 24px rgba(94,48,18,.07);display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .body{padding:1.15rem 1.25rem 1.35rem;flex:1;display:flex;flex-direction:column}
+.card h3{font-family:Georgia,serif;font-size:1.25rem;color:var(--crust-dk);margin-bottom:.35rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.price{margin-top:.8rem;font-size:.82rem;font-weight:600;color:var(--crust);text-transform:uppercase;letter-spacing:.08em}
+.band{background:var(--crust-dk);color:#f6ead9}
+.band .sec-head h2{color:#fff}
+.band .sec-head p{color:#e2cdb3}
+.feat{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.feat div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:1.3rem}
+.feat h3{font-size:1.05rem;color:var(--wheat);margin-bottom:.3rem}
+.feat p{font-size:.94rem;color:#ead9c3}
+.two{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:stretch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.panel h3{font-family:Georgia,serif;color:var(--crust-dk);font-size:1.35rem;margin-bottom:.8rem}
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.97rem}
+.hours li:last-child{border:0}
+.note{font-size:.85rem;color:var(--muted);margin-top:.9rem}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:300px;background:#efe5d6}
+.map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+.contact-list{list-style:none;margin:.4rem 0 1.2rem}
+.contact-list li{padding:.45rem 0;font-size:1rem}
+.contact-list b{display:inline-block;min-width:78px;color:var(--muted);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+form{display:grid;gap:.75rem}
+input,textarea,select{width:100%;font:inherit;padding:.75rem .9rem;border:1px solid var(--line);border-radius:12px;background:var(--cream)}
+textarea{min-height:110px;resize:vertical}
+button{font:inherit;cursor:pointer;border:0}
+footer{background:var(--ink);color:#cbb9a6;padding:2.5rem 0 5.5rem;font-size:.88rem}
+footer .logo{color:#fff}
+.credits{margin-top:1.2rem;font-size:.74rem;color:#9b8a78;line-height:1.5}
+.credits a{color:#c9b59e}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:.5rem;padding:.6rem;background:rgba(42,29,20,.96)}
+.sticky a{flex:1;text-align:center;text-decoration:none;font-weight:600;padding:.75rem;border-radius:12px}
+.sticky .c{background:var(--wheat);color:var(--ink)}
+.sticky .e{background:var(--crust);color:#fff}
+@media(min-width:760px){.sticky{display:none}footer{padding-bottom:2.5rem}}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by <a href="https://www.ksdigitalstudio.in" target="_blank" rel="noopener">KS Digital Studio</a> — for Wimmera Bakery</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Wimmera <span>Bakery</span></a>
+    <nav>
+      <a href="#bakes">Our Bakes</a>
+      <a href="#hours">Hours</a>
+      <a href="#visit">Visit</a>
+      <a class="cta-sm" href="tel:+61353911395">Call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img src="img/hero.jpg" alt="Freshly baked bread rolls in a basket" width="1600" height="1059">
+    <div class="wrap">
+      <div class="eyebrow">Nelson Street · Nhill, Victoria</div>
+      <h1>Wimmera Bakery</h1>
+      <p>Fresh bread, hot pies, sausage rolls, cakes and slices, baked for Nhill locals and travellers on the Western Highway.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="tel:+61353911395">📞 Call 03 5391 1395</a>
+        <a class="btn btn-ghost" href="#bakes">See our bakes</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="bakes">
+    <div class="wrap">
+      <div class="sec-head fade">
+        <div class="eyebrow dk">From our ovens</div>
+        <h2>Country bakery favourites</h2>
+        <p>Pop in for something warm for the road, a loaf for the week, or a sweet treat with your coffee.</p>
+      </div>
+      <div class="grid">
+        <article class="card fade">
+          <img src="img/pies.jpg" alt="A golden meat pie cut open" loading="lazy" width="900" height="600">
+          <div class="body">
+            <h3>Pies &amp; Pasties</h3>
+            <p>Flaky pastry and hearty fillings, made for a proper country lunch or a quick bite on a road trip.</p>
+            <div class="price">Price on request</div>
+          </div>
+        </article>
+        <article class="card fade">
+          <img src="img/rolls.jpg" alt="A flaky sausage roll on a plate" loading="lazy" width="900" height="602">
+          <div class="body">
+            <h3>Sausage Rolls</h3>
+            <p>A bakery classic, golden and crisp. Grab one hot from the warmer or a box for the whole crew.</p>
+            <div class="price">Price on request</div>
+          </div>
+        </article>
+        <article class="card fade">
+          <img src="img/cakes.jpg" alt="A vanilla slice with white icing" loading="lazy" width="900" height="657">
+          <div class="body">
+            <h3>Cakes &amp; Slices</h3>
+            <p>Vanilla slices, cakes and sweet treats for morning tea, or to take home for the family.</p>
+            <div class="price">Price on request</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head fade">
+        <div class="eyebrow">Why stop in</div>
+        <h2>Your local bakery in Nhill</h2>
+        <p>Right in town on Nelson Street, an easy stop between Melbourne and Adelaide.</p>
+      </div>
+      <div class="feat">
+        <div class="fade"><h3>🍞 Bread for the week</h3><p>Loaves and rolls for sandwiches, toast and the family table.</p></div>
+        <div class="fade"><h3>🥧 Hot food to go</h3><p>Pies, pasties and sausage rolls, ready when you are.</p></div>
+        <div class="fade"><h3>🎂 Orders &amp; catering</h3><p>Need a cake or a big order for an event? Call or email us to ask.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap two">
+      <div class="panel fade">
+        <h3>Opening hours</h3>
+        <ul class="hours">
+          <li><span>Monday – Friday</span><span>Call for hours</span></li>
+          <li><span>Saturday</span><span>Call for hours</span></li>
+          <li><span>Sunday &amp; public holidays</span><span>Call for hours</span></li>
+        </ul>
+        <p class="note">Hours will be confirmed by the bakery. Please call 03 5391 1395 before making a special trip.</p>
+      </div>
+      <div class="panel fade" id="visit">
+        <h3>Visit us</h3>
+        <ul class="contact-list">
+          <li><b>Address</b> 16 Nelson Street, Nhill VIC 3418</li>
+          <li><b>Phone</b> <a href="tel:+61353911395">03 5391 1395</a></li>
+          <li><b>Email</b> <a href="mailto:wimmerabakery@gmail.com">wimmerabakery@gmail.com</a></li>
+        </ul>
+        <div class="btns">
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Wimmera+Bakery+16+Nelson+Street+Nhill+VIC" target="_blank" rel="noopener">📍 Directions</a>
+          <a class="btn btn-line" href="tel:+61353911395">Call now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap two">
+      <div class="map fade">
+        <iframe title="Map of 16 Nelson Street, Nhill" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=16%20Nelson%20Street%2C%20Nhill%20VIC%203418&amp;z=15&amp;output=embed"></iframe>
+      </div>
+      <div class="panel fade" id="contact">
+        <h3>Order or ask a question</h3>
+        <p class="note" style="margin:0 0 1rem">Cake orders, large orders or catering: send us a message and we'll get back to you.</p>
+        <form id="f">
+          <input name="name" placeholder="Your name" required autocomplete="name">
+          <input name="phone" placeholder="Phone (optional)" autocomplete="tel">
+          <select name="type"><option>General question</option><option>Cake order</option><option>Large / catering order</option></select>
+          <textarea name="msg" placeholder="What would you like?" required></textarea>
+          <button class="btn btn-dark" type="submit" style="justify-content:center">✉ Send by email</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">Wimmera Bakery</a>
+    <p style="margin-top:.5rem">16 Nelson Street, Nhill VIC 3418 · <a href="tel:+61353911395">03 5391 1395</a> · <a href="mailto:wimmerabakery@gmail.com">wimmerabakery@gmail.com</a></p>
+    <p class="credits">Sample photos: “Bread rolls” by BGN-WMCO (<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>), “Mmmmm pie.” by Shishberg (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>), “Sausage Roll” by avlxyz (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>), “Aussie vanilla slice (cropped)” by Finbar.concaig (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>). Real photos of your business will replace these.</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="c" href="tel:+61353911395">📞 Call</a>
+  <a class="e" href="mailto:wimmerabakery@gmail.com">✉ Email</a>
+</div>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(this);
+  var body='Name: '+d.get('name')+'\nPhone: '+(d.get('phone')||'-')+'\n\n'+d.get('msg');
+  location.href='mailto:wimmerabakery@gmail.com?subject='+encodeURIComponent(d.get('type')+' - website enquiry')+'&body='+encodeURIComponent(body);
+});
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12}):null;
+document.querySelectorAll('.fade').forEach(function(el){io?io.observe(el):el.classList.add('in');});
+</script>
+</body>
+</html>
