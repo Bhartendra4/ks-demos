@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rockwood Dental | Family Dentist in Rockwood, Ontario</title>
+<meta name="description" content="Rockwood Dental — family dentistry, orthodontics and dentures under one roof at 175 Alma Street, Rockwood, Ontario. New patients welcome. Evening hours available.">
+<style>
+:root{--ink:#14233a;--muted:#5b6b80;--brand:#0f6e8c;--brand2:#12a3a0;--soft:#eef6f8;--line:#dbe6ec;--white:#fff;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6;background:var(--white)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1140px,92%);margin:auto}
+.ribbon{background:var(--ink);color:#cfe3ea;font-size:.82rem;text-align:center;padding:.45rem 1rem}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:.2px}
+.logo span.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:1.1rem}
+.links{display:flex;gap:1.6rem;font-size:.95rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:.97rem;transition:.2s}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:#0b5870}
+.btn.ghost{border-color:#fff;color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+.btn.line{border-color:var(--brand);color:var(--brand);background:#fff}
+.menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+.hero{position:relative;min-height:84vh;display:flex;align-items:center;color:#fff;background:url(img/hero.jpg) center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,30,50,.88) 0%,rgba(10,30,50,.62) 52%,rgba(10,30,50,.2) 100%)}
+.hero .wrap{position:relative;padding:5rem 0}
+.tag{display:inline-block;background:rgba(18,163,160,.25);border:1px solid rgba(255,255,255,.35);padding:.35rem .9rem;border-radius:999px;font-size:.85rem;margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.12;max-width:680px;margin-bottom:1.1rem}
+.hero p{font-size:1.12rem;max-width:560px;color:#dbe8ee;margin-bottom:2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.quick{background:#fff;border-radius:var(--r);box-shadow:0 18px 40px rgba(20,35,58,.12);display:grid;grid-template-columns:repeat(3,1fr);margin-top:-3.2rem;position:relative;z-index:2}
+.quick div{padding:1.4rem 1.6rem;border-right:1px solid var(--line)}
+.quick div:last-child{border:0}
+.quick b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--brand2);margin-bottom:.2rem}
+section{padding:5.5rem 0}
+.eyebrow{color:var(--brand2);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+h2{font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.2;margin:.4rem 0 1rem}
+.lead{color:var(--muted);max-width:640px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.8rem}
+.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,35,58,.1)}
+.card img{height:210px;width:100%;object-fit:cover}
+.card .in{padding:1.4rem}
+.card h3{font-size:1.2rem;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.95rem}
+.svc-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.svc{background:var(--soft);border-radius:12px;padding:1.1rem 1.2rem;font-weight:600;display:flex;gap:.7rem;align-items:flex-start}
+.svc i{font-style:normal;color:var(--brand2)}
+.svc small{display:block;font-weight:400;color:var(--muted)}
+.why{background:var(--soft)}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
+.split img{border-radius:20px;height:460px;width:100%;object-fit:cover}
+.points{margin-top:1.6rem;display:grid;gap:1.1rem}
+.point{display:flex;gap:1rem}
+.point .ic{flex:0 0 44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--brand);font-size:1.2rem;box-shadow:0 4px 12px rgba(20,35,58,.06)}
+.point p{color:var(--muted);font-size:.95rem}
+.book{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem}
+.hours{border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;margin-top:1.6rem}
+.hours div{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.hours div:last-child{border:0}
+form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:2rem;box-shadow:0 18px 40px rgba(20,35,58,.06)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-size:.85rem;font-weight:600;margin:0 0 .35rem}
+input,select,textarea{width:100%;padding:.8rem .9rem;border:1px solid var(--line);border-radius:10px;font:inherit;margin-bottom:1rem;background:#fbfdfe}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand2);border-color:transparent}
+.note{font-size:.82rem;color:var(--muted);margin-top:.6rem}
+.ok{display:none;background:#e5f7f1;color:#0b6b4f;border-radius:10px;padding:.9rem;margin-top:1rem;font-size:.92rem}
+.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.faq summary:after{content:"+";color:var(--brand2);font-size:1.3rem}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--muted);margin-top:.6rem}
+.loc{background:var(--ink);color:#fff}
+.loc .lead{color:#b8c8d6}
+.map{border-radius:20px;overflow:hidden;min-height:340px;background:#0f1c2e}
+.map iframe{width:100%;height:100%;min-height:340px;border:0}
+.contact-btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+footer{background:#0b1626;color:#8ea2b5;font-size:.85rem;padding:2.2rem 0}
+footer .wrap{display:grid;gap:.7rem}
+.credits{font-size:.75rem;color:#6f8396}
+.credits a{color:#8ea2b5}
+.float{position:fixed;right:16px;bottom:16px;z-index:30;display:none}
+@media(max-width:900px){
+ .links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:1rem 4%;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+ .menu-btn{display:block}
+ .nav .btn{display:none}
+ .quick,.grid3,.svc-list,.split,.book{grid-template-columns:1fr}
+ .quick div{border-right:0;border-bottom:1px solid var(--line)}
+ .split img{height:300px}
+ .row{grid-template-columns:1fr}
+ section{padding:4rem 0}
+ .float{display:inline-flex}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for Rockwood Dental</div>
+<header>
+ <div class="wrap nav">
+  <a href="#top" class="logo"><span class="mark">✦</span>Rockwood Dental</a>
+  <nav class="links" id="links">
+   <a href="#services">Services</a><a href="#why">Why us</a><a href="#book">Book</a><a href="#faq">FAQ</a><a href="#visit">Visit</a>
+  </nav>
+  <a class="btn primary" href="tel:+15198564831">Call 519-856-4831</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="wrap">
+  <span class="tag">Family dentistry · Orthodontics · Dentures — under one roof</span>
+  <h1>Healthy, confident smiles for every age in Rockwood.</h1>
+  <p>A friendly, modern dental office on Alma Street with an orthodontic specialist and a denturist on site, evening appointments, and a team that takes the time to explain your care.</p>
+  <div class="cta">
+   <a class="btn primary" href="#book">Request an appointment</a>
+   <a class="btn ghost" href="tel:+15198564831">Call the office</a>
+  </div>
+ </div>
+</section>
+
+<div class="wrap">
+ <div class="quick">
+  <div><b>New patients</b>Welcome — families, kids and seniors</div>
+  <div><b>Evening hours</b>Open until 8 pm on Tuesdays</div>
+  <div><b>Find us</b>175 Alma Street, Unit D, Rockwood, ON</div>
+ </div>
+</div>
+
+<section id="services">
+ <div class="wrap">
+  <span class="eyebrow">Our services</span>
+  <h2>Complete dental care, close to home</h2>
+  <p class="lead">From a routine check-up to braces or a new set of dentures, you can look after the whole family's dental health without travelling to Guelph.</p>
+  <div class="grid3">
+   <div class="card"><img src="img/exam.jpg" alt="Dental treatment room with chair and equipment" loading="lazy"><div class="in"><h3>Exams &amp; Cleanings</h3><p>Thorough check-ups, x-rays when needed, oral cancer screening and professional cleanings to keep problems away.</p></div></div>
+   <div class="card"><img src="img/preventive.jpg" alt="Dental mirror on a white surface" loading="lazy"><div class="in"><h3>Restorative &amp; Cosmetic</h3><p>Conservative fillings, restorations and cosmetic treatments planned around your goals and your budget.</p></div></div>
+   <div class="card"><img src="img/comfort.jpg" alt="Clean dental chair and rinse station" loading="lazy"><div class="in"><h3>Orthodontics &amp; Dentures</h3><p>A certified orthodontic specialist for braces and a certified denturist on site — no referral across town needed.</p></div></div>
+  </div>
+  <div class="svc-list">
+   <div class="svc"><i>✓</i><div>Preventive care<small>Sealants, fluoride, home-care coaching</small></div></div>
+   <div class="svc"><i>✓</i><div>Children's dentistry<small>Gentle first visits and check-ups</small></div></div>
+   <div class="svc"><i>✓</i><div>Dental emergencies<small>We make every effort to see you quickly</small></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="why" id="why">
+ <div class="wrap split">
+  <img src="img/hero.jpg" alt="Bright, modern dental operatory" loading="lazy">
+  <div>
+   <span class="eyebrow">Why families choose us</span>
+   <h2>Care that feels personal, not rushed</h2>
+   <div class="points">
+    <div class="point"><div class="ic">♡</div><div><b>Comfort first</b><p>We know many people feel uneasy about the dentist. We explain every step and go at your pace.</p></div></div>
+    <div class="point"><div class="ic">◎</div><div><b>Prevention over treatment</b><p>"Dental health care" rather than "disease care" — thorough exams and education that keep your smile healthy.</p></div></div>
+    <div class="point"><div class="ic">⚕</div><div><b>Strict infection control</b><p>Sterilization standards recommended by the CDA, RCDSO and the Ontario Ministry of Health.</p></div></div>
+    <div class="point"><div class="ic">⌂</div><div><b>Everything under one roof</b><p>General dentistry, orthodontics and dentures in one familiar office in Rockwood.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="book">
+ <div class="wrap book">
+  <div>
+   <span class="eyebrow">Book a visit</span>
+   <h2>Request an appointment online</h2>
+   <p class="lead">Send us your preferred day and time and our front desk will call you back to confirm. For cancellations or changes, please call the office.</p>
+   <div class="hours">
+    <div><span>Monday</span><span>9:00 am – 6:00 pm</span></div>
+    <div><span>Tuesday</span><span>9:00 am – 8:00 pm</span></div>
+    <div><span>Wednesday</span><span>9:00 am – 6:00 pm</span></div>
+    <div><span>Thursday</span><span>9:00 am – 7:00 pm</span></div>
+    <div><span>Friday</span><span>8:00 am – 2:00 pm</span></div>
+    <div><span>Saturday</span><span>One a month, by appointment</span></div>
+    <div><span>Sunday</span><span>Closed</span></div>
+   </div>
+  </div>
+  <form id="bookForm" novalidate>
+   <div class="row">
+    <div><label for="fn">Full name</label><input id="fn" required placeholder="Your name"></div>
+    <div><label for="ph">Phone</label><input id="ph" type="tel" required placeholder="Best number to reach you"></div>
+   </div>
+   <label for="em">Email</label><input id="em" type="email" placeholder="you@example.com">
+   <div class="row">
+    <div><label for="pt">I am a</label><select id="pt"><option>New patient</option><option>Existing patient</option></select></div>
+    <div><label for="sv">Reason for visit</label><select id="sv"><option>Check-up &amp; cleaning</option><option>Tooth pain / emergency</option><option>Orthodontics / braces</option><option>Dentures</option><option>Cosmetic or restorative</option><option>Child's visit</option></select></div>
+   </div>
+   <div class="row">
+    <div><label for="dt">Preferred day</label><input id="dt" type="date"></div>
+    <div><label for="tm">Preferred time</label><select id="tm"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+   </div>
+   <label for="msg">Anything we should know?</label><textarea id="msg" rows="3" placeholder="Optional"></textarea>
+   <button class="btn primary" type="submit" style="width:100%;justify-content:center">Send request</button>
+   <p class="note">Demo form — in the live site this sends straight to the front desk's inbox.</p>
+   <div class="ok" id="ok">Thank you! (Demo only — nothing was sent.) In the live site, the office would call you back to confirm.</div>
+  </form>
+ </div>
+</section>
+
+<section class="faq" id="faq" style="background:var(--soft)">
+ <div class="wrap" style="max-width:820px">
+  <span class="eyebrow">FAQ</span>
+  <h2>Questions patients often ask</h2>
+  <details><summary>Are you accepting new patients?</summary><p>Yes — new patients and families are welcome. Call 519-856-4831 or use the request form above.</p></details>
+  <details><summary>Do you offer evening or weekend appointments?</summary><p>We're open until 8 pm on Tuesdays and 7 pm on Thursdays, plus one Saturday a month by appointment.</p></details>
+  <details><summary>Can I get braces or dentures at the same office?</summary><p>Yes. A certified orthodontic specialist and a certified denturist see patients right here in our Rockwood office.</p></details>
+  <details><summary>What should I do in a dental emergency?</summary><p>Call the office as soon as possible. We make every effort to see emergency patients quickly.</p></details>
+  <details><summary>How do I cancel or change my appointment?</summary><p>Please call us — cancellations and schedule changes are handled by phone so we can offer your time to another patient.</p></details>
+ </div>
+</section>
+
+<section class="loc" id="visit">
+ <div class="wrap split">
+  <div>
+   <span class="eyebrow">Visit us</span>
+   <h2>175 Alma Street, Unit D<br>Rockwood, Ontario N0B 2K0</h2>
+   <p class="lead">Easy to reach from Rockwood, Eden Mills, Acton and the east end of Guelph.</p>
+   <div class="contact-btns">
+    <a class="btn primary" href="tel:+15198564831">📞 519-856-4831</a>
+    <a class="btn ghost" href="mailto:info@rockwooddental.ca">✉ info@rockwooddental.ca</a>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=175+Alma+Street+Rockwood+Ontario" target="_blank" rel="noopener">📍 Directions</a>
+   </div>
+  </div>
+  <div class="map"><iframe title="Map to Rockwood Dental" loading="lazy" src="https://maps.google.com/maps?q=175%20Alma%20Street%2C%20Rockwood%2C%20Ontario&amp;z=15&amp;output=embed"></iframe></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b style="color:#fff">Rockwood Dental</b> · 175 Alma Street, Unit D, Rockwood, ON · 519-856-4831 · info@rockwooddental.ca</div>
+  <div class="credits" id="credits">Sample photos: “A dental chair in a dentist clinic in North Carolina” by Harrison Keely (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); “Dentist Room Jefferson Parish Louisiana March 2020 05” by Infrogmation of New Orleans (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>); “Dental Mirror” and “Dentist room” via rawpixel (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>). Real photos of your business will replace these.</div>
+  <div>Demo design by KS Digital Studio · ksdigitalstudio.in</div>
+ </div>
+</footer>
+<a class="btn primary float" href="tel:+15198564831">📞 Call</a>
+
+<script>
+document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('links').classList.toggle('open')});
+document.querySelectorAll('#links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('links').classList.remove('open')})});
+document.getElementById('bookForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var n=document.getElementById('fn'),p=document.getElementById('ph');
+ [n,p].forEach(function(f){f.style.borderColor=f.value.trim()?'':'#d9534f'});
+ if(!n.value.trim()||!p.value.trim())return;
+ document.getElementById('ok').style.display='block';
+});
+var d=document.getElementById('dt');var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10);
+</script>
+</body>
+</html>
