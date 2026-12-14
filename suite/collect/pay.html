@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f766e">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0f766e,#115e59);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#10201d;padding:18px}
+.card{background:#fff;border-radius:24px;max-width:400px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.biz{font-weight:800;font-size:20px}
+.for{color:#5d6f6b;font-size:14px;margin-top:2px}
+.amt{font-size:44px;font-weight:800;margin:18px 0 4px;color:#0f766e}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-weight:800;font-size:17px;text-decoration:none;margin-top:12px}
+.pay{background:#0f766e;color:#fff}
+.copy{background:#eef2f1;color:#10201d}
+.upi{font-family:ui-monospace,Menlo,monospace;background:#f4f7f6;border-radius:12px;padding:10px;margin-top:16px;word-break:break-all;font-size:15px}
+.hint{color:#5d6f6b;font-size:13px;margin-top:14px}
+.apps{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap;font-size:12.5px;color:#5d6f6b}
+.apps span{background:#f4f7f6;border-radius:999px;padding:4px 10px}
+.err{color:#b91c1c}
+.foot{color:rgba(255,255,255,.8);font-size:12px;text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<div>
+<div class="card" id="c"></div>
+<div class="foot">Secure UPI payment · paisa seedha business ke account me jaata hai</div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const pa = (q.get("pa")||"").trim(), pn = (q.get("pn")||"").trim(), am = (q.get("am")||"").replace(/[^\d.]/g,""), tn = (q.get("tn")||"").trim(), biz = (q.get("b")||pn).trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const c = document.getElementById("c");
+if (!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(pa)) {
+  c.innerHTML = '<div class="biz err">Link adhoora hai</div><p class="hint">Kripya business se dobara link maangiye.</p>';
+} else {
+  const p = new URLSearchParams({pa, pn: pn||biz, cu:"INR"});
+  if (+am > 0) p.set("am", (+am).toFixed(2));
+  if (tn) p.set("tn", tn);
+  const upi = "upi://pay?" + p.toString().replace(/\+/g, "%20").replace(/%40/g, "@");   // UPI apps expect a plain @ in pa
+  document.title = "Pay " + (biz||pn);
+  c.innerHTML = `<div class="biz">${esc(biz||pn)}</div>${tn?`<div class="for">${esc(tn)}</div>`:""}
+    ${+am>0?`<div class="amt">₹${(+am).toLocaleString("en-IN")}</div>`:""}
+    <a class="btn pay" href="${esc(upi)}">UPI app se pay karein</a>
+    <div class="apps"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>BHIM</span><span>Bank app</span></div>
+    <div class="upi">${esc(pa)}</div>
+    <button class="btn copy" id="cp">UPI ID copy karein</button>
+    <p class="hint">Button kaam na kare (jaise computer par) to UPI ID copy karke apne UPI app me "Pay to UPI ID" se bhejiye${+am>0?` — ₹${(+am).toLocaleString("en-IN")}`:""}. Pay karne ke baad screenshot business ko WhatsApp kar dijiye.</p>`;
+  document.getElementById("cp").onclick = async e => {
+    try { await navigator.clipboard.writeText(pa); e.target.textContent = "Copy ho gaya ✓"; }
+    catch { prompt("UPI ID copy kariye:", pa); }
+  };
+}
+</script>
+</body>
+</html>

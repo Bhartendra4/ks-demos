@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KS Collect — fees & renewals on time</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#10201d;--muted:#5d6f6b;--line:#e2e9e7;--brand:#0f766e;--brand2:#14b8a6;--red:#dc2626;--amber:#d97706;--green:#16a34a;--wa:#25d366;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,#0f766e,#0d9488);color:#fff;padding:14px 16px 12px;padding-top:max(14px,env(safe-area-inset-top))}
+header .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:20px;letter-spacing:.2px}
+header h1 small{display:block;font-size:12px;font-weight:500;opacity:.85}
+header .gear{background:rgba(255,255,255,.18);border:0;border-radius:12px;color:#fff;padding:8px 12px;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:12px 12px 110px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12.5px;color:var(--muted)}
+.stat.red b{color:var(--red)} .stat.amber b{color:var(--amber)} .stat.green b{color:var(--green)}
+.stat.on{outline:2px solid var(--brand)}
+.bar{display:flex;gap:8px;margin:6px 0 10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--card);margin-bottom:10px}
+.bulk{display:none;width:100%;border:0;border-radius:14px;padding:13px;background:var(--wa);color:#063b1d;font-weight:700;font-size:15.5px;margin-bottom:10px}
+.bulk.show{display:block}
+.m{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:9px}
+.m .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.m .nm{font-weight:700;font-size:16px}
+.m .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.tag{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.tag.over{background:#fee2e2;color:var(--red)} .tag.today{background:#ffedd5;color:#c2410c} .tag.soon{background:#fef3c7;color:#92400e} .tag.ok{background:#dcfce7;color:#166534} .tag.off{background:#eef2f1;color:var(--muted)}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts button{flex:1;border:0;border-radius:11px;padding:10px 6px;font-weight:700;font-size:14px}
+.b-wa{background:var(--wa);color:#063b1d} .b-paid{background:#e7f6f3;color:var(--brand)} .b-more{flex:0 0 44px!important;background:#eef2f1;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;border:0;border-radius:18px;background:var(--brand);color:#fff;font-weight:800;padding:15px 20px;font-size:16px;box-shadow:0 10px 24px rgba(15,118,110,.35)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,20,18,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.pane{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.pane h2{margin:0 0 12px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.pane h2 button{border:0;background:#eef2f1;border-radius:10px;padding:6px 11px;font-weight:700}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+.f{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfdfc}
+textarea.f{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;border:0;border-radius:13px;padding:13px;font-weight:800;font-size:15.5px;margin-top:14px;background:var(--brand);color:#fff}
+.btn.ghost{background:#eef2f1;color:var(--ink)} .btn.danger{background:#fee2e2;color:var(--red)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:0 0 12px}
+.list-mini{font-size:14px}
+.list-mini div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#10201d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.brandline{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media (min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1 id="bizTitle">KS Collect<small>Fees & renewals, time par</small></h1>
+    <button class="gear" onclick="openSettings()">⚙️ Setting</button>
+  </div>
+</header>
+<main>
+  <div id="setupNote"></div>
+  <div class="stats">
+    <div class="stat red" data-f="over" onclick="setFilter('over')"><b id="sOver">0</b><span>Due nikal gayi</span></div>
+    <div class="stat amber" data-f="today" onclick="setFilter('today')"><b id="sToday">0</b><span>Aaj / 3 din me due</span></div>
+    <div class="stat" data-f="all" onclick="setFilter('all')"><b id="sPend">₹0</b><span>Baaki paisa</span></div>
+    <div class="stat green" data-f="paid" onclick="openPayments()"><b id="sColl">₹0</b><span id="sCollLbl">Is mahine aaya</span></div>
+  </div>
+  <div class="bar" id="chips"></div>
+  <input class="search" id="q" placeholder="🔍 Naam ya phone se dhoondhiye" oninput="render()">
+  <button class="bulk" id="bulkBtn" onclick="startQueue()"></button>
+  <div id="list"></div>
+  <div class="brandline">KS Collect · by KS Digital Studio · ksdigitalstudio.in</div>
+</main>
+<button class="fab" onclick="openMember()">＋ Member</button>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const KEY = "ks-collect-v1";
+const TYPES = {gym:"Gym", coaching:"Coaching / Tuition", yoga:"Yoga / Dance / Music class", salon:"Salon package", pg:"PG / Hostel / Rent", other:"Other"};
+const WORD = {gym:"membership fees", coaching:"tuition fees", yoga:"class fees", salon:"package payment", pg:"rent", other:"payment"};
+const PERIODS = [[1,"Har mahine"],[3,"3 mahine"],[6,"6 mahine"],[12,"Saal"],[0,"Ek baar (renew nahi)"]];
+const LANGS = {hinglish:"Hinglish", gu:"ગુજરાતી (Gujarati)", hi:"हिंदी (Hindi)", en:"English"};
+
+// Message templates. {name} {biz} {amount} {due} {days} {link} {upi} {what} {next} {review}
+const T = {
+  hinglish:{
+    soon:"Namaste {name} 🙏\n{biz} se chhota sa reminder: aapki {what} ₹{amount} {due} ko due hai.\n\nOnline pay karne ke liye: {link}\nUPI ID: {upi}\n\nDhanyavaad!",
+    over:"Namaste {name} 🙏\n{biz} se yaad dila rahe hain: aapki {what} ₹{amount} {due} se baaki hai ({days} din).\n\nAaj hi pay kar dijiye: {link}\nUPI ID: {upi}\n\nKoi dikkat ho to bataiye. Dhanyavaad!",
+    thanks:"Dhanyavaad {name}! 🙏\n₹{amount} mil gaye ({date}). {nextline}\n\n— {biz}{review}",
+    nextline:"Agli {what} {next} ko due hogi.", review:"\n\nAgar aapko hamari service achhi lagi ho to 1 minute me Google par review de dijiye ⭐ {rlink}"
+  },
+  gu:{
+    soon:"નમસ્તે {name} 🙏\n{biz} તરફથી યાદ: તમારી {what} ₹{amount} તારીખ {due} ના રોજ બાકી થાય છે.\n\nઓનલાઇન ચૂકવવા માટે: {link}\nUPI ID: {upi}\n\nઆભાર!",
+    over:"નમસ્તે {name} 🙏\n{biz} તરફથી યાદ: તમારી {what} ₹{amount} તારીખ {due} થી બાકી છે ({days} દિવસ).\n\nઆજે જ ચૂકવી દેશો: {link}\nUPI ID: {upi}\n\nકોઈ તકલીફ હોય તો જણાવશો. આભાર!",
+    thanks:"આભાર {name}! 🙏\n₹{amount} મળી ગયા ({date}). {nextline}\n\n— {biz}{review}",
+    nextline:"આગલી {what} {next} ના રોજ બાકી થશે.", review:"\n\nઅમારી સેવા ગમી હોય તો Google પર 1 મિનિટમાં review આપશો ⭐ {rlink}"
+  },
+  hi:{
+    soon:"नमस्ते {name} 🙏\n{biz} की ओर से याद: आपकी {what} ₹{amount} {due} को देय है।\n\nऑनलाइन भुगतान के लिए: {link}\nUPI ID: {upi}\n\nधन्यवाद!",
+    over:"नमस्ते {name} 🙏\n{biz} की ओर से याद: आपकी {what} ₹{amount} {due} से बाकी है ({days} दिन)।\n\nआज ही भुगतान कर दीजिए: {link}\nUPI ID: {upi}\n\nकोई दिक्कत हो तो बताइए। धन्यवाद!",
+    thanks:"धन्यवाद {name}! 🙏\n₹{amount} मिल गए ({date})। {nextline}\n\n— {biz}{review}",
+    nextline:"अगली {what} {next} को देय होगी।", review:"\n\nहमारी सेवा अच्छी लगी हो तो 1 मिनट में Google पर review दीजिए ⭐ {rlink}"
+  },
+  en:{
+    soon:"Hello {name} 🙏\nA gentle reminder from {biz}: your {what} of ₹{amount} is due on {due}.\n\nPay online: {link}\nUPI ID: {upi}\n\nThank you!",
+    over:"Hello {name} 🙏\nA reminder from {biz}: your {what} of ₹{amount} has been due since {due} ({days} days).\n\nPlease pay today: {link}\nUPI ID: {upi}\n\nLet us know if there is any issue. Thank you!",
+    thanks:"Thank you {name}! 🙏\nWe received ₹{amount} ({date}). {nextline}\n\n— {biz}{review}",
+    nextline:"Your next {what} is due on {next}.", review:"\n\nIf you liked our service, please leave us a quick Google review ⭐ {rlink}"
+  }
+};
+const WHAT = {
+  gu:{gym:"મેમ્બરશિપ ફી", coaching:"ટ્યુશન ફી", yoga:"ક્લાસ ફી", salon:"પેકેજ પેમેન્ટ", pg:"ભાડું", other:"પેમેન્ટ"},
+  hi:{gym:"मेम्बरशिप फीस", coaching:"ट्यूशन फीस", yoga:"क्लास फीस", salon:"पैकेज पेमेंट", pg:"किराया", other:"पेमेंट"}
+};
+
+let D = load();
+let filter = "due";
+let queue = [];
+
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("feeyaad-v1")); if (d && d.members) return d; }catch(e){}
+  return {biz:{name:"", type:"gym", upi:"", payee:"", lang:"hinglish", review:"", paybase:""}, members:[], payments:[], v:1};
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(D)); }
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const rupee = n => "₹" + Math.round(+n||0).toLocaleString("en-IN");
+function toast(t){ const e=$("#toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("on"),2200); }
+
+// ---- dates (local, YYYY-MM-DD) ----
+function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function parse(s){ const [y,m,d]=String(s).split("-").map(Number); return new Date(y,(m||1)-1,d||1); }
+function today(){ return iso(new Date()); }
+function daysFrom(s){ return Math.round((parse(s) - parse(today()))/86400000); }
+function addMonths(s, n){ const d=parse(s), day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+n); const last=new Date(d.getFullYear(), d.getMonth()+1, 0).getDate(); d.setDate(Math.min(day,last)); return iso(d); }
+function nice(s){ if(!s) return ""; return parse(s).toLocaleDateString("en-IN",{day:"numeric",month:"short"}); }
+
+// ---- status ----
+function status(m){
+  if (!m.active) return {k:"off", t:"Band", order:5};
+  if (m.period===0 && m.paidOnce) return {k:"ok", t:"Poora paid", order:4};
+  const d = daysFrom(m.due);
+  if (d < 0) return {k:"over", t:(-d)+" din late", order:0, days:-d};
+  if (d === 0) return {k:"today", t:"Aaj due", order:1, days:0};
+  if (d <= 3) return {k:"soon", t:d+" din me due", order:2, days:d};
+  return {k:"ok", t:nice(m.due)+" ko due", order:3, days:d};
+}
+const isDue = m => ["over","today","soon"].includes(status(m).k);
+
+// ---- phone / links ----
+function phone(p){ let s=String(p||"").replace(/\D/g,""); if (s.length===11 && s[0]==="0") s=s.slice(1); if (s.length===10) s="91"+s; return s; }
+function payBase(){
+  const b = (D.biz.paybase||"").trim();
+  if (b) return /pay\.html$/.test(b) ? b : b.replace(/\/?$/,"/") + "pay.html";
+  return new URL("pay.html", location.href).href;
+}
+function payLink(m){
+  const p = new URLSearchParams({pa:D.biz.upi, pn:(D.biz.payee||D.biz.name).slice(0,40), am:String(Math.round(m.amount)), tn:(m.name+" "+(WORD[D.biz.type]||"fees")).slice(0,40), b:D.biz.name.slice(0,40)});
+  return payBase() + "?" + p.toString();
+}
+const local = () => /^(localhost|127\.|\[::1\]|file:)/.test(location.hostname || "file:") || location.protocol==="file:";
+function fill(t, v){ return t.replace(/\{(\w+)\}/g, (_,k) => v[k] ?? ""); }
+function what(){ const l=D.biz.lang, ty=D.biz.type; return (WHAT[l] && WHAT[l][ty]) || WORD[ty] || "fees"; }
+function reminderText(m){
+  const st = status(m), L = T[D.biz.lang] || T.hinglish;
+  return fill(st.k==="over" ? L.over : L.soon, {name:m.name.split(" ")[0], biz:D.biz.name||"Hum", amount:Math.round(m.amount).toLocaleString("en-IN"),
+    due:nice(m.due), days:st.days||0, link:payLink(m), upi:D.biz.upi, what:what()});
+}
+function thanksText(m, amt, next){
+  const L = T[D.biz.lang] || T.hinglish;
+  const nextline = next ? fill(L.nextline,{what:what(), next:nice(next)}) : "";
+  const review = D.biz.review ? fill(L.review,{rlink:D.biz.review}) : "";
+  return fill(L.thanks,{name:m.name.split(" ")[0], amount:Math.round(amt).toLocaleString("en-IN"), date:nice(today()), nextline, biz:D.biz.name, review});
+}
+function openWA(num, text){ window.open("https://wa.me/"+phone(num)+"?text="+encodeURIComponent(text), "_blank"); }
+
+// ---- render ----
+function render(){
+  const b = D.biz;
+  $("#bizTitle").innerHTML = esc(b.name || "KS Collect") + "<small>" + esc(b.name ? (TYPES[b.type]||"") + " · KS Collect" : "Fees & renewals, time par") + "</small>";
+  $("#setupNote").innerHTML = !b.name || !b.upi ? `<div class="note">👋 Pehle <b>⚙️ Setting</b> me apne business ka naam aur UPI ID daaliye. Fir members jodiye.</div>` :
+    (local() && !b.paybase ? `<div class="note">ℹ️ Ye app abhi sirf is computer par chal raha hai. Customer ko jo "pay" link jayega wo online daalne ke baad chalega. Tab tak message me UPI ID bhi jaati hai.</div>` : "");
+  const act = D.members.filter(m=>m.active);
+  const over = act.filter(m=>status(m).k==="over"), soon = act.filter(m=>["today","soon"].includes(status(m).k));
+  $("#sOver").textContent = over.length;
+  $("#sToday").textContent = soon.length;
+  $("#sPend").textContent = rupee([...over,...soon].reduce((a,m)=>a+(+m.amount||0),0));
+  const mon = today().slice(0,7);
+  $("#sColl").textContent = rupee(D.payments.filter(p=>p.date.slice(0,7)===mon).reduce((a,p)=>a+(+p.amount||0),0));
+  const counts = {due:over.length+soon.length, over:over.length, today:soon.length, all:act.length, off:D.members.length-act.length};
+  $("#chips").innerHTML = [["due","Due ("+counts.due+")"],["over","Late ("+counts.over+")"],["all","Sab active ("+counts.all+")"],["off","Band ("+counts.off+")"]]
+    .map(([k,t])=>`<button class="chip ${filter===k?"on":""}" onclick="setFilter('${k}')">${t}</button>`).join("");
+  document.querySelectorAll(".stat").forEach(s=>s.classList.toggle("on", s.dataset.f===filter));
+  const q = $("#q").value.trim().toLowerCase();
+  let rows = D.members.filter(m => {
+    const k = status(m).k;
+    if (filter==="due" && !(m.active && ["over","today","soon"].includes(k))) return false;
+    if (filter==="over" && k!=="over") return false;
+    if (filter==="today" && !["today","soon"].includes(k)) return false;
+    if (filter==="all" && !m.active) return false;
+    if (filter==="off" && m.active) return false;
+    return !q || m.name.toLowerCase().includes(q) || String(m.phone).includes(q);
+  }).sort((a,b)=> status(a).order-status(b).order || String(a.due).localeCompare(String(b.due)));
+  const dueRows = rows.filter(m=>m.active && isDue(m));
+  const bulk = $("#bulkBtn");
+  bulk.classList.toggle("show", dueRows.length>1 && (filter==="due"||filter==="over"||filter==="today"));
+  bulk.textContent = `📲 Sabko ek-ek karke reminder bhejo (${dueRows.length})`;
+  if (!D.members.length){
+    $("#list").innerHTML = `<div class="empty"><b>Abhi koi member nahi hai</b>Neeche <b>＋ Member</b> dabaiye, ya ⚙️ Setting me Excel/list paste karke sab ek saath daaliye.<br><br><button class="btn ghost" style="max-width:280px" onclick="demoData()">🎬 Demo data se dekhiye</button></div>`;
+    return;
+  }
+  if (!rows.length){ $("#list").innerHTML = `<div class="empty"><b>${filter==="due"?"Aaj kisi ki fees due nahi 🎉":"Kuch nahi mila"}</b>${filter==="due"?"Sab time par hai. 'Sab active' me sabko dekh sakte hain.":""}</div>`; return; }
+  $("#list").innerHTML = rows.map(m => {
+    const st = status(m);
+    const per = (PERIODS.find(p=>p[0]===m.period)||[0,""])[1];
+    const last = m.reminded ? ` · reminder ${nice(m.reminded)}` : "";
+    return `<div class="m"><div class="row1"><div><div class="nm">${esc(m.name)}</div>
+      <div class="sub">${rupee(m.amount)} · ${esc(per)} · ${esc(m.phone)}${last}</div>${m.notes?`<div class="sub">📝 ${esc(m.notes)}</div>`:""}</div>
+      <span class="tag ${st.k}">${st.t}</span></div>
+      <div class="acts">${m.active?`<button class="b-wa" onclick="remind('${m.id}')">📲 Reminder</button><button class="b-paid" onclick="openPaid('${m.id}')">✅ Paid</button>`:`<button class="b-paid" onclick="toggleActive('${m.id}')">↩️ Wapas chalu</button>`}
+      <button class="b-more" onclick="openMember('${m.id}')">✏️</button></div></div>`;
+  }).join("");
+}
+function setFilter(f){ filter=f; render(); }
+
+// ---- actions ----
+function need(){ if (!D.biz.name || !D.biz.upi){ toast("Pehle Setting me business naam aur UPI ID daaliye"); openSettings(); return false; } return true; }
+function remind(id){
+  if (!need()) return;
+  const m = D.members.find(x=>x.id===id); if (!m) return;
+  openWA(m.phone, reminderText(m));
+  m.reminded = today(); save(); render();
+}
+function startQueue(){
+  if (!need()) return;
+  queue = D.members.filter(m=>m.active && isDue(m)).sort((a,b)=>status(a).order-status(b).order).map(m=>m.id);
+  nextInQueue();
+}
+function nextInQueue(){
+  if (!queue.length){ closeSheet(); toast("Sab reminder ho gaye 👍"); return; }
+  const m = D.members.find(x=>x.id===queue[0]);
+  showSheet(`<h2>Reminder ${D.members.filter(x=>x.active&&isDue(x)).length - queue.length + 1} <button onclick="queue=[];closeSheet()">Band</button></h2>
+    <div class="m"><div class="nm">${esc(m.name)}</div><div class="sub">${rupee(m.amount)} · ${status(m).t}</div></div>
+    <p class="hint">"WhatsApp kholo" dabaiye → WhatsApp me <b>Send</b> dabaiye → wapas aakar "Agla" dabaiye. Bache: ${queue.length}</p>
+    <button class="btn" style="background:var(--wa);color:#063b1d" onclick="remind('${m.id}')">📲 WhatsApp kholo</button>
+    <button class="btn ghost" onclick="queue.shift();nextInQueue()">Agla ➜</button>`);
+}
+function openPaid(id){
+  const m = D.members.find(x=>x.id===id); if (!m) return;
+  const next = m.period ? addMonths(m.due, m.period) : "";
+  showSheet(`<h2>✅ ${esc(m.name)} ne pay kiya <button onclick="closeSheet()">✕</button></h2>
+    <div class="two"><div><label>Kitna mila (₹)</label><input class="f" id="pAmt" type="number" inputmode="numeric" value="${Math.round(m.amount)}"></div>
+    <div><label>Kaise</label><select class="f" id="pMode"><option>UPI</option><option>Cash</option><option>Card</option><option>Bank</option></select></div></div>
+    ${m.period?`<label>Agli due date</label><input class="f" id="pNext" type="date" value="${next}"><p class="hint">${esc((PERIODS.find(p=>p[0]===m.period)||[])[1]||"")} ke hisaab se apne aap aage badh gayi. Chahein to badal sakte hain.</p>`:""}
+    <button class="btn" onclick="markPaid('${m.id}',true)">✅ Paid + WhatsApp par rasid bhejo</button>
+    <button class="btn ghost" onclick="markPaid('${m.id}',false)">Sirf paid mark karo</button>`);
+}
+function markPaid(id, send){
+  const m = D.members.find(x=>x.id===id); if (!m) return;
+  const amt = +$("#pAmt").value || 0; if (amt<=0){ toast("Rakam daaliye"); return; }
+  const next = m.period ? ($("#pNext").value || addMonths(m.due, m.period)) : "";
+  D.payments.push({id:uid(), mid:m.id, name:m.name, amount:amt, date:today(), mode:$("#pMode").value, forDue:m.due});
+  if (m.period) m.due = next; else m.paidOnce = true;
+  m.reminded = "";
+  save(); closeSheet(); render(); toast(rupee(amt)+" jud gaye ✅");
+  if (send) openWA(m.phone, thanksText(m, amt, next));
+}
+function toggleActive(id){ const m=D.members.find(x=>x.id===id); m.active=!m.active; save(); closeSheet(); render(); }
+
+// ---- member form ----
+function openMember(id){
+  const m = id ? D.members.find(x=>x.id===id) : {name:"",phone:"",amount:"",period:1,due:today(),notes:"",active:true};
+  const hist = id ? D.payments.filter(p=>p.mid===id).slice(-6).reverse() : [];
+  showSheet(`<h2>${id?"✏️ Member badlo":"＋ Naya member"} <button onclick="closeSheet()">✕</button></h2>
+    <label>Naam</label><input class="f" id="mName" value="${esc(m.name)}" placeholder="Rahul Patel">
+    <label>WhatsApp number</label><input class="f" id="mPhone" type="tel" inputmode="tel" value="${esc(m.phone)}" placeholder="98250 12345">
+    <div class="two"><div><label>Fees (₹)</label><input class="f" id="mAmt" type="number" inputmode="numeric" value="${esc(m.amount)}" placeholder="1000"></div>
+    <div><label>Kitne time ki</label><select class="f" id="mPer">${PERIODS.map(([v,t])=>`<option value="${v}" ${m.period===v?"selected":""}>${t}</option>`).join("")}</select></div></div>
+    <label>Agli due date</label><input class="f" id="mDue" type="date" value="${esc(m.due)}">
+    <label>Note (batch, plan, room no.)</label><input class="f" id="mNotes" value="${esc(m.notes)}" placeholder="Morning batch">
+    <button class="btn" onclick="saveMember('${id||""}')">💾 Save</button>
+    ${id?`<button class="btn ghost" onclick="toggleActive('${id}')">${m.active?"⏸️ Member band karo (chhod diya)":"↩️ Wapas chalu karo"}</button>
+      ${hist.length?`<label>Pichhle payment</label><div class="list-mini">${hist.map(p=>`<div><span>${nice(p.date)} · ${esc(p.mode)}</span><b>${rupee(p.amount)}</b></div>`).join("")}</div>`:""}
+      <button class="btn danger" onclick="delMember('${id}')">🗑️ Hamesha ke liye hatao</button>`:""}`);
+  setTimeout(()=>$("#mName").focus(),50);
+}
+function saveMember(id){
+  const name=$("#mName").value.trim(), ph=$("#mPhone").value.trim(), amt=+$("#mAmt").value;
+  if (!name){ toast("Naam daaliye"); return; }
+  if (phone(ph).length<11){ toast("Sahi WhatsApp number daaliye"); return; }
+  if (!(amt>0)){ toast("Fees daaliye"); return; }
+  const v = {name, phone:ph, amount:amt, period:+$("#mPer").value, due:$("#mDue").value||today(), notes:$("#mNotes").value.trim()};
+  if (id) Object.assign(D.members.find(x=>x.id===id), v); else D.members.push({id:uid(), active:true, ...v});
+  save(); closeSheet(); render(); toast("Save ho gaya ✅");
+}
+function delMember(id){
+  const m = D.members.find(x=>x.id===id);
+  if (!confirm(m.name+" ko hamesha ke liye hata dein? Iske payment record bhi hat jayenge. (Chhod diya ho to 'band karo' behtar hai.)")) return;
+  D.members = D.members.filter(x=>x.id!==id); D.payments = D.payments.filter(p=>p.mid!==id);
+  save(); closeSheet(); render();
+}
+
+// ---- payments ----
+function openPayments(){
+  const mon = today().slice(0,7);
+  const byMon = {};
+  D.payments.forEach(p=>{ const k=p.date.slice(0,7); byMon[k]=(byMon[k]||0)+(+p.amount||0); });
+  const months = Object.keys(byMon).sort().reverse().slice(0,6);
+  const recent = D.payments.slice().reverse().slice(0,30);
+  showSheet(`<h2>💰 Paisa aaya <button onclick="closeSheet()">✕</button></h2>
+    <div class="list-mini">${months.length?months.map(k=>`<div><span>${parse(k+"-01").toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</span><b>${rupee(byMon[k])}</b></div>`).join(""):"<p class='hint'>Abhi koi payment nahi.</p>"}</div>
+    ${recent.length?`<label>Haal ke payment</label><div class="list-mini">${recent.map(p=>`<div><span>${nice(p.date)} · ${esc(p.name)} · ${esc(p.mode)}</span><b>${rupee(p.amount)}</b></div>`).join("")}</div>`:""}`);
+}
+
+// ---- settings ----
+function openSettings(){
+  const b = D.biz;
+  showSheet(`<h2>⚙️ Setting <button onclick="closeSheet()">✕</button></h2>
+    <label>Business ka naam</label><input class="f" id="bName" value="${esc(b.name)}" placeholder="Power Fitness Gym">
+    <label>Kaisa business</label><select class="f" id="bType">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${b.type===k?"selected":""}>${t}</option>`).join("")}</select>
+    <label>UPI ID (jisme paisa aana hai)</label><input class="f" id="bUpi" value="${esc(b.upi)}" placeholder="powerfitness@okhdfcbank" autocapitalize="off">
+    <label>UPI par dikhne wala naam</label><input class="f" id="bPayee" value="${esc(b.payee)}" placeholder="Power Fitness">
+    <label>Customer ko message kis bhasha me</label><select class="f" id="bLang">${Object.entries(LANGS).map(([k,t])=>`<option value="${k}" ${b.lang===k?"selected":""}>${t}</option>`).join("")}</select>
+    <label>Google review link (rasid ke saath jayega, optional)</label><input class="f" id="bRev" value="${esc(b.review)}" placeholder="https://g.page/r/.../review" autocapitalize="off">
+    <p class="hint">Google Maps → apna business → "Ask for reviews" / "Share review form" se link milega.</p>
+    <button class="btn" onclick="saveSettings()">💾 Save</button>
+    <button class="btn ghost" onclick="previewMsg()">👀 Message kaisa dikhega</button>
+    ${D.members.some(m=>m.demo)?`<button class="btn danger" onclick="clearDemo()">🧹 Demo wale members hatao</button>`:""}
+    <label style="margin-top:22px">Ek saath bahut members (Excel se copy-paste)</label>
+    <textarea class="f" id="bulkTxt" placeholder="Har line me: Naam, Phone, Fees, Due date (DD-MM-YYYY), Mahine (1/3/6/12)&#10;Rahul Patel, 9825012345, 1000, 05-01-2027, 1"></textarea>
+    <p class="hint">Excel se seedha copy karke paste kar sakte hain (tab bhi chalega). Due date na ho to aaj ki maan lenge.</p>
+    <button class="btn ghost" onclick="importBulk()">⬆️ Ye sab jodo</button>
+    <label style="margin-top:22px">Backup (phone badle to kaam aayega)</label>
+    <div class="two"><button class="btn ghost" style="margin-top:0" onclick="exportData()">⬇️ Backup file</button><button class="btn ghost" style="margin-top:0" onclick="$('#impFile').click()">⬆️ Backup se wapas</button></div>
+    <input type="file" id="impFile" accept=".json,application/json" hidden onchange="importData(this.files[0])">
+    <details style="margin-top:16px"><summary class="hint">Advanced</summary>
+      <label>Pay page ka online link (jab app online ho jaye)</label><input class="f" id="bBase" value="${esc(b.paybase)}" placeholder="https://.../collect/pay.html" autocapitalize="off">
+      ${D.members.length?`<button class="btn danger" onclick="wipe()">🗑️ Sab data mitao</button>`:""}
+    </details>`);
+}
+function saveSettings(){
+  const upi = $("#bUpi").value.trim();
+  if (upi && !/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(upi)){ toast("UPI ID sahi nahi lag rahi (jaise naam@okaxis)"); return; }
+  Object.assign(D.biz, {name:$("#bName").value.trim(), type:$("#bType").value, upi, payee:$("#bPayee").value.trim(), lang:$("#bLang").value, review:$("#bRev").value.trim(), paybase:$("#bBase").value.trim()});
+  save(); closeSheet(); render(); toast("Setting save ✅");
+}
+function previewMsg(){
+  if ($("#bName")) saveSettings();
+  const m = D.members.find(x=>x.active) || {name:"Rahul Patel", amount:1000, due:addMonths(today(),0), period:1, active:true, phone:"9825012345"};
+  const over = {...m, due: iso(new Date(Date.now()-5*86400000))};
+  showSheet(`<h2>👀 Message <button onclick="openSettings()">⟵</button></h2>
+    <label>Due se pehle / aaj</label><div class="note" style="white-space:pre-wrap;background:#e7f6f3;border-color:#99f6e4;color:#134e4a">${esc(reminderText({...m,due:today()}))}</div>
+    <label>Late ho gaya</label><div class="note" style="white-space:pre-wrap">${esc(reminderText(over))}</div>
+    <label>Pay karne ke baad rasid</label><div class="note" style="white-space:pre-wrap;background:#f0fdf4;border-color:#bbf7d0;color:#14532d">${esc(thanksText(m, m.amount, addMonths(today(),1)))}</div>`);
+}
+function parseDate(s){
+  s = String(s||"").trim(); if (!s) return today();
+  let m = s.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{2,4})$/);
+  if (m){ let y=+m[3]; if (y<100) y+=2000; return iso(new Date(y, +m[2]-1, +m[1])); }
+  m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m) return iso(new Date(+m[1], +m[2]-1, +m[3]));
+  return today();
+}
+function importBulk(){
+  const lines = $("#bulkTxt").value.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  let ok=0, bad=[];
+  lines.forEach((l,i)=>{
+    const c = (l.includes("\t") ? l.split("\t") : l.split(/[,;]/)).map(x=>x.trim());   // Excel paste is tab-separated, so "₹1,500" there stays whole
+    const [name, ph, amt, due, per] = c;
+    if (!name || phone(ph).length<11 || !(+String(amt).replace(/[₹,\s]/g,"")>0)){ if (!/naam|name/i.test(name||"")) bad.push(i+1); return; }
+    const p = [0,1,3,6,12].includes(+per) && per!=="" && per!==undefined ? +per : 1;
+    D.members.push({id:uid(), active:true, name, phone:ph, amount:+String(amt).replace(/[₹,\s]/g,""), period:p, due:parseDate(due), notes:c.slice(5).join(" ")});
+    ok++;
+  });
+  save(); render();
+  toast(ok+" member jud gaye" + (bad.length?` · line ${bad.slice(0,5).join(", ")} samajh nahi aayi`:""));
+  if (ok) closeSheet();
+}
+function exportData(){
+  const blob = new Blob([JSON.stringify(D,null,1)],{type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "ks-collect-backup-"+today()+".json"; a.click();
+}
+function importData(f){
+  if (!f) return;
+  f.text().then(t=>{ const d=JSON.parse(t); if(!d.members) throw 0;
+    if (!confirm("Backup se wapas laayein? Abhi ka data badal jayega.")) return;
+    D=d; save(); closeSheet(); render(); toast("Backup wapas aa gaya ✅"); }).catch(()=>toast("Ye KS Collect ki backup file nahi hai"));
+}
+function wipe(){ if (confirm("Sach me sab members aur payment mita dein? Ye wapas nahi aayega.") && confirm("Pakka? Pehle backup le lijiye.")){ D.members=[]; D.payments=[]; save(); closeSheet(); render(); } }
+
+// ---- demo (for showing to a client) ----
+function demoData(){
+  if (!D.biz.name) Object.assign(D.biz,{name:"Power Fitness Gym", type:"gym", upi:"powerfitness@okaxis", payee:"Power Fitness", lang:"hinglish"});
+  const t = today(), d = n => iso(new Date(Date.now()+n*86400000));
+  const demo = [["Rahul Patel","9825012345",1200,d(-6),1,"Morning batch"],["Priya Shah","9909012345",3300,d(0),3,"Ladies batch"],["Karan Desai","9727012345",1200,d(2),1,""],
+    ["Neha Joshi","9898012345",6000,d(-2),6,"Personal training"],["Amit Mehta","9824512345",1200,d(12),1,"Evening batch"],["Sneha Trivedi","9879012345",11000,d(40),12,"Yearly"]];
+  demo.forEach(([name,phone,amount,due,period,notes])=>D.members.push({id:uid(),active:true,name,phone,amount,due,period,notes,demo:true}));
+  D.payments.push({id:uid(),mid:"",name:"Amit Mehta",amount:1200,date:t,mode:"UPI",demo:true},{id:uid(),mid:"",name:"Sneha Trivedi",amount:11000,date:t,mode:"Bank",demo:true});
+  save(); render(); toast("Demo data aa gaya. Setting me apna naam daal kar asli use kariye.");
+}
+
+function clearDemo(){
+  const ids = new Set(D.members.filter(m=>m.demo).map(m=>m.id));
+  D.members = D.members.filter(m=>!m.demo); D.payments = D.payments.filter(p=>!p.demo && !ids.has(p.mid));
+  save(); closeSheet(); render(); toast("Demo data hat gaya");
+}
+
+// ---- sheet ----
+function showSheet(html){ $("#pane").innerHTML = html; $("#sheet").classList.add("on"); }
+function closeSheet(){ $("#sheet").classList.remove("on"); }
+addEventListener("keydown", e=>{ if (e.key==="Escape") closeSheet(); });
+
+render();
+setInterval(render, 60000);
+if ("serviceWorker" in navigator && !local()) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KS Order — menu editor</title>
+<link rel="stylesheet" href="../assets/ks.css">
+<style>:root{--brand:#be185d;--brand2:#db2777} textarea.f.menu{min-height:260px;font-family:ui-monospace,Menlo,monospace;font-size:13px}</style>
+</head>
+<body>
+<header class="app"><div class="top"><h1>KS Order<small>Menu editor (setup ke liye)</small></h1></div></header>
+<main>
+  <div class="note">Yahan dukaan ka menu bharo → <b>Preview</b> dekho → <b>JSON download</b> karke <code>order/shops/</code> folder me daalo. Customer link: <code>order/?shop=FILE-NAAM</code></div>
+  <div class="card">
+    <label>Dukaan ka naam</label><input class="f" id="name" placeholder="Sweet Crust Bakery">
+    <label>Ek line (area, kya milta hai)</label><input class="f" id="tagline" placeholder="Fresh cakes & bakes · Satellite, Ahmedabad">
+    <div class="two"><div><label>Order kis WhatsApp par aaye</label><input class="f" id="whatsapp" type="tel" placeholder="98250 12345"></div><div><label>UPI ID (optional)</label><input class="f" id="upi" placeholder="shop@okaxis"></div></div>
+    <div class="two"><div><label>Timing</label><input class="f" id="open" placeholder="10 AM – 10 PM"></div><div><label>Rang</label><input class="f" id="color" type="color" value="#be185d" style="height:46px;padding:4px"></div></div>
+    <div class="two"><div><label>Pickup?</label><select class="f" id="pickup"><option value="1">Haan</option><option value="0">Nahi</option></select></div><div><label>Delivery?</label><select class="f" id="delivery"><option value="1">Haan</option><option value="0">Nahi</option></select></div></div>
+    <div class="two"><div><label>Delivery charge ₹</label><input class="f" id="fee" type="number" placeholder="40"></div><div><label>Kitne ke upar free ₹</label><input class="f" id="free_above" type="number" placeholder="500"></div></div>
+    <div class="two"><div><label>Minimum order ₹</label><input class="f" id="min_order" type="number" placeholder="200"></div><div><label>Delivery area</label><input class="f" id="area" placeholder="Satellite, Bodakdev"></div></div>
+    <label>Customer ke liye note</label><input class="f" id="note" placeholder="Cake order 4 ghante pehle dijiye">
+    <label>Menu (har line: Category | Item | Price | detail | veg/non | tag)</label>
+    <textarea class="f menu" id="menu" placeholder="Cakes | Chocolate Truffle (500 g) | 550 | Eggless | veg | Bestseller&#10;Cakes | Black Forest (500 g) | 480&#10;Snacks | Veg Puff | 35"></textarea>
+    <p class="hint">Excel se 3 column (Category, Item, Price) copy-paste bhi chalega. "soldout" likhne se item band dikhega.</p>
+    <label>File ka naam (english, bina space)</label><input class="f" id="file" placeholder="sweet-crust-bakery">
+    <div class="two"><button class="btn ghost" onclick="preview()">👀 Preview</button><button class="btn" onclick="exportJson()">⬇️ JSON download</button></div>
+    <button class="btn ghost" onclick="loadDemo()">Demo bakery bharo</button>
+  </div>
+  <div class="brandline">KS Order · by KS Digital Studio</div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="../assets/ks.js"></script>
+<script>
+const F = ["name","tagline","whatsapp","upi","open","color","pickup","delivery","fee","free_above","min_order","area","note","menu","file"];
+const saved = JSON.parse(localStorage.getItem("ks-order-editor") || "{}");
+F.forEach(k => { if (saved[k] !== undefined) $("#"+k).value = saved[k]; });
+addEventListener("input", () => localStorage.setItem("ks-order-editor", JSON.stringify(Object.fromEntries(F.map(k => [k, $("#"+k).value])))));
+function build(){
+  const v = k => $("#"+k).value.trim(), n = k => +$("#"+k).value || 0;
+  const cats = [];
+  v("menu").split("\n").map(l => l.trim()).filter(Boolean).forEach(l => {
+    const c = (l.includes("\t") ? l.split("\t") : l.split("|")).map(x => x.trim());
+    const [cat, name, price, desc, veg, tag] = c; const pr = +String(price||"").replace(/[₹,\s]/g, "");
+    if (!cat || !name || !(pr > 0)) return;
+    let C = cats.find(x => x.name === cat); if (!C) cats.push(C = {name: cat, items: []});
+    const it = {name, price: pr, veg: !/^non/i.test(veg || "")};
+    if (desc) it.desc = desc; if (tag && !/soldout/i.test(tag)) it.tag = tag; if (/soldout/i.test(c.join(" "))) it.soldout = true;
+    C.items.push(it);
+  });
+  if (!v("name")) throw "Dukaan ka naam daaliye";
+  if (phone(v("whatsapp")).length < 11) throw "WhatsApp number sahi daaliye";
+  if (!cats.length) throw "Menu me kam se kam ek item daaliye (Category | Item | Price)";
+  if (v("upi") && !validUpi(v("upi"))) throw "UPI ID sahi nahi";
+  return {name: v("name"), tagline: v("tagline"), whatsapp: phone(v("whatsapp")), upi: v("upi"), currency: "INR", color: v("color"), open: v("open"),
+    delivery: {pickup: v("pickup") === "1", delivery: v("delivery") === "1", fee: n("fee"), free_above: n("free_above"), min_order: n("min_order"), area: v("area")},
+    note: v("note"), categories: cats};
+}
+function preview(){ try { localStorage.setItem("ks-order-draft", JSON.stringify(build())); window.open("index.html?preview=1", "_blank"); } catch (e) { toast(e); } }
+function exportJson(){
+  try { const m = build(); const f = ($("#file").value.trim() || m.name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    download(f + ".json", JSON.stringify(m, null, 1)); toast("Download: " + f + ".json → shops/ me daaliye"); } catch (e) { toast(e); }
+}
+function loadDemo(){
+  fetch("shops/demo-bakery.json").then(r => r.json()).then(m => {
+    $("#name").value = m.name; $("#tagline").value = m.tagline; $("#whatsapp").value = m.whatsapp.slice(2); $("#upi").value = m.upi; $("#open").value = m.open; $("#color").value = m.color;
+    const d = m.delivery; $("#pickup").value = d.pickup?"1":"0"; $("#delivery").value = d.delivery?"1":"0"; $("#fee").value = d.fee; $("#free_above").value = d.free_above; $("#min_order").value = d.min_order; $("#area").value = d.area; $("#note").value = m.note;
+    $("#menu").value = m.categories.flatMap(c => c.items.map(i => [c.name, i.name, i.price, i.desc||"", i.veg===false?"non":"veg", i.tag||""].join(" | "))).join("\n");
+    $("#file").value = "demo-bakery"; dispatchEvent(new Event("input"));
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KS Reviews — more Google reviews</title>
+<meta name="theme-color" content="#b45309">
+<link rel="stylesheet" href="../assets/ks.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>:root{--brand:#b45309;--brand2:#f59e0b}</style>
+</head>
+<body>
+<header class="app"><div class="top"><h1 id="title">KS Reviews<small>Har customer se Google review</small></h1><button class="gear" onclick="openSettings()">⚙️ Setting</button></div></header>
+<main>
+  <div id="note"></div>
+  <div class="stats">
+    <div class="stat"><b id="sToday">0</b><span>Aaj review maanga</span></div>
+    <div class="stat amber"><b id="sMonth">0</b><span>Is mahine maanga</span></div>
+    <div class="stat"><b id="sFollow">0</b><span>Yaad dilana baaki</span></div>
+    <div class="stat green"><b id="sDone">0</b><span>Review de diya</span></div>
+  </div>
+  <div class="card" id="quick">
+    <div class="nm">⚡ Abhi aaye customer se review maango</div>
+    <div class="two"><div><label>Naam</label><input class="f" id="qName" placeholder="Rahul"></div><div><label>WhatsApp number</label><input class="f" id="qPhone" type="tel" inputmode="tel" placeholder="98250 12345"></div></div>
+    <button class="btn wa" onclick="quickAsk()">📲 WhatsApp par review maango</button>
+  </div>
+  <div class="bar" id="chips"></div>
+  <input class="search" id="q" placeholder="🔍 Naam ya phone" oninput="render()">
+  <div id="list"></div>
+  <div class="brandline">KS Reviews · by KS Digital Studio · ksdigitalstudio.in</div>
+</main>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast"></div>
+<script src="../assets/ks.js"></script>
+<script>
+const S = store("ks-reviews-v1", {biz:{name:"", glink:"", wa:"", lang:"hinglish"}, people:[]});
+let D = S.load(), filter = "follow";
+const T = {
+  hinglish:{ask:"Namaste {name} 🙏\n{biz} aane ke liye dhanyavaad! Aapka experience kaisa raha? 1 minute me Google par review de dijiye, isse hume bahut madad milegi ⭐\n\n{link}\n\nDhanyavaad!",
+            follow:"Namaste {name} 🙏 {biz} se ek chhoti si request: agar time mile to Google par apna review zaroor dijiye ⭐ {link}\nDhanyavaad!"},
+  gu:{ask:"નમસ્તે {name} 🙏\n{biz} માં આવવા બદલ આભાર! તમારો અનુભવ કેવો રહ્યો? 1 મિનિટમાં Google પર review આપશો તો અમને ઘણી મદદ મળશે ⭐\n\n{link}\n\nઆભાર!",
+      follow:"નમસ્તે {name} 🙏 {biz} તરફથી નાની વિનંતી: સમય મળે તો Google પર review જરૂર આપશો ⭐ {link}\nઆભાર!"},
+  hi:{ask:"नमस्ते {name} 🙏\n{biz} आने के लिए धन्यवाद! आपका अनुभव कैसा रहा? 1 मिनट में Google पर review दीजिए, इससे हमें बहुत मदद मिलेगी ⭐\n\n{link}\n\nधन्यवाद!",
+      follow:"नमस्ते {name} 🙏 {biz} की ओर से छोटी सी विनती: समय मिले तो Google पर अपना review ज़रूर दीजिए ⭐ {link}\nधन्यवाद!"},
+  en:{ask:"Hello {name} 🙏\nThank you for visiting {biz}! How was your experience? A quick Google review (1 minute) would really help us ⭐\n\n{link}\n\nThank you!",
+      follow:"Hello {name} 🙏 A small request from {biz}: if you have a minute, please leave us a Google review ⭐ {link}\nThank you!"}
+};
+const LANGS = {hinglish:"Hinglish", gu:"ગુજરાતી", hi:"हिंदी", en:"English"};
+function save(){ S.save(D); }
+function landing(){ const p = new URLSearchParams({b:D.biz.name, g:D.biz.glink}); if (D.biz.wa) p.set("w", phone(D.biz.wa)); return new URL("r.html", location.href).href + "?" + p; }
+function msg(p, kind){ return fill((T[D.biz.lang]||T.hinglish)[kind], {name:p.name.split(" ")[0], biz:D.biz.name, link:landing()}); }
+function state(p){
+  if (p.done) return {k:"done", t:"Review diya ✓", c:"green"};
+  if (p.follow) return {k:"closed", t:"2 baar maanga", c:"grey"};
+  const d = -daysFrom(p.asked);
+  if (d >= 3) return {k:"follow", t:"Yaad dilao ("+d+" din)", c:"amber"};
+  return {k:"wait", t:d? d+" din pehle maanga":"Aaj maanga", c:"blue"};
+}
+function need(){ if (!D.biz.name || !/^https?:\/\//.test(D.biz.glink)){ toast("Pehle Setting me business naam aur Google review link daaliye"); openSettings(); return false; } return true; }
+function quickAsk(){
+  if (!need()) return;
+  const name = $("#qName").value.trim() || "ji", ph = $("#qPhone").value.trim();
+  if (phone(ph).length < 11){ toast("Sahi WhatsApp number daaliye"); return; }
+  let p = D.people.find(x => phone(x.phone) === phone(ph));
+  if (p && p.done){ toast(p.name+" pehle hi review de chuke hain 🙏"); return; }
+  if (!p){ p = {id:uid(), name, phone:ph}; D.people.unshift(p); }
+  p.asked = today(); p.follow = ""; p.name = name === "ji" ? p.name || name : name;
+  openWA(ph, msg(p, "ask")); save(); $("#qName").value = ""; $("#qPhone").value = ""; render();
+}
+function followUp(id){ const p = D.people.find(x=>x.id===id); openWA(p.phone, msg(p, "follow")); p.follow = today(); save(); render(); }
+function markDone(id){ const p = D.people.find(x=>x.id===id); p.done = today(); save(); render(); toast("Badhiya! ⭐"); }
+function remove(id){ if (!confirm("Is naam ko list se hata dein?")) return; D.people = D.people.filter(x=>x.id!==id); save(); render(); }
+function render(){
+  $("#title").innerHTML = esc(D.biz.name || "KS Reviews") + "<small>" + (D.biz.name ? "KS Reviews · Google review booster" : "Har customer se Google review") + "</small>";
+  $("#note").innerHTML = !D.biz.name || !D.biz.glink ? `<div class="note">👋 Pehle <b>⚙️ Setting</b> me business naam aur Google review link daaliye.</div>` : "";
+  const mon = today().slice(0,7), st = D.people.map(p=>[p, state(p)]);
+  $("#sToday").textContent = D.people.filter(p=>p.asked===today()).length;
+  $("#sMonth").textContent = D.people.filter(p=>(p.asked||"").slice(0,7)===mon).length;
+  $("#sFollow").textContent = st.filter(([,s])=>s.k==="follow").length;
+  $("#sDone").textContent = D.people.filter(p=>p.done).length;
+  const n = k => st.filter(([,s])=>s.k===k).length;
+  $("#chips").innerHTML = [["follow","Yaad dilana ("+n("follow")+")"],["wait","Intezaar ("+n("wait")+")"],["done","Review diya ("+n("done")+")"],["all","Sab ("+D.people.length+")"]]
+    .map(([k,t])=>`<button class="chip ${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("");
+  const q = $("#q").value.trim().toLowerCase();
+  const rows = st.filter(([p,s]) => (filter==="all" || s.k===filter || (filter==="follow" && false)) && (!q || p.name.toLowerCase().includes(q) || String(p.phone).includes(q)));
+  if (!D.people.length){ $("#list").innerHTML = `<div class="empty"><b>Abhi kisi se review nahi maanga</b>Har bill ke baad upar naam aur number daal kar ek tap me review maangiye.</div>`; return; }
+  if (!rows.length){ $("#list").innerHTML = `<div class="empty"><b>Yahan koi nahi</b>${filter==="follow"?"Jinhe 3 din pehle maanga tha aur review nahi aaya, wo yahan dikhenge.":""}</div>`; return; }
+  $("#list").innerHTML = rows.map(([p,s]) => `<div class="card"><div class="row1"><div><div class="nm">${esc(p.name)}</div><div class="sub">${esc(p.phone)} · maanga ${nice(p.asked)}${p.follow?" · yaad dilaya "+nice(p.follow):""}</div></div><span class="tag ${s.c}">${s.t}</span></div>
+    <div class="acts">${s.k==="follow"?`<button class="b-wa" onclick="followUp('${p.id}')">📲 Yaad dilao</button>`:""}${!p.done?`<button class="b-soft" onclick="markDone('${p.id}')">⭐ Review aa gaya</button>`:""}<button class="b-icon" onclick="remove('${p.id}')">🗑️</button></div></div>`).join("");
+}
+function openSettings(){
+  const b = D.biz;
+  showSheet(`<h2>⚙️ Setting <button onclick="closeSheet()">✕</button></h2>
+    <label>Business ka naam</label><input class="f" id="bName" value="${esc(b.name)}" placeholder="Sweet Crust Bakery">
+    <label>Google review link</label><input class="f" id="bLink" value="${esc(b.glink)}" placeholder="https://g.page/r/XXXX/review" autocapitalize="off">
+    <p class="hint">Google Maps app → apna business profile → <b>"Ask for reviews"</b> / <b>"Share review form"</b> → link copy kariye.</p>
+    <label>Aapka WhatsApp number (shikayat/sujhav seedha aapko aaye)</label><input class="f" id="bWa" type="tel" value="${esc(b.wa)}" placeholder="98250 12345">
+    <label>Message ki bhasha</label><select class="f" id="bLang">${Object.entries(LANGS).map(([k,t])=>`<option value="${k}" ${b.lang===k?"selected":""}>${t}</option>`).join("")}</select>
+    <button class="btn" onclick="saveSettings()">💾 Save</button>
+    ${b.name && b.glink ? `<label style="margin-top:18px">Customer ko kya dikhega</label><div class="msg">${esc(msg({name:"Rahul"},"ask"))}</div>
+      <a class="btn ghost" href="${esc(landing())}" target="_blank">👀 Review page dekho</a>
+      <p class="hint">Counter par lagane ke liye: Google Maps ke "Share review form" me QR code bhi milta hai, use print karke rakhiye.</p>` : ""}`);
+}
+function saveSettings(){
+  const link = $("#bLink").value.trim();
+  if (link && !/^https?:\/\//.test(link)){ toast("Link https:// se shuru hona chahiye"); return; }
+  Object.assign(D.biz, {name:$("#bName").value.trim(), glink:link, wa:$("#bWa").value.trim(), lang:$("#bLang").value});
+  save(); render(); openSettings(); toast("Save ✅");
+}
+render();
+</script>
+</body>
+</html>

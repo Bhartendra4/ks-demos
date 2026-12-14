@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book direct</title>
+<meta name="theme-color" content="#0f4c5c">
+<style>
+:root{--brand:#0f4c5c;--ink:#14202b;--muted:#5b6876;--line:#e4e9ee;--bg:#f6f8fa;--gold:#e0a526}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hero{color:#fff;background:linear-gradient(160deg,rgba(0,0,0,.15),rgba(0,0,0,.55)),linear-gradient(120deg,var(--brand),#3a7d8c 60%,#a7c7c9);padding:28px 20px 34px}
+.hero .in{max-width:980px;margin:0 auto}
+.hero h1{font-size:34px;line-height:1.15;margin:30px 0 6px} .hero p{margin:0;opacity:.92;font-size:17px}
+.pill{display:inline-block;background:var(--gold);color:#2b1d00;font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px;margin-top:16px}
+.nav{display:flex;justify-content:space-between;align-items:center;font-weight:700} .nav a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 14px;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:0 16px 60px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:-18px} .grid>div{min-width:0}
+@media (min-width:860px){.grid{grid-template-columns:1.5fr 1fr}.book{position:sticky;top:16px;align-self:start}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+h2{font-size:21px;margin:26px 0 10px}
+.hl{display:flex;flex-wrap:wrap;gap:8px} .hl span{background:#eef5f6;color:var(--brand);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.room{display:flex;gap:14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff;cursor:pointer}
+.room.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset}
+.room .ph{flex:none;width:74px;height:74px;border-radius:12px;background:linear-gradient(135deg,#cfe3e6,#8fb6bc);display:grid;place-items:center;font-size:30px}
+.room .t{flex:1;min-width:0} @media (max-width:420px){.room{gap:10px;padding:12px}.room .ph{width:52px;height:52px;font-size:22px}} .room b{display:block} .room small{color:var(--muted)} .room .pr{font-weight:800;text-align:right;white-space:nowrap} .room .pr small{display:block;font-weight:500}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.f{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfcfd}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum{margin-top:12px;font-size:15px} .sum div{display:flex;justify-content:space-between;padding:4px 0} .sum .tot{font-weight:800;font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:16px;margin-top:12px;background:var(--brand);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.btn.alt{background:#25d366;color:#063b1d}
+.hint{font-size:13px;color:var(--muted)}
+.q{border-left:4px solid var(--gold);padding:4px 12px;margin:10px 0;color:var(--muted)} .q b{color:var(--ink);font-weight:600}
+ul{padding-left:20px;margin:6px 0} footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+.err{padding:60px 20px;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"><div class="err">Loading…</div></div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id = (new URLSearchParams(location.search).get("p") || "demo-inn").replace(/[^\w-]/g, "");
+let P, sel = 0;
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const money = n => new Intl.NumberFormat("en", {style: "currency", currency: P.currency || "USD", maximumFractionDigits: 0}).format(n);
+fetch("properties/" + id + ".json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject()).then(p => {
+  P = p; document.title = p.name + " · Book direct"; document.documentElement.style.setProperty("--brand", p.color || "#0f4c5c"); render();
+}).catch(() => { $("#app").innerHTML = '<div class="err"><b>Property not found.</b></div>'; });
+function render(){
+  const t = new Date(), t1 = new Date(Date.now() + 86400000);
+  $("#app").innerHTML = `<div class="hero"><div class="in"><div class="nav"><span>${esc(P.name)}</span>${P.phone?`<a href="tel:${esc(P.phone.replace(/[^\d+]/g,""))}">Call ${esc(P.phone)}</a>`:""}</div>
+    <h1>${esc(P.name)}</h1><p>${esc(P.tagline||"")}</p>${P.direct_discount?`<div class="pill">Book direct & save ${+P.direct_discount}% vs booking sites</div>`:""}</div></div>
+  <main><div class="grid"><div>
+    <div class="card"><div class="hl">${(P.highlights||[]).map(h=>`<span>✓ ${esc(h)}</span>`).join("")}</div></div>
+    <h2>Rooms</h2>${P.rooms.map((r,i)=>`<div class="room ${i===sel?"on":""}" onclick="pick(${i})"><div class="ph">🛏️</div><div class="t"><b>${esc(r.name)}</b><small>${esc(r.beds||"")} · up to ${r.guests} guests</small><br><small>${(r.features||[]).map(esc).join(" · ")}</small></div><div class="pr">${money(r.price)}<small>per night</small></div></div>`).join("")}
+    ${(P.reviews||[]).length?`<h2>Guests say</h2>${P.reviews.map(r=>`<div class="q"><b>“${esc(r.text)}”</b><br>— ${esc(r.by)}</div>`).join("")}`:""}
+    <h2>Good to know</h2><div class="card"><div class="two"><div><b>Check-in</b><br>${esc(P.checkin||"")}</div><div><b>Check-out</b><br>${esc(P.checkout||"")}</div></div><ul>${(P.policies||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <h2>Location</h2><div class="card">${esc(P.address||"")}${P.map?`<br><a href="${esc(P.map)}" target="_blank" rel="noopener">Open in Google Maps →</a>`:""}</div>
+  </div>
+  <div class="book card"><b style="font-size:19px">Request a booking</b><p class="hint" style="margin:4px 0 0">No booking fees. We confirm within a few hours.</p>
+    <label>Room</label><select class="f" id="room" onchange="pick(+this.value)">${P.rooms.map((r,i)=>`<option value="${i}" ${i===sel?"selected":""}>${esc(r.name)} · ${money(r.price)}/night</option>`).join("")}</select>
+    <div class="two"><div><label>Check-in</label><input class="f" type="date" id="ci" min="${iso(t)}" value="${iso(t)}" onchange="calc()"></div><div><label>Check-out</label><input class="f" type="date" id="co" min="${iso(t1)}" value="${iso(t1)}" onchange="calc()"></div></div>
+    <div class="two"><div><label>Guests</label><input class="f" type="number" id="gu" min="1" value="2" onchange="calc()"></div><div><label>Rooms</label><input class="f" type="number" id="rn" min="1" value="1" onchange="calc()"></div></div>
+    <label>Your name</label><input class="f" id="nm" autocomplete="name">
+    <div class="two"><div><label>Email</label><input class="f" id="em" type="email" autocomplete="email"></div><div><label>Phone</label><input class="f" id="ph" type="tel" autocomplete="tel"></div></div>
+    <label>Message (optional)</label><input class="f" id="ms" placeholder="Arriving late, pet, etc.">
+    <div class="sum" id="sum"></div>
+    ${P.email?`<button class="btn" onclick="send('email')">Request by email</button>`:""}${P.whatsapp?`<button class="btn alt" onclick="send('wa')">Request on WhatsApp</button>`:""}
+    <p class="hint" id="warn"></p></div></div>
+  <footer>${esc(P.name)} · ${esc(P.address||"")}<br>Direct booking site by KS Digital Studio</footer></main>`;
+  calc();
+}
+function pick(i){ sel = i; const keep = ["ci","co","gu","rn","nm","em","ph","ms"].map(k => [k, $("#"+k)?.value]); render(); keep.forEach(([k,v]) => { if (v !== undefined) $("#"+k).value = v; }); calc(); }
+function calc(){
+  const r = P.rooms[sel], ci = new Date($("#ci").value + "T00:00"), co = new Date($("#co").value + "T00:00");
+  const n = Math.round((co - ci) / 86400000), rooms = Math.max(1, +$("#rn").value || 1), g = +$("#gu").value || 1;
+  $("#warn").textContent = n < 1 ? "Check-out must be after check-in." : g > r.guests * rooms ? `This room fits ${r.guests} guests; add a room or pick a bigger one.` : "";
+  if (n < 1){ $("#sum").innerHTML = ""; return null; }
+  const total = r.price * n * rooms;
+  $("#sum").innerHTML = `<div><span>${money(r.price)} × ${n} night${n>1?"s":""}${rooms>1?" × "+rooms+" rooms":""}</span><span>${money(total)}</span></div><div class="tot"><span>Estimated total</span><span>${money(total)}</span></div><div class="hint">Taxes, if any, are confirmed with your booking.</div>`;
+  return {r, n, rooms, g, total};
+}
+function send(how){
+  const c = calc(), nm = $("#nm").value.trim(), em = $("#em").value.trim(), ph = $("#ph").value.trim();
+  if (!c){ alert("Please choose valid dates."); return; }
+  if (!nm || (!em && !ph)){ alert("Please add your name and an email or phone number."); return; }
+  const body = `Booking request — ${P.name}\n\nRoom: ${c.r.name} × ${c.rooms}\nCheck-in: ${$("#ci").value}\nCheck-out: ${$("#co").value} (${c.n} night${c.n>1?"s":""})\nGuests: ${c.g}\nEstimated total: ${money(c.total)}\n\nName: ${nm}\nEmail: ${em||"-"}\nPhone: ${ph||"-"}\n${$("#ms").value.trim()?"Note: "+$("#ms").value.trim():""}`;
+  if (how === "wa") window.open("https://wa.me/" + String(P.whatsapp).replace(/\D/g,"") + "?text=" + encodeURIComponent(body), "_blank");
+  else location.href = "mailto:" + P.email + "?subject=" + encodeURIComponent("Booking request: " + c.r.name + " " + $("#ci").value) + "&body=" + encodeURIComponent(body);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+ "name": "Sweet Crust Bakery",
+ "tagline": "Fresh cakes & bakes · Satellite, Ahmedabad",
+ "whatsapp": "919825012345",
+ "upi": "sweetcrust@okaxis",
+ "currency": "INR",
+ "color": "#be185d",
+ "open": "10:00 AM – 10:00 PM",
+ "delivery": {"pickup": true, "delivery": true, "fee": 40, "free_above": 500, "min_order": 200, "area": "Satellite, Bodakdev, Vastrapur"},
+ "note": "Cake order kam se kam 4 ghante pehle dijiye.",
+ "categories": [
+  {"name": "Cakes", "items": [
+   {"name": "Chocolate Truffle Cake (500 g)", "price": 550, "veg": true, "desc": "Eggless, rich dark chocolate"},
+   {"name": "Black Forest Cake (500 g)", "price": 480, "veg": true},
+   {"name": "Pineapple Cake (500 g)", "price": 420, "veg": true},
+   {"name": "Red Velvet Cake (500 g)", "price": 650, "veg": true, "tag": "Bestseller"}
+  ]},
+  {"name": "Pastries & Snacks", "items": [
+   {"name": "Choco Lava Cake", "price": 90, "veg": true},
+   {"name": "Veg Puff", "price": 35, "veg": true},
+   {"name": "Paneer Puff", "price": 50, "veg": true},
+   {"name": "Garlic Bread", "price": 120, "veg": true}
+  ]},
+  {"name": "Diwali Special", "items": [
+   {"name": "Dry Fruit Cookie Box (500 g)", "price": 399, "veg": true, "tag": "Festival"},
+   {"name": "Gift Hamper", "price": 999, "veg": true, "desc": "Cookies, brownies, plum cake"}
+  ]}
+ ]
+}

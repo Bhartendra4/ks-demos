@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KS Ledger — outstanding payment reminders</title>
+<meta name="theme-color" content="#1e3a8a">
+<link rel="stylesheet" href="../assets/ks.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>:root{--brand:#1e3a8a;--brand2:#2563eb} .age{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px} .age div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--muted);cursor:pointer} .age div.on{outline:2px solid var(--brand)} .age b{display:block;font-size:14px;color:var(--ink)} table.bills{width:100%;border-collapse:collapse;font-size:13.5px} table.bills td{padding:6px 2px;border-bottom:1px solid var(--line)} table.bills td:last-child{text-align:right;font-weight:700}</style>
+</head>
+<body>
+<header class="app"><div class="top"><h1 id="title">KS Ledger<small>Udhaar wapas, time par</small></h1><button class="gear" onclick="openSettings()">⚙️ Setting</button></div></header>
+<main>
+  <div id="note"></div>
+  <div class="stats">
+    <div class="stat red"><b id="sTotal">₹0</b><span>Kul baaki (bahar)</span></div>
+    <div class="stat amber"><b id="sOver">₹0</b><span>Due date nikal gayi</span></div>
+    <div class="stat"><b id="sParties">0</b><span>Party jinpe baaki</span></div>
+    <div class="stat green"><b id="sRecv">₹0</b><span>Is mahine wasool</span></div>
+  </div>
+  <div class="age" id="age"></div>
+  <div class="bar" id="chips"></div>
+  <input class="search" id="q" placeholder="🔍 Party ka naam" oninput="render()">
+  <div id="list"></div>
+  <div class="brandline">KS Ledger · by KS Digital Studio · ksdigitalstudio.in</div>
+</main>
+<button class="fab" onclick="openBill()">＋ Bill</button>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="pane" id="pane"></div></div>
+<div class="toast" id="toast"></div>
+<script src="../assets/ks.js"></script>
+<script>
+const S = store("ks-ledger-v1", {biz:{name:"", upi:"", payee:"", lang:"hinglish", credit:30}, parties:[], bills:[], receipts:[]});
+let D = S.load(), filter = "over", bucket = "";
+const save = () => S.save(D);
+const T = {
+  hinglish:{soft:"Namaste {name} ji 🙏\n{biz} se payment reminder:\n\n{bills}\n*Kul baaki: {total}*\n\nSuvidha ho to payment kar dijiye: {link}\nUPI: {upi}\n\nPayment ho gaya ho to please ignore karein. Dhanyavaad!",
+            firm:"Namaste {name} ji 🙏\n{biz} ka aapki taraf {total} kaafi time se baaki hai (sabse purana bill {days} din se due).\n\n{bills}\n\nKripya is hafte payment clear kar dijiye: {link}\nUPI: {upi}\n\nKoi sawal ho to call kariye. Dhanyavaad!",
+            thanks:"Namaste {name} ji 🙏 {amount} ka payment mil gaya, dhanyavaad! {left}\n— {biz}", left:"Ab baaki: {rest}.", clear:"Aapka hisaab clear hai ✅"},
+  gu:{soft:"નમસ્તે {name} 🙏\n{biz} તરફથી પેમેન્ટ યાદી:\n\n{bills}\n*કુલ બાકી: {total}*\n\nઅનુકૂળતા મુજબ પેમેન્ટ કરશો: {link}\nUPI: {upi}\n\nપેમેન્ટ થઈ ગયું હોય તો ધ્યાન ન આપશો. આભાર!",
+      firm:"નમસ્તે {name} 🙏\n{biz} ના {total} ઘણા સમયથી બાકી છે (સૌથી જૂનું બિલ {days} દિવસથી due).\n\n{bills}\n\nમહેરબાની કરી આ અઠવાડિયે પેમેન્ટ કરશો: {link}\nUPI: {upi}\n\nકોઈ પ્રશ્ન હોય તો ફોન કરશો. આભાર!",
+      thanks:"નમસ્તે {name} 🙏 {amount} નું પેમેન્ટ મળી ગયું, આભાર! {left}\n— {biz}", left:"હવે બાકી: {rest}.", clear:"તમારો હિસાબ ચોખ્ખો છે ✅"},
+  hi:{soft:"नमस्ते {name} जी 🙏\n{biz} की ओर से पेमेंट रिमाइंडर:\n\n{bills}\n*कुल बाकी: {total}*\n\nसुविधा हो तो भुगतान कर दीजिए: {link}\nUPI: {upi}\n\nभुगतान हो गया हो तो कृपया ध्यान न दें। धन्यवाद!",
+      firm:"नमस्ते {name} जी 🙏\n{biz} का आपकी ओर {total} काफी समय से बाकी है (सबसे पुराना बिल {days} दिन से due)।\n\n{bills}\n\nकृपया इस हफ्ते भुगतान कर दीजिए: {link}\nUPI: {upi}\n\nकोई सवाल हो तो कॉल कीजिए। धन्यवाद!",
+      thanks:"नमस्ते {name} जी 🙏 {amount} का भुगतान मिल गया, धन्यवाद! {left}\n— {biz}", left:"अब बाकी: {rest}।", clear:"आपका हिसाब साफ़ है ✅"},
+  en:{soft:"Hello {name} 🙏\nPayment reminder from {biz}:\n\n{bills}\n*Total due: {total}*\n\nPlease pay at your convenience: {link}\nUPI: {upi}\n\nPlease ignore if already paid. Thank you!",
+      firm:"Hello {name} 🙏\n{total} has been pending with {biz} for a while (oldest bill overdue by {days} days).\n\n{bills}\n\nKindly clear the payment this week: {link}\nUPI: {upi}\n\nCall us if you have any question. Thank you!",
+      thanks:"Hello {name} 🙏 We received {amount}, thank you! {left}\n— {biz}", left:"Balance now: {rest}.", clear:"Your account is clear ✅"}
+};
+const LANGS = {hinglish:"Hinglish", gu:"ગુજરાતી", hi:"हिंदी", en:"English"};
+const party = name => D.parties.find(p => p.name.toLowerCase() === String(name).trim().toLowerCase());
+function ensureParty(name, ph){ let p = party(name); if (!p){ p = {id:uid(), name:String(name).trim(), phone:ph||""}; D.parties.push(p); } else if (ph && !p.phone) p.phone = ph; return p; }
+const open = pid => D.bills.filter(b => b.pid === pid && b.left > 0.5).sort((a,b)=>String(a.due).localeCompare(String(b.due)));
+function info(p){
+  const bills = open(p.id), total = bills.reduce((a,b)=>a+b.left,0);
+  const od = bills.map(b => -daysFrom(b.due)).filter(d => d > 0), oldest = od.length ? Math.max(...od) : 0;
+  const overAmt = bills.filter(b => daysFrom(b.due) < 0).reduce((a,b)=>a+b.left,0);
+  return {bills, total, oldest, overAmt};
+}
+const B = [["0-30",1,30],["31-60",31,60],["61-90",61,90],["90+",91,1e9]];
+function render(){
+  $("#title").innerHTML = esc(D.biz.name || "KS Ledger") + "<small>" + (D.biz.name ? "KS Ledger · outstanding reminders" : "Udhaar wapas, time par") + "</small>";
+  $("#note").innerHTML = !D.biz.name || !validUpi(D.biz.upi) ? `<div class="note">👋 Pehle <b>⚙️ Setting</b> me business naam aur UPI ID daaliye. Fir Tally se baaki bills paste kariye ya <b>＋ Bill</b> dabaiye.</div>` : "";
+  const P = D.parties.map(p => [p, info(p)]).filter(([,i]) => i.total > 0.5);
+  const mon = today().slice(0,7);
+  $("#sTotal").textContent = money(P.reduce((a,[,i])=>a+i.total,0));
+  $("#sOver").textContent = money(P.reduce((a,[,i])=>a+i.overAmt,0));
+  $("#sParties").textContent = P.length;
+  $("#sRecv").textContent = money(D.receipts.filter(r=>r.date.slice(0,7)===mon).reduce((a,r)=>a+r.amount,0));
+  const allOpen = D.bills.filter(b=>b.left>0.5);
+  $("#age").innerHTML = B.map(([k,lo,hi]) => { const amt = allOpen.filter(b=>{const d=-daysFrom(b.due); return d>=lo&&d<=hi;}).reduce((a,b)=>a+b.left,0);
+    return `<div class="${bucket===k?"on":""}" onclick="bucket=bucket==='${k}'?'':'${k}';render()"><b>${money(amt)}</b>${k} din late</div>`; }).join("");
+  $("#chips").innerHTML = [["over","Late wale ("+P.filter(([,i])=>i.oldest>0).length+")"],["all","Sab baaki ("+P.length+")"],["nophone","Number nahi ("+P.filter(([p])=>!p.phone).length+")"]]
+    .map(([k,t])=>`<button class="chip ${filter===k?"on":""}" onclick="filter='${k}';render()">${t}</button>`).join("");
+  const q = $("#q").value.trim().toLowerCase();
+  let rows = P.filter(([p,i]) => (filter!=="over" || i.oldest>0) && (filter!=="nophone" || !p.phone) && (!q || p.name.toLowerCase().includes(q)));
+  if (bucket){ const [,lo,hi] = B.find(b=>b[0]===bucket); rows = rows.filter(([,i]) => i.bills.some(b=>{const d=-daysFrom(b.due); return d>=lo&&d<=hi;})); }
+  rows.sort((a,b)=> b[1].oldest-a[1].oldest || b[1].total-a[1].total);
+  if (!P.length){ $("#list").innerHTML = `<div class="empty"><b>Koi baaki bill nahi</b>⚙️ Setting me Tally/Excel se "Bills Receivable" list paste kariye, ya ＋ Bill se ek-ek daaliye.<br><br><button class="btn ghost" style="max-width:280px;margin:auto" onclick="demo()">🎬 Demo data se dekhiye</button></div>`; return; }
+  if (!rows.length){ $("#list").innerHTML = `<div class="empty"><b>Yahan koi nahi</b></div>`; return; }
+  $("#list").innerHTML = rows.map(([p,i]) => `<div class="card"><div class="row1"><div><div class="nm">${esc(p.name)}</div>
+    <div class="sub">${i.bills.length} bill · ${p.phone?esc(p.phone):"⚠️ number nahi"}${p.reminded?" · reminder "+nice(p.reminded):""}</div></div>
+    <div style="text-align:right"><div class="nm">${money(i.total)}</div><span class="tag ${i.oldest>60?"red":i.oldest>0?"amber":"green"}">${i.oldest>0?i.oldest+" din late":"Due nahi hua"}</span></div></div>
+    <div class="acts"><button class="b-wa" onclick="remind('${p.id}')">📲 Reminder</button><button class="b-soft" onclick="openRecv('${p.id}')">💰 Paisa aaya</button><button class="b-icon" onclick="openParty('${p.id}')">📄</button></div></div>`).join("");
+}
+function need(){ if (!D.biz.name || !validUpi(D.biz.upi)){ toast("Pehle Setting me naam aur UPI ID daaliye"); openSettings(); return false; } return true; }
+function payBase(){ return new URL("../collect/pay.html", location.href).href; }
+function reminderText(p){
+  const i = info(p), L = T[D.biz.lang] || T.hinglish;
+  const bills = i.bills.slice(0,8).map(b => `• ${b.ref?"Bill "+b.ref+" · ":""}${nice(b.date)} · ${money(b.left)}${daysFrom(b.due)<0?" ("+(-daysFrom(b.due))+" din)":""}`).join("\n") + (i.bills.length>8?`\n• +${i.bills.length-8} aur`:"");
+  return fill(i.oldest > 60 ? L.firm : L.soft, {name:p.name, biz:D.biz.name, bills, total:money(i.total), days:i.oldest, upi:D.biz.upi,
+    link:payUrl(payBase(), {upi:D.biz.upi, payee:D.biz.payee, amount:i.total, note:p.name+" outstanding", biz:D.biz.name})});
+}
+function remind(id){
+  if (!need()) return;
+  const p = D.parties.find(x=>x.id===id);
+  if (!p.phone){ openParty(id); toast("Pehle is party ka WhatsApp number daaliye"); return; }
+  openWA(p.phone, reminderText(p)); p.reminded = today(); save(); render();
+}
+function openRecv(id){
+  const p = D.parties.find(x=>x.id===id), i = info(p);
+  showSheet(`<h2>💰 ${esc(p.name)} se paisa aaya <button onclick="closeSheet()">✕</button></h2>
+    <p class="hint">Kul baaki ${money(i.total)} · sabse purane bill se pehle kategi</p>
+    <div class="two"><div><label>Kitna aaya (₹)</label><input class="f" id="rAmt" type="number" inputmode="numeric" value="${Math.round(i.total)}"></div>
+    <div><label>Kaise</label><select class="f" id="rMode"><option>UPI</option><option>NEFT/RTGS</option><option>Cheque</option><option>Cash</option></select></div></div>
+    <button class="btn" onclick="recv('${id}',true)">✅ Save + WhatsApp par dhanyavaad</button><button class="btn ghost" onclick="recv('${id}',false)">Sirf save</button>`);
+}
+function recv(id, send){
+  const p = D.parties.find(x=>x.id===id); let amt = +$("#rAmt").value || 0; if (amt <= 0){ toast("Rakam daaliye"); return; }
+  const got = amt;
+  for (const b of open(p.id)){ if (amt <= 0) break; const take = Math.min(b.left, amt); b.left = Math.round((b.left - take)*100)/100; amt -= take; }
+  D.receipts.push({id:uid(), pid:p.id, name:p.name, amount:got, date:today(), mode:$("#rMode").value, extra:Math.max(0,amt)});
+  save(); closeSheet(); render(); toast(money(got)+" jama ✅" + (amt>0.5?` (${money(amt)} zyada aaya, advance me)`:""));
+  if (send && p.phone){ const L = T[D.biz.lang]||T.hinglish, rest = info(p).total;
+    openWA(p.phone, fill(L.thanks, {name:p.name, amount:money(got), biz:D.biz.name, left: rest>0.5 ? fill(L.left,{rest:money(rest)}) : L.clear})); }
+}
+function openParty(id){
+  const p = D.parties.find(x=>x.id===id), i = info(p), rec = D.receipts.filter(r=>r.pid===id).slice(-5).reverse();
+  showSheet(`<h2>📄 ${esc(p.name)} <button onclick="closeSheet()">✕</button></h2>
+    <label>WhatsApp number</label><div class="two"><input class="f" id="pPh" type="tel" value="${esc(p.phone)}" placeholder="98250 12345"><button class="btn" style="margin:0" onclick="savePhone('${id}')">Save</button></div>
+    <label>Baaki bills</label><table class="bills">${i.bills.map(b=>`<tr><td>${esc(b.ref||"—")}</td><td>${nice(b.date)}</td><td>${daysFrom(b.due)<0?`<span style="color:var(--red)">${-daysFrom(b.due)} din late</span>`:"due "+nice(b.due)}</td><td>${money(b.left)}</td></tr>`).join("") || "<tr><td>Koi baaki nahi</td></tr>"}</table>
+    ${rec.length?`<label>Haal me aaya</label><div class="list-mini">${rec.map(r=>`<div><span>${nice(r.date)} · ${esc(r.mode)}</span><b>${money(r.amount)}</b></div>`).join("")}</div>`:""}
+    <label>Reminder kaisa jayega</label><div class="msg">${esc(reminderText(p))}</div>`);
+}
+function savePhone(id){ const v = $("#pPh").value.trim(); if (v && phone(v).length < 11){ toast("Number sahi nahi"); return; } D.parties.find(x=>x.id===id).phone = v; save(); render(); openParty(id); toast("Save ✅"); }
+function openBill(){
+  showSheet(`<h2>＋ Naya bill (udhaar) <button onclick="closeSheet()">✕</button></h2>
+    <label>Party ka naam</label><input class="f" id="nP" list="plist" placeholder="Shree Ram Traders"><datalist id="plist">${D.parties.map(p=>`<option value="${esc(p.name)}">`).join("")}</datalist>
+    <label>WhatsApp (nayi party ho to)</label><input class="f" id="nPh" type="tel" placeholder="98250 12345">
+    <div class="two"><div><label>Bill no.</label><input class="f" id="nRef" placeholder="INV-104"></div><div><label>Rakam (₹)</label><input class="f" id="nAmt" type="number" inputmode="numeric"></div></div>
+    <div class="two"><div><label>Bill date</label><input class="f" id="nDate" type="date" value="${today()}"></div><div><label>Due date</label><input class="f" id="nDue" type="date"></div></div>
+    <p class="hint">Due date khaali rakhenge to bill date + ${D.biz.credit||30} din maan lenge.</p>
+    <button class="btn" onclick="addBill()">💾 Save</button>`);
+}
+function addDays(s, n){ const d = parseIso(s); d.setDate(d.getDate()+n); return iso(d); }
+function addBill(){
+  const name = $("#nP").value.trim(), amt = +$("#nAmt").value, date = $("#nDate").value || today();
+  if (!name || !(amt>0)){ toast("Party naam aur rakam daaliye"); return; }
+  const p = ensureParty(name, $("#nPh").value.trim());
+  D.bills.push({id:uid(), pid:p.id, ref:$("#nRef").value.trim(), date, due:$("#nDue").value || addDays(date, +D.biz.credit||30), amount:amt, left:amt});
+  save(); closeSheet(); render(); toast("Bill jud gaya ✅");
+}
+function importText(){
+  const lines = $("#imp").value.split("\n").map(l=>l.trim()).filter(Boolean); let ok = 0, bad = 0;
+  lines.forEach(l => {
+    const c = (l.includes("\t") ? l.split("\t") : l.split(/[,;|]/)).map(x=>x.trim()).filter(x=>x!=="");
+    const isAmt = x => /^₹?\s*-?[\d,]+(\.\d+)?\s*(Dr)?$/i.test(x) && +x.replace(/[^\d.]/g,"") > 0 && !parseDate(x) && x.replace(/\D/g,"").length < 10;
+    const amtIdx = c.reduce((best, x, i) => isAmt(x) && (best < 0 || +x.replace(/[^\d.]/g,"") > +c[best].replace(/[^\d.]/g,"")) ? i : best, -1);   // biggest number = amount, small ones are bill numbers
+    const dates = c.map(parseDate).map((d,i)=>[d,i]).filter(([d])=>d);
+    const ph = c.find(x => x.replace(/\D/g,"").length >= 10 && x.replace(/\D/g,"").length <= 12 && !parseDate(x));
+    const name = c.find((x,i) => i!==amtIdx && /[A-Za-z઀-૿ऀ-ॿ]{2,}/.test(x) && !parseDate(x) && !/^(bill|inv|ref)/i.test(x) && x !== ph);
+    if (!name || amtIdx < 0 || /^(date|party|name|naam)$/i.test(name)){ if (!/party|naam|name|date/i.test(l)) bad++; return; }
+    const ref = c.find((x,i) => i!==amtIdx && x!==name && x!==ph && !parseDate(x) && /\d/.test(x)) || "";
+    const date = dates[0]?.[0] || today(), due = dates[1]?.[0] || addDays(date, +D.biz.credit||30);
+    const amt = +c[amtIdx].replace(/[^\d.]/g,"");
+    const p = ensureParty(name, ph || "");
+    if (ref && D.bills.some(b=>b.pid===p.id && b.ref===ref)) return;          // same bill pasted twice
+    D.bills.push({id:uid(), pid:p.id, ref, date, due, amount:amt, left:amt}); ok++;
+  });
+  save(); render(); toast(ok+" bill jud gaye"+(bad?` · ${bad} line samajh nahi aayi`:"")); if (ok) closeSheet();
+}
+function openSettings(){
+  const b = D.biz;
+  showSheet(`<h2>⚙️ Setting <button onclick="closeSheet()">✕</button></h2>
+    <label>Business ka naam</label><input class="f" id="bName" value="${esc(b.name)}" placeholder="Shah Textiles">
+    <div class="two"><div><label>UPI ID</label><input class="f" id="bUpi" value="${esc(b.upi)}" placeholder="shahtex@okhdfcbank" autocapitalize="off"></div><div><label>UPI naam</label><input class="f" id="bPayee" value="${esc(b.payee)}"></div></div>
+    <div class="two"><div><label>Message bhasha</label><select class="f" id="bLang">${Object.entries(LANGS).map(([k,t])=>`<option value="${k}" ${b.lang===k?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div><label>Udhaar kitne din (default)</label><input class="f" id="bCredit" type="number" value="${b.credit||30}"></div></div>
+    <button class="btn" onclick="saveSettings()">💾 Save</button>
+    <label style="margin-top:22px">Tally / Excel se baaki bills paste kariye</label>
+    <textarea class="f" id="imp" placeholder="Party, Phone, Bill no, Bill date, Rakam, Due date&#10;Shree Ram Traders, 9825012345, INV-101, 05-10-2026, 45000, 04-11-2026"></textarea>
+    <p class="hint">Tally: <b>Display More Reports → Statements of Accounts → Outstandings → Receivables</b> → Export (Excel) → rows copy karke yahan paste. Columns kisi bhi order me chalenge: naam, rakam, tareekh apne aap pehchaan lenge.</p>
+    <button class="btn ghost" onclick="importText()">⬆️ Ye bills jodo</button>
+    <label style="margin-top:22px">Backup</label>
+    <div class="two"><button class="btn ghost" style="margin-top:0" onclick="download('ks-ledger-backup-'+today()+'.json', JSON.stringify(D))">⬇️ Backup</button><button class="btn ghost" style="margin-top:0" onclick="$('#impF').click()">⬆️ Wapas laao</button></div>
+    <input type="file" id="impF" hidden accept=".json" onchange="restore(this.files[0])">
+    ${D.bills.some(b=>b.demo)?`<button class="btn danger" onclick="clearDemo()">🧹 Demo data hatao</button>`:""}`);
+}
+function saveSettings(){
+  const upi = $("#bUpi").value.trim(); if (upi && !validUpi(upi)){ toast("UPI ID sahi nahi"); return; }
+  Object.assign(D.biz, {name:$("#bName").value.trim(), upi, payee:$("#bPayee").value.trim(), lang:$("#bLang").value, credit:+$("#bCredit").value||30});
+  save(); closeSheet(); render(); toast("Save ✅");
+}
+function restore(f){ f && f.text().then(t => { const d = JSON.parse(t); if (!d.bills) throw 0; if (confirm("Backup se wapas laayein? Abhi ka data badal jayega.")){ D = d; save(); closeSheet(); render(); } }).catch(()=>toast("Ye KS Ledger backup nahi hai")); }
+function demo(){
+  if (!D.biz.name) Object.assign(D.biz, {name:"Shah Textiles", upi:"shahtextiles@okhdfcbank", payee:"Shah Textiles"});
+  const d = n => addDays(today(), n);
+  [["Shree Ram Traders","9825012345","INV-101",d(-75),42000,d(-45)],["Shree Ram Traders","9825012345","INV-118",d(-40),18500,d(-10)],["Patel Garments","9909012345","INV-122",d(-20),26000,d(10)],
+   ["Mahavir Fabrics","","INV-097",d(-110),61000,d(-80)],["Krishna Fashion","9727012345","INV-130",d(-35),9800,d(-5)]]
+   .forEach(([n,ph,ref,date,amt,due]) => { const p = ensureParty(n, ph); D.bills.push({id:uid(), pid:p.id, ref, date, due, amount:amt, left:amt, demo:true}); p.demo = true; });
+  save(); render(); toast("Demo data aa gaya");
+}
+function clearDemo(){ const ids = new Set(D.parties.filter(p=>p.demo).map(p=>p.id)); D.bills = D.bills.filter(b=>!b.demo); D.receipts = D.receipts.filter(r=>!ids.has(r.pid)); D.parties = D.parties.filter(p=>!p.demo || D.bills.some(b=>b.pid===p.id)); save(); closeSheet(); render(); toast("Demo hat gaya"); }
+render();
+</script>
+</body>
+</html>

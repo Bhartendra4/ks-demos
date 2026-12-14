@@ -1,0 +1,21 @@
+{
+ "name": "Maple Harbour Inn",
+ "tagline": "A quiet 12-room inn by the water · Nova Scotia, Canada",
+ "currency": "CAD",
+ "color": "#0f4c5c",
+ "whatsapp": "",
+ "email": "stay@example.com",
+ "phone": "+1 902 555 0142",
+ "address": "12 Harbour Road, Bridgetown, NS",
+ "map": "https://maps.google.com/?q=Bridgetown+Nova+Scotia",
+ "direct_discount": 10,
+ "checkin": "3:00 PM", "checkout": "11:00 AM",
+ "highlights": ["Free parking", "Free Wi-Fi", "Breakfast available", "Pet friendly rooms", "Walk to the river trail"],
+ "rooms": [
+  {"name": "Queen Room", "price": 129, "guests": 2, "beds": "1 queen bed", "features": ["Garden view", "Coffee maker", "Smart TV"]},
+  {"name": "Double Queen", "price": 159, "guests": 4, "beds": "2 queen beds", "features": ["Family friendly", "Mini fridge", "Smart TV"]},
+  {"name": "Harbour Suite", "price": 219, "guests": 3, "beds": "1 king bed + sofa bed", "features": ["Water view", "Kitchenette", "Private deck"]}
+ ],
+ "policies": ["Free cancellation up to 48 hours before arrival.", "Payment at the property or by secure link after we confirm.", "No smoking inside rooms."],
+ "reviews": [{"text": "Spotless rooms and the friendliest hosts.", "by": "Sarah, Halifax"}, {"text": "Perfect stop on our Annapolis Valley trip.", "by": "Mark & Jen, Ontario"}]
+}

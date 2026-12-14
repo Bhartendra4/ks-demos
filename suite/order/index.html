@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order online</title>
+<meta name="theme-color" content="#be185d">
+<style>
+:root{--brand:#be185d;--ink:#1f1720;--muted:#6b6070;--line:#ece6ee;--bg:#faf7fa;--wa:#25d366}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.hero{background:var(--brand);color:#fff;padding:22px 16px 18px;padding-top:max(22px,env(safe-area-inset-top))}
+.hero h1{margin:0;font-size:24px} .hero p{margin:4px 0 0;opacity:.9;font-size:14px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .hero .meta span{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:12.5px}
+.cats{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+main{max-width:720px;margin:0 auto;padding:6px 12px 130px}
+h2{font-size:18px;margin:20px 4px 8px}
+.it{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px}
+.it .t{flex:1;min-width:0} .it .n{font-weight:700} .it .d{font-size:13px;color:var(--muted)} .it .p{font-weight:700;margin-top:2px}
+.veg{display:inline-block;width:12px;height:12px;border:1.5px solid #16a34a;border-radius:2px;position:relative;margin-right:6px;vertical-align:-1px}
+.veg:after{content:"";position:absolute;inset:2px;border-radius:50%;background:#16a34a} .veg.non{border-color:#b91c1c} .veg.non:after{background:#b91c1c}
+.badge{font-size:11px;font-weight:700;color:var(--brand);background:#fdf2f8;border-radius:999px;padding:2px 8px;margin-left:6px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--brand);border-radius:12px;overflow:hidden;flex:none}
+.qty button{border:0;background:#fff;color:var(--brand);font-weight:800;width:34px;height:34px;font-size:18px;cursor:pointer}
+.qty b{min-width:22px;text-align:center;color:var(--brand)}
+.add{border:1.5px solid var(--brand);background:#fff;color:var(--brand);font-weight:800;border-radius:12px;padding:7px 16px;cursor:pointer;flex:none}
+.bag{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;max-width:696px;margin:0 auto;border:0;border-radius:18px;background:var(--brand);color:#fff;font-weight:800;padding:15px 18px;font-size:16px;display:none;justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,.25);cursor:pointer}
+.bag.on{display:flex}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(20,10,20,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.pane{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.pane h3{margin:0 0 10px;font-size:19px;display:flex;justify-content:space-between} .pane h3 button{border:0;background:#f3eef4;border-radius:10px;padding:6px 11px;font-weight:700;cursor:pointer}
+.line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.tot{font-weight:800;font-size:16px;border-bottom:0}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+.f{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fdfbfd}
+.seg{display:flex;gap:8px} .seg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:700;cursor:pointer} .seg button.on{border-color:var(--brand);color:var(--brand);background:#fdf2f8}
+.go{width:100%;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:16px;margin-top:14px;background:var(--wa);color:#063b1d;cursor:pointer}
+.warn{color:#b91c1c;font-size:13px;margin-top:8px}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+.err{padding:40px 20px;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"><div class="err">Menu load ho raha hai…</div></div>
+<button class="bag" id="bag" onclick="openCart()"><span id="bagN"></span><span id="bagT"></span></button>
+<div class="sheet" id="sheet" onclick="if(event.target===this)this.classList.remove('on')"><div class="pane" id="pane"></div></div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let M = null, cart = {}, mode = "pickup";
+const items = () => M.categories.flatMap((c, ci) => c.items.map((it, ii) => ({...it, key: ci + "-" + ii})));
+const fmt = n => M.currency === "INR" || !M.currency ? "₹" + Math.round(n).toLocaleString("en-IN") : new Intl.NumberFormat("en", {style:"currency", currency:M.currency, maximumFractionDigits:0}).format(n);
+const shopId = (new URLSearchParams(location.search).get("shop") || "demo-bakery").replace(/[^\w-]/g, "");
+const CKEY = "ks-order-cart-" + shopId;
+const draft = new URLSearchParams(location.search).has("preview") ? localStorage.getItem("ks-order-draft") : null;
+(draft ? Promise.resolve(JSON.parse(draft)) : fetch("shops/" + shopId + ".json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject())).then(m => {
+  M = m; document.title = m.name + " · Order online";
+  document.documentElement.style.setProperty("--brand", m.color || "#be185d");
+  try { cart = JSON.parse(localStorage.getItem(CKEY)) || {}; } catch (e) {}
+  const valid = new Set(items().map(i => i.key)); Object.keys(cart).forEach(k => { if (!valid.has(k)) delete cart[k]; });
+  if (!m.delivery?.pickup && m.delivery?.delivery) mode = "delivery";
+  render();
+}).catch(() => { $("#app").innerHTML = '<div class="err"><b>Menu nahi mila.</b><br>Link dobara check kariye.</div>'; });
+function render(){
+  const d = M.delivery || {};
+  $("#app").innerHTML = `<div class="hero"><h1>${esc(M.name)}</h1>${M.tagline?`<p>${esc(M.tagline)}</p>`:""}
+    <div class="meta">${M.open?`<span>🕒 ${esc(M.open)}</span>`:""}${d.delivery?`<span>🛵 Delivery${d.area?": "+esc(d.area):""}</span>`:""}${d.pickup?`<span>🛍️ Pickup</span>`:""}${d.min_order?`<span>Min order ${fmt(d.min_order)}</span>`:""}</div></div>
+    <nav class="cats">${M.categories.map((c,i)=>`<a href="#c${i}">${esc(c.name)}</a>`).join("")}</nav>
+    <main>${M.note?`<p style="color:var(--muted);font-size:13.5px;margin:12px 4px 0">ℹ️ ${esc(M.note)}</p>`:""}
+    ${M.categories.map((c,ci)=>`<h2 id="c${ci}">${esc(c.name)}</h2>${c.items.map((it,ii)=>{const k=ci+"-"+ii, q=cart[k]||0; return `<div class="it">
+      <div class="t"><div class="n"><span class="veg ${it.veg===false?"non":""}"></span>${esc(it.name)}${it.tag?`<span class="badge">${esc(it.tag)}</span>`:""}</div>${it.desc?`<div class="d">${esc(it.desc)}</div>`:""}<div class="p">${fmt(it.price)}</div></div>
+      ${it.soldout?`<span class="d">Abhi nahi</span>`: q?`<div class="qty"><button onclick="setQ('${k}',-1)">−</button><b>${q}</b><button onclick="setQ('${k}',1)">+</button></div>`:`<button class="add" onclick="setQ('${k}',1)">ADD</button>`}</div>`}).join("")}`).join("")}
+    <div class="foot">Order seedha ${esc(M.name)} ko WhatsApp par jaata hai · No commission<br>Powered by KS Order · KS Digital Studio</div></main>`;
+  bag();
+}
+function setQ(k, d){ cart[k] = Math.max(0, (cart[k] || 0) + d); if (!cart[k]) delete cart[k]; localStorage.setItem(CKEY, JSON.stringify(cart)); render(); if ($("#sheet").classList.contains("on")) openCart(); }
+function sums(){
+  const list = items().filter(i => cart[i.key]).map(i => ({...i, q: cart[i.key], amt: cart[i.key] * i.price}));
+  const sub = list.reduce((a, i) => a + i.amt, 0), d = M.delivery || {};
+  const fee = mode === "delivery" && d.fee && !(d.free_above && sub >= d.free_above) ? d.fee : 0;
+  return {list, sub, fee, total: sub + fee, count: list.reduce((a, i) => a + i.q, 0)};
+}
+function bag(){ const s = sums(); $("#bag").classList.toggle("on", s.count > 0); $("#bagN").textContent = s.count + " item" + (s.count>1?"s":"") + " · " + fmt(s.sub); $("#bagT").textContent = "Order karein ➜"; }
+function openCart(){
+  const s = sums(), d = M.delivery || {}, saved = JSON.parse(localStorage.getItem("ks-order-me") || "{}");
+  if (!s.count){ $("#sheet").classList.remove("on"); return; }
+  $("#pane").innerHTML = `<h3>Aapka order <button onclick="$('#sheet').classList.remove('on')">✕</button></h3>
+    ${s.list.map(i=>`<div class="line"><span>${esc(i.name)} × ${i.q} <span class="qty" style="display:inline-flex;margin-left:6px;vertical-align:middle"><button onclick="setQ('${i.key}',-1)">−</button><button onclick="setQ('${i.key}',1)">+</button></span></span><b>${fmt(i.amt)}</b></div>`).join("")}
+    ${d.pickup && d.delivery ? `<label>Kaise chahiye</label><div class="seg"><button class="${mode==="pickup"?"on":""}" onclick="mode='pickup';openCart()">🛍️ Pickup</button><button class="${mode==="delivery"?"on":""}" onclick="mode='delivery';openCart()">🛵 Delivery</button></div>` : ""}
+    ${s.fee?`<div class="line"><span>Delivery charge${d.free_above?` (${fmt(d.free_above)} se upar free)`:""}</span><b>${fmt(s.fee)}</b></div>`:""}
+    <div class="line tot"><span>Total</span><span>${fmt(s.total)}</span></div>
+    <label>Aapka naam</label><input class="f" id="oName" value="${esc(saved.name||"")}" autocomplete="name">
+    <label>Phone</label><input class="f" id="oPhone" type="tel" value="${esc(saved.phone||"")}" autocomplete="tel">
+    ${mode==="delivery"?`<label>Pura address</label><textarea class="f" id="oAddr" rows="2" autocomplete="street-address">${esc(saved.addr||"")}</textarea>`:""}
+    <label>Kab chahiye</label><input class="f" id="oWhen" placeholder="Jaise: aaj 7 baje / kal subah 11 baje">
+    <label>Kuch khaas (cake par naam, kam meetha…)</label><input class="f" id="oNote">
+    ${d.min_order && s.sub < d.min_order ? `<div class="warn">Kam se kam order ${fmt(d.min_order)} ka hona chahiye.</div>` : ""}
+    <button class="go" onclick="send()">📲 WhatsApp par order bhejein · ${fmt(s.total)}</button>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:8px">WhatsApp khulega, bas <b>Send</b> dabaiye. ${esc(M.name)} order confirm karke payment ka link bhejega.</p>`;
+  $("#sheet").classList.add("on");
+}
+function send(){
+  const s = sums(), d = M.delivery || {};
+  const name = $("#oName").value.trim(), ph = $("#oPhone").value.trim(), addr = $("#oAddr") ? $("#oAddr").value.trim() : "";
+  if (d.min_order && s.sub < d.min_order){ alert("Kam se kam order " + fmt(d.min_order) + " ka hona chahiye."); return; }
+  if (!name || ph.replace(/\D/g,"").length < 10){ alert("Naam aur sahi phone number daaliye"); return; }
+  if (mode === "delivery" && addr.length < 8){ alert("Delivery ke liye pura address daaliye"); return; }
+  localStorage.setItem("ks-order-me", JSON.stringify({name, phone: ph, addr}));
+  const lines = s.list.map(i => `• ${i.name} × ${i.q} = ${fmt(i.amt)}`).join("\n");
+  const txt = `🛒 *New order* — ${M.name}\n\n${lines}\n${s.fee?`Delivery: ${fmt(s.fee)}\n`:""}*Total: ${fmt(s.total)}*\n\n👤 ${name}\n📞 ${ph}\n${mode==="delivery"?`🛵 Delivery: ${addr}`:"🛍️ Pickup"}\n🕒 ${$("#oWhen").value.trim() || "Jaldi se jaldi"}${$("#oNote").value.trim()?`\n📝 ${$("#oNote").value.trim()}`:""}`;
+  window.open("https://wa.me/" + String(M.whatsapp).replace(/\D/g,"") + "?text=" + encodeURIComponent(txt), "_blank");
+  cart = {}; localStorage.removeItem(CKEY); $("#sheet").classList.remove("on"); render();
+}
+</script>
+</body>
+</html>

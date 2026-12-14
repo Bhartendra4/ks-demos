@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(160deg,#b45309,#f59e0b);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#1c1917}
+.c{background:#fff;border-radius:24px;max-width:400px;width:100%;padding:28px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+h1{font-size:22px;margin:0} p{color:#57534e;margin:8px 0 0}
+.stars{font-size:38px;letter-spacing:4px;margin:16px 0 4px;color:#f59e0b}
+a.b{display:block;border-radius:16px;padding:16px;font-weight:800;font-size:17px;text-decoration:none;margin-top:14px}
+.g{background:#1a73e8;color:#fff} .w{background:#f5f5f4;color:#1c1917;font-size:15px!important;font-weight:700!important}
+.s{font-size:12.5px;color:#78716c;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="c" id="c"></div>
+<script>
+const q = new URLSearchParams(location.search), b = q.get("b") || "us", g = q.get("g") || "", w = (q.get("w") || "").replace(/\D/g, "");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const okG = /^https:\/\/([a-z0-9-]+\.)*(google\.[a-z.]+|g\.page|goo\.gl|maps\.app\.goo\.gl)\//i.test(g);
+document.title = "Review " + b;
+document.getElementById("c").innerHTML = `<h1>Thank you for choosing ${esc(b)}!</h1><p>Aapka experience kaisa raha? Aapka ek review dusre logon ki madad karta hai.</p>
+  <div class="stars">★★★★★</div>
+  ${okG ? `<a class="b g" href="${esc(g)}">⭐ Google par review dijiye</a>` : `<p style="color:#b91c1c">Review link sahi nahi hai.</p>`}
+  ${w ? `<a class="b w" href="https://wa.me/${w}?text=${encodeURIComponent("Hi " + b + ", mera feedback: ")}">💬 Koi sujhav ya shikayat? Seedha humein bataiye</a>` : ""}
+  <div class="s">1 minute lagta hai · Dhanyavaad 🙏</div>`;
+</script>
+</body>
+</html>
