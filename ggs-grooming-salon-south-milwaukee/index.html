@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GGs Grooming Salon | Dog Grooming in South Milwaukee, WI</title>
+<meta name="description" content="Full-service dog grooming salon on Rawson Avenue, South Milwaukee. By appointment. Serving South Milwaukee, Cudahy, Oak Creek, Bay View and Milwaukee.">
+<style>
+:root{--ink:#24303a;--muted:#5d6b76;--bg:#fbf8f4;--card:#fff;--accent:#d9627e;--accent-d:#b94a65;--teal:#2f8f8a;--line:#ece4dc;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.ribbon{background:var(--ink);color:#f3ece6;font-size:.78rem;text-align:center;padding:.45rem 1rem;letter-spacing:.02em}
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.2rem}
+.brand{font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.nav ul{display:flex;gap:1.4rem;list-style:none;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--accent)}
+.nav .book{background:var(--accent);color:#fff;text-decoration:none;padding:.5rem 1rem;border-radius:999px;font-weight:600;font-size:.9rem}
+@media(max-width:760px){.nav ul{display:none}}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,32,.15) 0%,rgba(20,26,32,.35) 45%,rgba(20,26,32,.82) 100%)}
+.hero .in{position:relative;z-index:2;max-width:1120px;margin:auto;width:100%;padding:3rem 1.2rem 4rem}
+.tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:.3rem .8rem;border-radius:999px;font-size:.85rem;margin-bottom:1rem}
+.hero h1{font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:.8rem}
+.hero p{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:560px;opacity:.95;margin-bottom:1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.pri:hover{background:var(--accent-d)}
+.btn.sec{background:#fff;color:var(--ink)}
+.btn.ghost{border:2px solid rgba(255,255,255,.8);color:#fff}
+.btn svg{width:18px;height:18px}
+section{padding:5rem 1.2rem}
+.wrap{max-width:1120px;margin:auto}
+.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;margin-bottom:.5rem}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.015em;line-height:1.15;margin-bottom:1rem}
+.lead{color:var(--muted);max-width:640px;font-size:1.08rem}
+.strip{background:#fff;border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;padding:1.6rem 0}
+.strip div{display:flex;gap:.8rem;align-items:center;font-weight:600}
+.strip i{font-style:normal;width:42px;height:42px;border-radius:12px;background:#fbe9ee;display:grid;place-items:center;font-size:1.2rem;flex:none}
+.strip small{display:block;font-weight:400;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(36,48,58,.35);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .b{padding:1.3rem 1.4rem 1.5rem}
+.card h3{font-size:1.2rem;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.97rem}
+.card .p{margin-top:.9rem;font-size:.85rem;font-weight:700;color:var(--teal)}
+.about{background:#fff}
+.about .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+.about img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+.ticks{list-style:none;margin-top:1.4rem;display:grid;gap:.7rem}
+.ticks li{padding-left:1.9rem;position:relative}
+.ticks li::before{content:"✓";position:absolute;left:0;top:0;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--teal);color:#fff;font-size:.75rem;display:grid;place-items:center;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2.4rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.5rem}
+.step b{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--accent);color:#fff;margin-bottom:.8rem}
+.step h3{font-size:1.05rem;margin-bottom:.3rem}
+.step p{color:var(--muted);font-size:.95rem}
+.visit .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem}
+@media(max-width:820px){.visit .wrap{grid-template-columns:1fr}}
+.info{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:2rem}
+.info h3{font-size:1rem;margin:1.2rem 0 .3rem;color:var(--accent)}
+.info h3:first-child{margin-top:0}
+.info p{color:var(--muted)}
+.areas{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.areas span{background:#eef6f5;color:var(--teal);border-radius:999px;padding:.2rem .7rem;font-size:.85rem;font-weight:600}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:360px}
+.map iframe{width:100%;height:100%;min-height:360px;border:0}
+.cta{background:linear-gradient(135deg,#2a3640,#24303a);color:#fff;text-align:center}
+.cta .lead{color:#cfd8de;margin:0 auto 2rem}
+.cta .btns{justify-content:center}
+form{max-width:560px;margin:2.5rem auto 0;display:grid;gap:.8rem;text-align:left}
+form input,form textarea,form select{width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid #47555f;background:#313e48;color:#fff;font:inherit}
+form ::placeholder{color:#a7b3bb}
+form button{border:0;cursor:pointer;font:inherit}
+.note{font-size:.85rem;color:#a7b3bb;text-align:center;margin-top:.4rem}
+footer{background:#1b242b;color:#a7b3bb;padding:2.5rem 1.2rem 6rem;font-size:.85rem}
+footer .wrap{display:grid;gap:.8rem}
+footer strong{color:#fff}
+footer .credits{font-size:.75rem;opacity:.8}
+footer .credits a{color:#cfd8de}
+.fab{position:fixed;bottom:16px;left:16px;right:16px;display:none;gap:.6rem;z-index:30}
+.fab a{flex:1;text-align:center;padding:.85rem;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media(max-width:760px){.fab{display:flex}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for GGs Grooming Salon</div>
+<header>
+  <nav class="nav">
+    <a class="brand" href="#top">GGs <span>Grooming</span> Salon</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a class="book" href="#book">Book a groom</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <img src="img/hero.jpg" alt="Freshly groomed fluffy white dog running happily" fetchpriority="high">
+  <div class="in">
+    <span class="tag">✂️ Full-service dog grooming · South Milwaukee, WI</span>
+    <h1>Fresh, fluffy &amp;<br>feeling their best.</h1>
+    <p>Full-service dog grooming on Rawson Avenue from a groomer with 10+ years of experience. Every visit is by appointment, so your dog gets calm, unhurried attention.</p>
+    <div class="btns">
+      <a class="btn pri" href="tel:+14143241768"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call (414) 324-1768</a>
+      <a class="btn sec" href="sms:+14143241768">Text to book</a>
+      <a class="btn ghost" href="mailto:ggsgroomingsalon@gmail.com?subject=Grooming%20appointment%20request">Email us</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><i>✂️</i><span>Full-service salon<small>Bath, brush, cut &amp; style</small></span></div>
+    <div><i>📅</i><span>By appointment<small>Call, text or email to book</small></span></div>
+    <div><i>⭐</i><span>10+ years experience<small>Hands-on grooming know-how</small></span></div>
+    <div><i>📍</i><span>1633 Rawson Ave<small>South Milwaukee, WI</small></span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <p class="kicker">Services</p>
+    <h2>Grooming for every coat</h2>
+    <p class="lead">From a quick freshen-up to a full makeover, each groom is tailored to your dog's breed, coat and comfort. Pricing depends on size, coat condition and the style you choose.</p>
+    <div class="cards">
+      <article class="card reveal">
+        <img src="img/haircut.jpg" alt="Shaggy doodle before and after a grooming haircut" loading="lazy">
+        <div class="b"><h3>Full Groom &amp; Haircut</h3><p>Bath, blow-dry, brush-out, breed or custom haircut, nail trim, ear cleaning and a tidy face, feet and sanitary trim.</p><p class="p">Price on request</p></div>
+      </article>
+      <article class="card reveal">
+        <img src="img/bath.jpg" alt="Fluffy small puppy after a bath" loading="lazy">
+        <div class="b"><h3>Bath &amp; Brush</h3><p>A deep-clean bath, gentle conditioning, fluff dry and thorough brush-out to remove loose undercoat and keep coats tangle-free between cuts.</p><p class="p">Price on request</p></div>
+      </article>
+      <article class="card reveal">
+        <img src="img/finished.jpg" alt="Neatly groomed Shih Tzu relaxing" loading="lazy">
+        <div class="b"><h3>Tidy-Ups &amp; Extras</h3><p>Nail trims, face, feet and sanitary tidy, ear cleaning and de-shedding. Ideal between full grooms to keep your pup comfortable.</p><p class="p">Price on request</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">About the salon</p>
+      <h2>A calm, one-on-one grooming experience</h2>
+      <p class="lead">GGs Grooming Salon is a full-service dog grooming salon in South Milwaukee, run with more than ten years of hands-on grooming experience. Because we work by appointment, your dog isn't left waiting in a busy room, and you know exactly when to drop off and pick up.</p>
+      <ul class="ticks">
+        <li>Full-service grooming: bath, dry, cut, style and finishing touches</li>
+        <li>Appointment-only scheduling for a quieter visit</li>
+        <li>Styles to suit your dog's breed, coat and lifestyle</li>
+        <li>Easy booking by phone, text or email</li>
+      </ul>
+    </div>
+    <img class="reveal" src="img/finished.jpg" alt="Happy groomed Shih Tzu lying on the floor" loading="lazy">
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>Booking is simple</h2>
+    <div class="steps">
+      <div class="step reveal"><b>1</b><h3>Get in touch</h3><p>Call, text or email with your dog's breed, size and what you'd like done.</p></div>
+      <div class="step reveal"><b>2</b><h3>Pick a time</h3><p>We'll confirm an appointment slot that works for you.</p></div>
+      <div class="step reveal"><b>3</b><h3>Drop off</h3><p>Bring your pup to 1633 Rawson Avenue, South Milwaukee.</p></div>
+      <div class="step reveal"><b>4</b><h3>Pick up a fresh pup</h3><p>Clean, fluffy and looking their best.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit" style="padding-top:0">
+  <div class="wrap">
+    <div class="info reveal">
+      <h3>Address</h3>
+      <p>1633 Rawson Avenue<br>South Milwaukee, WI</p>
+      <h3>Hours</h3>
+      <p>By appointment only. Call or text to check availability.</p>
+      <h3>Contact</h3>
+      <p><a href="tel:+14143241768">(414) 324-1768</a><br><a href="mailto:ggsgroomingsalon@gmail.com">ggsgroomingsalon@gmail.com</a></p>
+      <h3>Serving</h3>
+      <div class="areas"><span>South Milwaukee</span><span>Cudahy</span><span>Oak Creek</span><span>Bay View</span><span>Milwaukee</span></div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Map to GGs Grooming Salon" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=1633+Rawson+Avenue,+South+Milwaukee,+WI&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="book">
+  <div class="wrap">
+    <p class="kicker">Book a groom</p>
+    <h2>Ready for a fresh, fluffy pup?</h2>
+    <p class="lead">Send a quick request and we'll get back to you to confirm a time. Prefer to talk? Call or text anytime.</p>
+    <div class="btns">
+      <a class="btn pri" href="tel:+14143241768">Call (414) 324-1768</a>
+      <a class="btn sec" href="sms:+14143241768">Send a text</a>
+    </div>
+    <form id="f">
+      <input name="name" required placeholder="Your name">
+      <input name="dog" required placeholder="Dog's name &amp; breed">
+      <select name="svc"><option>Full Groom &amp; Haircut</option><option>Bath &amp; Brush</option><option>Tidy-Up / Nail Trim</option><option>Not sure, please advise</option></select>
+      <textarea name="msg" rows="3" placeholder="Preferred days/times, coat condition, anything we should know"></textarea>
+      <button class="btn pri" type="submit" style="justify-content:center">Send request by email</button>
+      <p class="note">Opens your email app with the details filled in.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>GGs Grooming Salon</strong> · 1633 Rawson Avenue, South Milwaukee, WI · <a href="tel:+14143241768">(414) 324-1768</a> · <a href="mailto:ggsgroomingsalon@gmail.com">ggsgroomingsalon@gmail.com</a></p>
+    <p>© <span id="y"></span> GGs Grooming Salon. Demo website designed by <a href="https://www.ksdigitalstudio.in">KS Digital Studio</a>.</p>
+    <p class="credits">Sample photos: <a href="https://wordpress.org/photos/photo/543630f779/">Fluffy white dog running towards the frame with floppy ears</a> by Justin Nealey (CC0 1.0); <a href="https://www.flickr.com/photos/34067077@N00/6991297296">Camber Haircut</a> by Martin Cathrae (CC BY-SA 2.0); <a href="https://www.flickr.com/photos/24949967@N08/3411848285">Maltese-Shihtzu puppy after first bath</a> by wsilver (CC BY 2.0); <a href="https://www.flickr.com/photos/46183897@N00/3359214266">Paco, Shih Tzu Dog</a> by gurdonark (CC BY 2.0). Real photos of your business will replace these.</p>
+  </div>
+</footer>
+
+<div class="fab">
+  <a href="tel:+14143241768" style="background:#d9627e;color:#fff">Call</a>
+  <a href="sms:+14143241768" style="background:#fff;color:#24303a">Text</a>
+  <a href="mailto:ggsgroomingsalon@gmail.com" style="background:#2f8f8a;color:#fff">Email</a>
+</div>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var d=new FormData(this);
+  var body='Name: '+d.get('name')+'\nDog: '+d.get('dog')+'\nService: '+d.get('svc')+'\n\n'+d.get('msg');
+  location.href='mailto:ggsgroomingsalon@gmail.com?subject='+encodeURIComponent('Grooming appointment request')+'&body='+encodeURIComponent(body);
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
