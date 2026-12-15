@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Whippoorwill Resort | Lakeside cabins near Park Rapids, MN</title>
+<meta name="description" content="Eight housekeeping cabins and a small campground on Upper Bottle Lake, 14 miles from Park Rapids, Minnesota. Sandy beach, boats and fishing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sun:#ffd84a;--lake:#12344d;--deep:#0b2437;--red:#bf2f1b;--mist:#eaf1f4;--line:#c9d6dd;--ink:#162733}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Rokkitt,Rockwell,Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:25px}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.in{max-width:1200px;margin:auto}
+.ribbon{background:var(--deep);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:24px;min-height:68px}
+.brand{font:800 25px/1 Rokkitt,Rockwell,serif;text-decoration:none;color:var(--lake);margin-right:auto}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-weight:600;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 17px/1.2 "Source Sans 3",sans-serif;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#9d2413;border-color:#9d2413}
+.btn.alt{background:transparent;color:var(--ink);border-color:currentColor}
+.btn.alt:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);background:var(--sun)}
+.hero>div{padding:clamp(40px,6vw,92px) clamp(18px,4vw,64px) clamp(40px,6vw,80px) max(5vw,18px,calc((100vw - 1200px)/2));align-self:center}
+.hero p{font-size:20px;margin-top:20px;max-width:40ch}
+.hero img{width:100%;height:100%;min-height:340px;max-height:690px;object-fit:cover;object-position:50% 45%}
+.hero small{display:block;margin-top:26px;font-size:15px}
+.facts{background:var(--lake);color:#fff;padding:30px max(5vw,18px)}
+.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:auto}
+.facts dt{font-size:16px;color:#cfe0ea}
+.facts dd{margin:0;font:800 32px/1.1 Rokkitt,Rockwell,serif}
+.facts div{display:flex;flex-direction:column-reverse}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:30px}
+.head p{margin-top:12px}
+.pick{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.pick legend{font-weight:700;padding:0 0 8px}
+.pick button{min-height:46px;padding:8px 16px;border:2px solid var(--lake);background:#fff;color:var(--lake);font:600 16px "Source Sans 3",sans-serif;border-radius:4px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--lake);color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.split figure{margin:0;position:sticky;top:92px}
+.split figure img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:4px}
+.split figure p{margin-top:16px}
+#list{list-style:none;margin:0;padding:0;border-top:2px solid var(--lake)}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:6px 22px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+#list li p{font-size:16px;margin-top:4px}
+#list b{font:800 26px/1 Rokkitt,Rockwell,serif;display:block}
+#list span{font-size:15px}
+#list .btn{min-height:44px;padding:8px 16px;font-size:16px}
+.note{font-size:15px;margin-top:16px}
+.lake{background:var(--mist)}
+.trio{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px clamp(18px,2.5vw,32px);margin-top:36px}
+.trio article{grid-column:span 6}
+.trio article:nth-child(n+3){grid-column:span 6}
+.trio img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;margin-bottom:18px}
+.trio p{margin-top:8px}
+.why{background:var(--lake);color:#fff}
+.why ul{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,72px)}
+.why li{border-top:1px solid #4d7188;padding-top:18px}
+.why li p{margin-top:6px;color:#dde9f0}
+.book{background:var(--sun)}
+.book .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.book ul{padding-left:20px;margin:22px 0 0}
+.book li{margin-bottom:8px}
+form{background:#fff;padding:clamp(20px,3vw,36px);border-radius:4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{font-weight:600;font-size:16px;display:block}
+input,select,textarea{width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border:1.5px solid #7f95a2;border-radius:4px;background:#fff;color:var(--ink);font:16px "Source Sans 3",sans-serif}
+textarea{min-height:96px;resize:vertical}
+.full{grid-column:1/-1}
+#done{font-weight:600;background:var(--mist);padding:14px 16px;border-radius:4px}
+#done:empty{display:none}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:18px 0}
+details p{padding:0 0 20px}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px)}
+address{font-style:normal;font-size:19px;margin:18px 0}
+footer{background:var(--deep);color:#d5e2ea;padding:40px max(5vw,18px);font-size:15px}
+footer p{max-width:95ch;margin-bottom:10px}
+.bar{display:none}
+@media(max-width:940px){nav{display:none}}
+@media(max-width:800px){
+.hero,.split,.book .in,.two{grid-template-columns:minmax(0,1fr)}
+.hero img{order:-1;max-height:46vh;min-height:260px}
+.hero>div{padding:32px 18px 40px}
+.split figure{position:static}.split figure img{aspect-ratio:16/10}
+.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio article,.trio article:nth-child(n+3){grid-column:1/-1}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;inset:auto 0 0;z-index:6;background:var(--deep);padding-bottom:env(safe-area-inset-bottom)}
+.bar a{color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:15px 4px}
+.bar a:last-child{background:var(--red)}
+footer{padding-bottom:90px}header .btn{display:none}}
+@media(max-width:560px){
+#list li{grid-template-columns:minmax(0,1fr) auto}#list li>div:first-child{grid-column:1/-1}
+.why ul,form{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for Whippoorwill Resort</div>
+<header><div class="in">
+<a class="brand" href="#top">Whippoorwill Resort</a>
+<nav aria-label="Main"><a href="#cabins">Cabins</a><a href="#lake">Lake and beach</a><a href="#camp">Camping</a><a href="#faq">Questions</a><a href="#find">Directions</a></nav>
+<a class="btn" href="#book">Ask about dates</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<div>
+<h1>Your week on Upper Bottle Lake</h1>
+<p>Eight housekeeping cabins and a small campground under the tall pines, with a south-facing sandy beach out front.</p>
+<div class="acts"><a class="btn" href="#book">Ask about dates</a><a class="btn alt" href="tel:+12187324639">Call 218-732-4639</a></div>
+<small>14 miles from Park Rapids, Minnesota</small>
+</div>
+<img src="img/hero.jpg" width="1024" height="768" alt="A chair at the end of a wooden dock on a pine-lined lake, with a canoe passing">
+</section>
+
+<section class="facts" aria-label="The resort at a glance"><dl class="in">
+<div><dt>cabins with kitchens</dt><dd>8</dd></div>
+<div><dt>of sandy beach</dt><dd>400 feet</dd></div>
+<div><dt>campsites in the trees</dt><dd>4</dd></div>
+<div><dt>2026 season</dt><dd>May 4 – Oct 4</dd></div>
+</dl></section>
+
+<section class="band" id="cabins"><div class="in">
+<div class="head"><div><h2>Find the cabin that fits your family</h2><p>Choose your group size to see which cabins have room.</p></div>
+<fieldset class="pick" id="pick"><legend>How many are coming?</legend>
+<button type="button" data-n="0" aria-pressed="true">Show all</button><button type="button" data-n="4" aria-pressed="false">Up to 4</button><button type="button" data-n="5" aria-pressed="false">5</button><button type="button" data-n="6" aria-pressed="false">6</button><button type="button" data-n="8" aria-pressed="false">7 or 8</button></fieldset></div>
+<div class="split">
+<figure><img src="img/cabin.jpg" width="760" height="596" alt="Wood-panelled cabin living room with armchairs and a sofa" loading="lazy">
+<p>Every cabin has dishes, pots and pans, a coffee maker, toaster, microwave and linens. Grills, picnic tables and lawn chairs are around the grounds.</p></figure>
+<div><ul id="list"></ul>
+<p class="note" id="count" aria-live="polite"></p>
+<p class="note">Summer 2026 weekly rates (June 6 to August 15), taken from the resort's current website. Sales tax is extra. Rates cover 1–4 or 1–6 people, depending on the cabin.</p></div>
+</div></div></section>
+
+<section class="band lake" id="lake"><div class="in">
+<h2>Days on the water, evenings by the fire</h2>
+<div class="trio">
+<article><img src="img/canoe.jpg" width="900" height="445" alt="Calm lake reflecting a pine-covered shore" loading="lazy"><h3>Beach and paddling</h3><p>Swim from the sandy beach, ride the water slide or head for the swimming platform. Hydrobikes, kayaks, canoes and paddle boats are free to use during your stay.</p></article>
+<article><img src="img/fishing.jpg" width="900" height="600" alt="Two people fishing from a boat in golden light" loading="lazy"><h3>Fishing and boat rental</h3><p>Fish Upper and Lower Bottle Lakes from your own boat or one of ours. Rent a 16-foot fishing boat or a 20-foot pontoon. Book early if you want a pontoon for the week.</p></article>
+<article id="camp"><img src="img/campfire.jpg" width="900" height="666" alt="Campfire burning in a ring of stones" loading="lazy"><h3>Quiet campground</h3><p>Four sites under the trees, two with full hookups. Each has a picnic table and fire pit, with restrooms, showers and laundry nearby.</p></article>
+<article style="align-self:center"><h3>Beyond the resort</h3><p>Walk across the Mississippi headwaters at Itasca State Park, about 16 miles away. Cycle the Heartland Trail, play one of the local golf courses, or spend an afternoon in the shops and restaurants of Park Rapids.</p><div class="acts"><a class="btn alt" href="#book">Plan your stay</a></div></article>
+</div></div></section>
+
+<section class="band why"><div class="in">
+<h2>Why families choose a week here</h2>
+<ul>
+<li><h3>The beach is at your door</h3><p>Level lawn and sand lie between the lakeside cabins and the docks, so it is easy to keep an eye on the kids.</p></li>
+<li><h3>Sun all day</h3><p>The shoreline faces south, which keeps the beach bright from morning to evening.</p></li>
+<li><h3>Plenty to do without paying extra</h3><p>Paddle craft, the water slide, the playground and the swimming platform are there for guests to enjoy.</p></li>
+<li><h3>Cook in, or head to town</h3><p>Cabins come ready for family meals, and Park Rapids is a short drive away when you want a night off.</p></li>
+</ul></div></section>
+
+<section class="band book" id="book"><div class="in">
+<div><h2>Ask about your dates</h2>
+<p style="margin-top:16px">Tell us when you would like to come and who is coming. You can also call or email.</p>
+<ul><li>Summer stays run Saturday to Saturday.</li><li>Spring and fall stays have a three-night minimum.</li><li>Check-in is at 3:30 pm and check-out is by 9:00 am.</li></ul>
+<div class="acts"><a class="btn alt" href="tel:+12187324639">Call 218-732-4639</a><a class="btn alt" href="mailto:info@whippoorwillresort.com">Email the resort</a></div></div>
+<form id="form">
+<label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
+<label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label>Arrival date<input id="f-date" name="date" type="date" required></label>
+<label>Number of nights<input id="f-nights" name="nights" type="number" min="2" max="60" value="7" required></label>
+<label>Number of guests<input id="f-guests" name="guests" type="number" min="1" max="60" value="4" required></label>
+<label>Where would you like to stay?<select id="f-stay" name="stay"><option>Help me choose</option></select></label>
+<label class="full">Boat rental<select id="f-boat" name="boat"><option>No boat needed</option><option>Fishing boat and motor</option><option>Pontoon</option><option>Bringing my own boat</option></select></label>
+<label class="full">Anything else we should know?<textarea id="f-msg" name="msg"></textarea></label>
+<button class="btn full" type="submit">Send inquiry</button>
+<div class="full" id="done" role="status"></div>
+</form></div></section>
+
+<section class="band" id="faq"><div class="in two">
+<div><h2 style="margin-bottom:18px">Before you come</h2>
+<details open><summary>Can we bring our dog?</summary><p>Pets are not allowed in the cabins or the campground. The resort can suggest a local kennel.</p></details>
+<details><summary>Is there Wi-Fi?</summary><p>Yes, Wi-Fi is available at the cabins. Coverage is limited at Cabin 7.</p></details>
+<details><summary>Can we bring our own boat?</summary><p>Yes. Boats are inspected at launch to keep invasive species out of the lake. Campers should call ahead about dock space.</p></details>
+<details><summary>Can we bring firewood?</summary><p>Please leave it at home, because it can spread tree disease. Firewood is for sale at the resort.</p></details>
+<details><summary>How do we hold a cabin?</summary><p>Call or email to book, then pay a deposit by personal check, Visa, MasterCard or Discover.</p></details></div>
+<div id="find"><h2>Getting here</h2>
+<address>21421 County Road 24<br>Park Rapids, MN 56470</address>
+<p>From Park Rapids, take Highway 34 east to 226. Go north 7½ miles to County Road 24, then turn left. The gate is half a mile along, on your left.</p>
+<div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Whippoorwill+Resort+21421+County+Road+24+Park+Rapids+MN+56470" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+</div></section>
+</main>
+
+<footer><div class="in">
+<p><strong>Whippoorwill Resort</strong>, 21421 County Road 24, Park Rapids, MN 56470. <a href="tel:+12187324639">218-732-4639</a>, <a href="mailto:info@whippoorwillresort.com">info@whippoorwillresort.com</a></p>
+<p>Sample photos: “<a href="https://www.flickr.com/photos/46207792@N00/246680873">Rainbow Lake</a>” by dvs (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); “<a href="https://www.flickr.com/photos/37922399@N05/28111788458">Cabin 6 2 bedroom First Landing State Park</a>” by vastateparksstaff (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped); “<a href="https://www.flickr.com/photos/42034606@N05/19119975090">Knoll Lake</a>” by Coconino NF Photography (CC0, cropped); “<a href="https://www.flickr.com/photos/69214385@N04/9452986903">Carolina Morning</a>” by Don McCullough (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); “<a href="https://www.flickr.com/photos/17676866@N00/3834174961">campfire</a>” by mathias-erhart (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>). Real photos of your business will replace these.</p>
+<p>This is a design demo by KS Digital Studio, not the resort's official website.</p>
+</div></footer>
+<div class="bar"><a href="tel:+12187324639">Call</a><a href="mailto:info@whippoorwillresort.com">Email</a><a href="#book">Ask dates</a></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const cabins=[
+[1,'Three bedrooms, lakeside with deck','One queen and two double beds, separate living and dining areas',6,8,1650],
+[2,'Open-plan suite, lakeside with deck','Two double beds, with a ¾ wall around the sleeping area',4,5,1125],
+[3,'Three bedrooms, lakeside with deck','One queen and two double beds, open floor plan',6,8,1650],
+[4,'Two bedrooms, lakeside with deck','Two double beds, tub and shower, knotty aspen throughout',4,6,1385],
+[5,'Two bedrooms, lakeside with deck','One queen and one double bed, tub and shower',4,6,1385],
+[6,'Two bedrooms, lakeside with deck','Two queens and one double bed, patio door off the kitchen',6,8,1450],
+[7,'Three bedrooms, lakeside with deck','Three queen beds and a separate kitchen',6,8,1650],
+[8,'Two bedrooms, lake view','One queen, plus a second room with twin beds',4,5,1085]];
+const stay=$('#f-stay');
+cabins.forEach(c=>stay.add(new Option('Cabin '+c[0])));
+stay.add(new Option('Campsite'));
+const show=n=>{
+ const fit=cabins.filter(c=>c[4]>=n);
+ $('#list').innerHTML=fit.map(c=>`<li><div><h3>Cabin ${c[0]}</h3><p><strong>${c[1]}.</strong> ${c[2]}. Sleeps ${c[3]} comfortably, ${c[4]} at most.</p></div><div><b>$${c[5].toLocaleString('en-US')}</b><span>per week</span></div><a class="btn alt" href="#book" data-c="${c[0]}" aria-label="Ask about Cabin ${c[0]}">Ask</a></li>`).join('');
+ $('#count').textContent=n?`${fit.length} of 8 cabins have room for your group. An extra-person charge may apply.`:'';
+};
+$('#pick').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ show(+b.dataset.n);
+ if(+b.dataset.n)$('#f-guests').value=b.dataset.n;
+});
+$('#list').addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(a)stay.value='Cabin '+a.dataset.c});
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#done').textContent='This is a demo, so nothing was sent. On the finished website, this inquiry would go straight to the resort’s inbox.'});
+show(0);
+}
+</script>
+</body>
+</html>
