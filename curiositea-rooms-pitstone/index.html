@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CuriosiTEA Rooms | Tea room and café in Pitstone</title>
+<meta name="description" content="A friendly tea room and café at Pitstone Memorial Hall. Sandwiches, toasties, jacket potatoes, cakes and hot drinks, to eat in or take away.">
+<meta name="theme-color" content="#243328">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23243328'/%3E%3Cpath d='M7 11h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM21 13h2a3 3 0 0 1 0 6h-2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--green:#243328;--green2:#33483a;--jam:#8f2740;--cream:#f0dfa4;--plate:#f4f6f3;--ink:#1d2620;--soft:#566259;--line:#d5dbd4;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:"Avenir Next",Avenir,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:17px/1.6 var(--sans);color:var(--ink);background:var(--plate)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--jam);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);letter-spacing:-.015em}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.ribbon{background:var(--cream);color:var(--ink);text-align:center;font-size:.8rem;padding:7px 14px;line-height:1.35}
+header{background:var(--green);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.logo{font-family:var(--serif);font-size:1.3rem;text-decoration:none;white-space:nowrap}
+.logo b,h1 b{font-weight:500;color:var(--cream)}
+nav{display:flex;gap:26px;font-size:.95rem}
+nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{background:var(--green);color:#fff;display:grid}
+.hero-text{padding:30px 20px 40px}
+h1{font-size:clamp(3.1rem,13.5vw,6.4rem);letter-spacing:-.035em;line-height:.95}
+.hero p{font-size:1.12rem;max-width:34ch;margin:22px 0 26px;color:#e3eae4}
+.hero-photo{height:min(66vw,420px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:6px;text-decoration:none;font-weight:600;border:1.5px solid transparent;white-space:nowrap}
+.b1{background:var(--cream);color:var(--ink)}.b1:hover{background:#fff}
+.b2{border-color:#8fa294;color:#fff}.b2:hover{background:var(--green2)}
+.now{margin-top:22px;font-size:.96rem;color:#e3eae4;min-height:1.6em}
+section{padding:72px 0}
+.lead{max-width:56ch;margin-top:14px;color:var(--soft)}
+.menu{display:grid;gap:40px;margin-top:40px}
+.dish figure{aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+.dish h3{font-size:1.55rem;margin:18px 0 6px}
+.dish p{color:var(--soft)}
+.price{display:block;margin-top:8px;color:var(--jam);font-weight:600;font-size:.95rem}
+.also{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.4;max-width:36em}
+.visit{background:#fff}
+.two{display:grid;gap:52px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;font-weight:400;padding:12px 0;border-bottom:1px solid var(--line)}
+td{text-align:right}
+tr.today th,tr.today td{font-weight:700;color:var(--jam)}
+.note{font-size:.9rem;color:var(--soft);margin-top:14px}
+address{font-style:normal;font-family:var(--serif);font-size:1.35rem;line-height:1.45;margin:24px 0 18px}
+.near{list-style:none;padding:0;margin:0 0 26px}
+.near li{padding:10px 0;border-bottom:1px solid var(--line)}
+.dark{border-color:var(--green);color:var(--green)}.dark:hover{background:var(--green);color:#fff}
+.contact{background:var(--jam);color:#fff}
+.contact .lead{color:#f8e6ea}
+.contact .btns{margin-top:28px}
+.contact .b2{border-color:#d998a7}.contact .b2:hover{background:#7a1f35}
+.contact a:focus-visible,.hero a:focus-visible,header a:focus-visible{outline-color:#fff}
+footer{background:var(--green);color:#c9d4cb;font-size:.82rem;padding:34px 0;line-height:1.6}
+footer p+p{margin-top:10px}
+@media(max-width:640px){nav a:not(:last-child){display:none}}
+@media(min-width:820px){
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(680px,82vh)}
+.hero-text{padding:50px 48px 60px max(20px,calc((100vw - 1160px)/2));align-self:center}
+h1{font-size:clamp(4rem,7.6vw,6.8rem)}
+.hero-photo{height:auto;position:relative}.hero-photo img{position:absolute;inset:0;object-position:38% 50%}
+section{padding:104px 0}
+.menu{grid-template-columns:repeat(3,1fr);gap:32px}
+.two{grid-template-columns:1fr 1fr;gap:88px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for CuriosiTEA Rooms</div>
+<header><div class="wrap bar">
+<a class="logo" href="#top">Curiosi<b>TEA</b> Rooms</a>
+<nav aria-label="Main"><a href="#menu">Menu</a><a href="#visit">Hours and location</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="top">
+<div class="hero">
+<div class="hero-text">
+<h1>Curiosi<b>TEA</b><br>Rooms</h1>
+<p>A friendly tea room and café at Pitstone Memorial Hall, beside the village green. Eat in or take away.</p>
+<div class="btns"><a class="btn b1" href="tel:+441296663853">Call 01296 663853</a><a class="btn b2" href="#menu">See the menu</a></div>
+<div class="now" id="now" aria-live="polite"></div>
+</div>
+<div class="hero-photo"><img src="img/hero.jpg" width="1600" height="988" alt="White teapot, cup and a plate of scones with jam and cream" fetchpriority="high"></div>
+</div>
+
+<section id="menu"><div class="wrap">
+<h2>Lunch, cake and a proper pot of tea</h2>
+<p class="lead">Come in for a light lunch, or just stop for a slice of something and a hot drink.</p>
+<div class="menu">
+<article class="dish"><figure><img loading="lazy" src="img/cake.jpg" width="900" height="598" alt="Victoria sponge filled with jam and cream"></figure><h3>Cakes and hot drinks</h3><p>A slice of cake with tea or coffee. Ask at the counter for today’s choice.</p><span class="price">Price on request</span></article>
+<article class="dish"><figure><img loading="lazy" src="img/toastie.jpg" width="900" height="675" alt="Toasted sandwich served with green salad"></figure><h3>Sandwiches, toasties and paninis</h3><p>Fresh or toasted, to enjoy at a table or wrapped to take with you.</p><span class="price">Price on request</span></article>
+<article class="dish"><figure><img loading="lazy" src="img/jacket.jpg" width="900" height="675" alt="Filled jacket potato with salad"></figure><h3>Jacket potatoes</h3><p>A warm, filling lunch. Ask us about the fillings available today.</p><span class="price">Price on request</span></article>
+</div>
+<p class="also">Also on the menu: soups, salads and cold drinks.</p>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap two">
+<div><h2>Opening hours</h2>
+<table><tbody id="hours">
+<tr><th scope="row">Monday</th><td>10am – 3pm</td></tr>
+<tr><th scope="row">Tuesday</th><td>10am – 3pm</td></tr>
+<tr><th scope="row">Wednesday</th><td>10am – 2pm</td></tr>
+<tr><th scope="row">Thursday</th><td>10am – 3pm</td></tr>
+<tr><th scope="row">Friday</th><td>10am – 3pm</td></tr>
+<tr><th scope="row">Saturday</th><td>10am – 4pm</td></tr>
+<tr><th scope="row">Sunday</th><td>10am – 3pm</td></tr>
+</tbody></table>
+<p class="note">Hours are from the village website. Please call ahead on bank holidays.</p></div>
+<div><h2>Find us by the green</h2>
+<address>Pitstone Memorial Hall<br>Vicarage Road, Pitstone<br>LU7 9EY</address>
+<ul class="near"><li>Parking available</li><li>Children’s play area next door</li><li>Ball games court and village green alongside</li></ul>
+<a class="btn dark" href="https://www.google.com/maps/search/?api=1&amp;query=Curiositea%20Rooms%20Vicarage%20Road%20Pitstone%20LU7%209EY" target="_blank" rel="noopener">Get directions</a></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Planning a visit?</h2>
+<p class="lead">Call or email with a question about the menu, a takeaway or a table for a group.</p>
+<div class="btns"><a class="btn b1" href="tel:+441296663853">Call 01296 663853</a><a class="btn b2" href="mailto:curiositearooms@gmail.com">Email us</a><a class="btn b2" href="https://www.facebook.com/CuriositeaRooms/" target="_blank" rel="noopener">Facebook</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>CuriosiTEA Rooms, Pitstone Memorial Hall, Vicarage Road, LU7 9EY. curiositearooms@gmail.com</p>
+<p>Sample photos: <a href="https://commons.wikimedia.org/w/index.php?curid=4119253">Devonshire tea</a> by Liyster (<a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>); <a href="https://www.flickr.com/photos/17513385@N00/5003941627">Victoria sponge cake</a> by gordonplant (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); <a href="https://www.flickr.com/photos/10559879@N00/768143031">Toasted Cheese, Onion and Sour Cherry Chutney Sandwich with Salad</a> by avlxyz (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>); <a href="https://www.flickr.com/photos/54151899@N00/6146618832">Jacket Potatoes</a> by Kate C Hopkins (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). Photos resized. Real photos of your business will replace these.</p>
+</div></footer>
+<script>
+(function(){
+var close=[15,15,15,14,15,15,16],names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'long',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+var d=names.indexOf(p.weekday),h=+p.hour;if(d<0)return;
+var t=function(n){return (n-12)+'pm'};
+document.getElementById('now').textContent=h<10?'Opening at 10am today':h<close[d]?'Open now until '+t(close[d]):'Closed for today. Open tomorrow from 10am';
+document.getElementById('hours').rows[(d+6)%7].className='today';
+})();
+</script>
+</body>
+</html>
