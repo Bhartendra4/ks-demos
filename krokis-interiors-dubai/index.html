@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Krokis Interiors LLC | Interior Design & Fit-Out Company in Dubai</title>
+<meta name="description" content="Krokis Interiors LLC designs and builds shops, restaurants, offices and homes in Dubai: interior design, fit-out, civil and MEP work, custom furniture and joinery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23262b25'/%3E%3Cpath d='M10 7v18M22 7L11 16l11 9' stroke='%23e0a566' stroke-width='3.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#262b25;--dark2:#343b32;--sage:#5d6657;--ink:#1d211c;--mute:#586052;--bg:#f1f3ee;--card:#fff;--line:#d0d6c9;--oak:#9c5a1d;--oakl:#e0a566;
+--f:Archivo,"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.6 var(--f);color:var(--ink);background:var(--bg)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-stretch:115%;font-weight:600;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.2vw,4.1rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.8rem,3.8vw,2.8rem);letter-spacing:-.02em}
+h3{font-size:1.28rem;letter-spacing:-.005em;line-height:1.2}
+p{margin:0}
+:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
+.dk :focus-visible{outline-color:var(--oakl)}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:clamp(60px,9vw,112px) 0}
+.lead{color:var(--mute);margin-top:14px;max-width:58ch;font-size:1.06rem}
+.ribbon{background:var(--oakl);color:#2a1804;text-align:center;font-size:.86rem;font-weight:600;padding:8px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:4px;border:2px solid transparent;font:600 1rem var(--f);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.oak{background:var(--oakl);color:#2a1804}.btn.oak:hover{background:#eeb97f}
+.btn.dark{background:var(--dark);color:#fff}.btn.dark:hover{background:#3f483c}
+.btn.line{border-color:currentColor;background:none;color:inherit}.btn.line:hover{background:rgba(140,155,130,.2)}
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--dark);color:#fff}
+.bar{display:flex;align-items:center;gap:28px;min-height:70px}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font-weight:700;font-stretch:118%;font-size:1.16rem;white-space:nowrap}
+.logo svg{width:30px;height:30px;flex:none}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;font-size:.97rem;font-weight:500;padding:10px 0}
+nav a:hover{color:var(--oakl)}
+.menu{display:none}
+/* hero */
+.hero{background:var(--dark);color:#fff;padding:clamp(26px,4vw,52px) 0 clamp(56px,7vw,88px)}
+.hg{display:grid;grid-template-columns:1.12fr minmax(0,.88fr);column-gap:clamp(32px,5vw,76px);grid-template-rows:1fr auto}
+.hg>div:first-child{align-self:end}.room{grid-column:2;grid-row:1/3}
+.hero .sub{color:#d3dacb;font-size:1.14rem;margin-top:22px;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.room{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden}
+.room img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #fff;background:rgba(29,33,28,.82);color:#fff;font:600 1rem var(--f);cursor:pointer;padding:0;transition:background .2s,color .2s}
+.pin:hover{background:var(--dark2)}
+.pin[aria-pressed=true]{background:var(--oakl);border-color:var(--oakl);color:#2a1804}
+.key{align-self:end;margin-top:38px;border-top:1px solid #59634f;padding-top:20px;max-width:48ch;min-height:122px}
+.key b{display:block;font-size:1.12rem;font-stretch:112%;color:var(--oakl)}
+.key span{color:#d3dacb}
+.sample{position:absolute;left:10px;bottom:10px;background:rgba(29,33,28,.85);font-size:.78rem;padding:3px 9px;border-radius:3px}
+/* services */
+.sv{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:22px;margin-top:44px}
+.sv article{display:flex;flex-direction:column}
+.sv img{width:100%;height:340px;object-fit:cover;border-radius:4px}
+.sv h3{margin-top:20px}
+.sv p,.sl p{color:var(--mute);margin-top:8px}
+.ask{align-self:start;margin-top:8px;background:none;border:0;padding:10px 0;font:600 1rem var(--f);color:var(--oak);cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.ask:hover{text-decoration-thickness:2px}
+.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 40px;margin-top:48px;border-top:1px solid var(--line);padding-top:32px}
+/* projects */
+.pj{background:var(--card)}
+.ph{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 16px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font:500 .97rem var(--f);cursor:pointer}
+.chip:hover{border-color:var(--sage)}
+.chip[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.plist{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+.plist b{font-weight:600;font-size:1.08rem}
+.plist span{color:var(--mute);font-size:.96rem;white-space:nowrap}
+.plist li[hidden]{display:none}
+.note{color:var(--mute);font-size:.95rem;margin-top:22px}
+/* process */
+.steps{list-style:none;counter-reset:s;margin:46px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.steps li{counter-increment:s;border-top:2px solid var(--sage);padding:0 22px 0 0;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sage);color:#fff;font-weight:600;margin:-18px 0 18px}
+.steps p{color:var(--mute);font-size:.98rem;margin-top:8px}
+/* why */
+.why{background:var(--sage);color:#fff}
+.wg{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(30px,6vw,90px)}
+.why dl{margin:0}
+.why dl div{padding:20px 0;border-bottom:1px solid #87917f}
+.why dl div:first-child{padding-top:0}
+.why dl div:last-child{border:0;padding-bottom:0}
+.why dt{font-weight:600;font-size:1.2rem;font-stretch:110%}
+.why dd{margin:6px 0 0;color:#eef1ea}
+/* brief */
+.bg{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,4vw,56px);margin-top:44px;align-items:start}
+form{display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lb{font-weight:600;margin-bottom:10px;padding:0;display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:46px;padding:6px 16px;border:1px solid #aab3a1;border-radius:4px;background:var(--card)}
+.opts input:hover+span{border-color:var(--ink)}
+.opts input:checked+span{background:var(--dark);border-color:var(--dark);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--oak);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=text],input[type=tel],textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid #8b9582;border-radius:4px;background:var(--card);font:400 1rem var(--f);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.sheet{position:sticky;top:94px;background:var(--card);border:1.5px solid var(--ink);border-radius:2px}
+.sheet h3{padding:18px 20px;border-bottom:1.5px solid var(--ink)}
+.sheet dl{margin:0}
+.sheet dl div{display:grid;grid-template-columns:104px 1fr;border-bottom:1px solid var(--line)}
+.sheet dt{padding:12px 0 12px 20px;color:var(--mute);font-size:.95rem}
+.sheet dd{margin:0;padding:12px 20px 12px 8px;font-weight:600;overflow-wrap:anywhere}
+.sheet .ft{padding:18px 20px;display:grid;gap:10px}
+.sheet .btn{width:100%}
+.done{background:#e3ead9;border-radius:4px;padding:12px 14px;font-size:.97rem}
+.done[hidden]{display:none}
+/* faq + contact */
+.fq{background:var(--card)}
+.fg{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(24px,5vw,80px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;font-weight:600;font-size:1.1rem;padding:18px 40px 18px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:1.6rem;font-weight:400;line-height:1.5;color:var(--oak)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 40px 20px 0;color:var(--mute);max-width:64ch}
+.ct{background:var(--dark);color:#fff}
+.cg{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.ct .big{display:block;width:fit-content;font-size:clamp(1.25rem,2.6vw,1.8rem);font-weight:600;font-stretch:108%;text-decoration:none;padding:8px 0;overflow-wrap:anywhere}
+.ct .big:hover{color:var(--oakl)}
+.map{border:1.5px dashed #87917f;border-radius:4px;padding:34px 28px;color:#d3dacb}
+.map b{display:block;color:#fff;font-size:1.2rem;margin-bottom:6px}
+footer{background:#1a1e19;color:#b9c1b1;font-size:.9rem;padding:30px 0 34px}
+footer p+p{margin-top:10px}
+.dock{display:none}
+@media(max-width:960px){
+ .hg,.bg,.wg,.fg,.cg{grid-template-columns:1fr}
+ .room{grid-column:1;grid-row:auto;margin-top:36px}.key{margin-top:0;border-top:0;min-height:100px}
+ .sv{grid-template-columns:1fr 1fr}.sv article:first-child{grid-column:1/-1}
+ .steps{grid-template-columns:1fr;margin-top:36px}
+ .steps li{border-top:0;border-left:2px solid var(--sage);margin-left:17px;padding:0 0 30px 34px}
+ .steps li:last-child{padding-bottom:0}
+ .steps li::before{position:absolute;left:-18px;top:-4px;margin:0}
+ .ph{grid-template-columns:1fr}.sheet{position:static}
+ .menu{display:inline-flex;align-items:center;min-height:44px;background:none;border:1.5px solid #87917f;border-radius:4px;color:#fff;font:600 .97rem var(--f);padding:6px 16px;cursor:pointer}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--dark);flex-direction:column;gap:0;padding:6px 20px 18px;border-top:1px solid #59634f}
+ nav.open{display:flex}nav a{padding:13px 0;border-bottom:1px solid #434b3f}
+ .bar>.btn{display:none}
+}
+@media(max-width:640px){
+ body{padding-bottom:66px}
+ .sv,.sl,.plist,.two{grid-template-columns:1fr}
+ .sv img{height:270px}
+ .acts .btn{flex:1 1 100%}
+ .plist{margin-top:24px}
+ .sheet dl div{grid-template-columns:92px 1fr}
+ .dock{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--dark);border-top:1px solid #59634f}
+ .dock a{display:grid;place-items:center;min-height:58px;color:#fff;text-decoration:none;font-weight:600;font-size:.98rem}
+ .dock a:last-child{background:var(--oakl);color:#2a1804}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for Krokis Interiors LLC</div>
+<header class="dk"><div class="wrap bar">
+ <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4v24M25 4L10 16l15 12" stroke="#e0a566" stroke-width="4.5" fill="none"/></svg>Krokis Interiors</a>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">How we work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+ <a class="btn oak" href="#brief">Start your brief</a>
+</div></header>
+
+<main id="top">
+<div class="hero dk"><div class="wrap hg">
+ <div>
+  <h1>One team for the whole room, from drawing to handover.</h1>
+  <p class="sub">Krokis Interiors designs and fits out shops, restaurants, offices and homes in Dubai. Design, civil and MEP work, furniture and joinery stay with one company.</p>
+  <div class="acts"><a class="btn oak" href="#brief">Start your fit-out brief</a><a class="btn line" href="https://wa.me/971521416852">WhatsApp us</a></div>
+ </div>
+ <div class="room">
+  <img src="img/hero.jpg" width="1600" height="2405" alt="Restaurant interior with black perforated metal arches, oak tables, pendant lights and star-pattern floor tiles">
+  <button class="pin" type="button" style="left:16%;top:30%" aria-label="1: Lighting and services">1</button>
+  <button class="pin" type="button" style="left:76%;top:34%" aria-label="2: Screens and partitions">2</button>
+  <button class="pin" type="button" style="left:40%;top:69%" aria-label="3: Tables and seating">3</button>
+  <button class="pin" type="button" style="left:87%;top:90%" aria-label="4: Floors and finishes">4</button>
+  <small class="sample">Sample photo</small>
+ </div>
+ <div class="key" aria-live="polite"><b id="kt"></b><span id="kd"></span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+ <h2>What we design and build</h2>
+ <p class="lead">Take the full package, or bring us in for the part of the project you need.</p>
+ <div class="sv">
+  <article><img src="img/retail.jpg" width="900" height="600" loading="lazy" alt="Boutique seen through an arch, with a round display plinth and sculpted ceiling"><h3>Retail and theme-based concept design</h3><p>Shops and themed spaces designed around your brand, so people notice them, walk in and remember them.</p><button class="ask" type="button" data-s="Concept design">Ask about retail design</button></article>
+  <article><img src="img/home.jpg" width="900" height="675" loading="lazy" style="object-position:100% 50%" alt="Open-plan home with white kitchen, solid wood table and timber floor"><h3>Interior design and fit-out</h3><p>Offices, restaurants and homes taken from layout to finished space.</p><button class="ask" type="button" data-s="Full fit-out">Ask about fit-out</button></article>
+  <article><img src="img/joinery.jpg" width="900" height="603" loading="lazy" alt="Hands marking a piece of timber with a steel rule and pencil"><h3>Furniture, meeting pods and joinery</h3><p>Custom furniture, telephone and meeting pods, and joinery made to your sizes.</p><button class="ask" type="button" data-s="Furniture &amp; joinery">Ask about joinery</button></article>
+ </div>
+ <div class="sl">
+  <div><h3>Civil and MEP work</h3><p>Mechanical, electrical and plumbing work planned together with the interior, not after it.</p><button class="ask" type="button" data-s="Civil &amp; MEP">Ask about civil and MEP</button></div>
+  <div><h3>Bespoke interior and outdoor</h3><p>One-off furniture, features and outdoor areas made for how you use the space.</p><button class="ask" type="button" data-s="Bespoke &amp; outdoor">Ask about bespoke work</button></div>
+  <div><h3>Architectural design</h3><p>Structures that look right, work in daily use and sit well with what is around them.</p><button class="ask" type="button" data-s="Architectural design">Ask about architecture</button></div>
+ </div>
+</div></section>
+
+<section class="pj" id="projects"><div class="wrap">
+ <div class="ph"><div><h2>Selected projects</h2><p class="lead">Choose the kind of space you are planning.</p></div>
+ <div class="chips" role="group" aria-label="Filter projects"><button class="chip" type="button" aria-pressed="true" data-f="all">All</button><button class="chip" type="button" aria-pressed="false" data-f="Restaurant">Restaurants</button><button class="chip" type="button" aria-pressed="false" data-f="Retail">Retail</button><button class="chip" type="button" aria-pressed="false" data-f="Office">Offices</button><button class="chip" type="button" aria-pressed="false" data-f="Home">Homes</button></div></div>
+ <ul class="plist" id="pl"></ul>
+ <p class="note">Project names are taken from your current website. On the finished site, each one opens its own page with your photos.</p>
+</div></section>
+
+<section id="process"><div class="wrap">
+ <h2>How a fit-out runs</h2>
+ <ol class="steps">
+  <li><h3>Brief and site visit</h3><p>You tell us about the space. We measure it and agree the scope.</p></li>
+  <li><h3>Design and drawings</h3><p>Layout, materials and lighting, settled before work starts.</p></li>
+  <li><h3>Civil and MEP</h3><p>Partitions, power, water and air conditioning go in first.</p></li>
+  <li><h3>Joinery and finishes</h3><p>Furniture, floors, walls and lighting are made and installed.</p></li>
+  <li><h3>Snagging and handover</h3><p>We walk the space with you and close the open points.</p></li>
+ </ol>
+</div></section>
+
+<section class="why"><div class="wrap wg">
+ <h2>Why use one contractor</h2>
+ <dl>
+  <div><dt>One point of contact</dt><dd>Design, building work and furniture are handled by the same company, so you are not passing messages between contractors.</dd></div>
+  <div><dt>Working since 2019</dt><dd>A Dubai-based team of 15, covering retail, F&amp;B, commercial, residential, hospitality and institutional spaces.</dd></div>
+  <div><dt>Built around your brand</dt><dd>Every space starts from what you sell, how you work or how you live, not from a fixed package.</dd></div>
+ </dl>
+</div></section>
+
+<section id="brief"><div class="wrap">
+ <h2>Start your fit-out brief</h2>
+ <p class="lead">A few taps give us enough for a useful first call. Your brief fills in as you go.</p>
+ <div class="bg">
+  <form id="f">
+   <fieldset><legend>What kind of space is it?</legend><div class="opts" id="o-space"></div></fieldset>
+   <fieldset><legend>Roughly how big?</legend><div class="opts" id="o-size"></div></fieldset>
+   <fieldset><legend>What state is it in now?</legend><div class="opts" id="o-state"></div></fieldset>
+   <fieldset><legend>What do you need? Choose any.</legend><div class="opts" id="o-need"></div></fieldset>
+   <div class="two"><div><label class="lb" for="nm">Your name</label><input id="nm" type="text" autocomplete="name"></div><div><label class="lb" for="ph">Phone or WhatsApp</label><input id="ph" type="tel" autocomplete="tel"></div></div>
+   <div><label class="lb" for="ms">Anything else? (optional)</label><textarea id="ms" placeholder="Location, opening date, ideas you like"></textarea></div>
+  </form>
+  <aside class="sheet" aria-label="Your brief so far">
+   <h3>Your brief</h3>
+   <dl><div><dt>Space</dt><dd id="s-space"></dd></div><div><dt>Size</dt><dd id="s-size"></dd></div><div><dt>Now</dt><dd id="s-state"></dd></div><div><dt>Scope</dt><dd id="s-need"></dd></div><div><dt>Name</dt><dd id="s-nm"></dd></div></dl>
+   <div class="ft"><button class="btn dark" type="submit" form="f">Send brief</button><div class="done" role="status" hidden></div></div>
+  </aside>
+ </div>
+</div></section>
+
+<section class="fq" id="faq"><div class="wrap fg">
+ <h2>Before you call</h2>
+ <div>
+  <details open><summary>Can you handle both design and construction?</summary><p>Yes. Krokis works as a design and build company: interior design, fit-out, civil and MEP work, and furniture can all come under one scope.</p></details>
+  <details><summary>Which kinds of spaces do you work on?</summary><p>Retail, F&amp;B, commercial, residential, hospitality and institutional spaces.</p></details>
+  <details><summary>Can I order only furniture or a meeting pod?</summary><p>Custom furniture, meeting pods and joinery are a service of their own. Send the size and a photo of the space to start.</p></details>
+  <details><summary>What should I have ready for the first call?</summary><p>The location, an approximate size, a floor plan if you have one, and the date you want to open or move in.</p></details>
+  <details><summary>How is the cost worked out?</summary><p>It depends on size, the condition of the space, materials and the amount of MEP work. A site visit comes before a firm quotation.</p></details>
+ </div>
+</div></section>
+
+<section class="ct dk" id="contact"><div class="wrap cg">
+ <div><h2>Talk to Krokis Interiors</h2>
+  <div style="margin-top:22px"><a class="big" href="tel:+971521416852">+971 52 141 6852</a><a class="big" href="mailto:info@krokisinteriors.com">info@krokisinteriors.com</a></div>
+  <div class="acts"><a class="btn oak" href="https://wa.me/971521416852">WhatsApp</a><a class="btn line" href="tel:+971521416852">Call</a><a class="btn line" href="mailto:info@krokisinteriors.com">Email</a></div></div>
+ <div class="map"><b>Dubai, United Arab Emirates</b>Your office address, working hours and a Google map go here, so clients can find and visit you.</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p>Krokis Interiors LLC, Dubai. Demo design by KS Digital Studio.</p>
+ <p>Sample photos: “Modern cafe interior design” by Shixart1985 (CC BY 2.0); “Hip Hop clothing store, Interior by Haldane Martin 10” by Haldane Martin (CC BY 2.0); “Modern living room interior | Design Loft” by Foto Miki Digital (public domain); “Mark across diagonals” by Jordanhill School D&amp;T Dept (CC BY 2.0). Photos are resized and cropped. Real photos of your business will replace these.</p>
+</div></footer>
+<div class="dock dk"><a href="tel:+971521416852">Call</a><a href="https://wa.me/971521416852">WhatsApp</a><a href="#brief">Brief</a></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var K=[["1. Lighting and services","Civil and MEP work: power, lighting, plumbing and air conditioning behind the finished surfaces."],
+["2. Screens and partitions","Bespoke interior work: dividers and features made to fit the space."],
+["3. Tables and seating","Furniture and joinery: pieces built to your sizes and layout."],
+["4. Floors and finishes","Interior design and fit-out: tiles, walls, ceilings and the details that tie them together."]];
+var pins=$$('.pin');
+function pin(i){pins.forEach(function(p,n){p.setAttribute('aria-pressed',n===i)});$('#kt').textContent=K[i][0];$('#kd').textContent=K[i][1]}
+pins.forEach(function(p,i){p.addEventListener('click',function(){pin(i)})});pin(1);
+
+var P=[["White Mocha / Koukh Al Shay","Restaurant"],["Help AG","Office"],["Jumeirah Golf Estate villa","Home"],["Bossini, BurJuman","Retail"],["Waqat Al Mandhi","Restaurant"],["CSI Global","Office"],["Arabian Ranches 2 villa","Home"],["Bossini, Outlet Mall","Retail"],["Meokja Restaurant","Restaurant"],["Burj Khalifa residence","Home"],["Elia Bistro","Restaurant"],["Nshama Town Square home","Home"],["MLKIT Cafe","Restaurant"],["Sports Society locker room","Sports"]];
+$('#pl').innerHTML=P.map(function(p){return '<li data-t="'+p[1]+'"><b>'+p[0]+'</b><span>'+p[1]+'</span></li>'}).join('');
+$$('.chip').forEach(function(c){c.addEventListener('click',function(){$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});$$('#pl li').forEach(function(l){l.hidden=c.dataset.f!=='all'&&l.dataset.t!==c.dataset.f})})});
+
+var O={space:["Shop","Restaurant or cafe","Office","Home","Other"],size:["Under 1,000 sq ft","1,000–3,000 sq ft","3,000–10,000 sq ft","Over 10,000 sq ft","Not sure"],state:["Empty shell","Already fitted out","In use, needs renovation"],need:["Full fit-out","Concept design","Civil & MEP","Furniture & joinery","Bespoke & outdoor","Architectural design"]};
+Object.keys(O).forEach(function(k){$('#o-'+k).innerHTML=O[k].map(function(v){v=v.replace('&','&amp;');return '<label><input type="'+(k==='need'?'checkbox':'radio')+'" name="'+k+'" value="'+v+'"><span>'+v+'</span></label>'}).join('')});
+var done=$('.done');
+function sum(){Object.keys(O).forEach(function(k){$('#s-'+k).textContent=$$('input[name='+k+']:checked').map(function(i){return i.value}).join(', ')||'Not chosen yet'});$('#s-nm').textContent=$('#nm').value.trim()||'Not added yet';done.hidden=true}
+$('#f').addEventListener('input',sum);sum();
+$('#f').addEventListener('submit',function(e){e.preventDefault();var ok=$('#ph').value.trim();done.hidden=false;
+ done.textContent=ok?'This is a demo, so nothing was sent. On the live site, this brief would reach your inbox.':'Add a phone number so the team can call you back.';if(!ok)$('#ph').focus()});
+$$('.ask').forEach(function(b){b.addEventListener('click',function(){$$('input[name=need]').forEach(function(i){if(i.value===b.dataset.s)i.checked=true});sum();$('#brief').scrollIntoView()})});
+
+var m=$('.menu'),n=$('#nav');function tg(o){n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.textContent=o?'Close':'Menu'}
+m.addEventListener('click',function(){tg(!n.classList.contains('open'))});n.addEventListener('click',function(e){if(e.target.tagName==='A')tg(false)});
+})();
+</script>
+</body>
+</html>
