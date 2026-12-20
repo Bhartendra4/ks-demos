@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vyom Academy — Coaching Classes, STD 1–12 | Nava Vadaj, Ahmedabad</title>
+<meta name="description" content="Vyom Academy, Nava Vadaj, Ahmedabad: coaching for STD 1 to 12 (Science, Commerce, Arts) in English, Gujarati and Hindi, plus spoken English, computer, accounting and career guidance.">
+<style>
+:root{--ink:#14213d;--ink2:#3d4a66;--muted:#6b7591;--bg:#fbfaf7;--card:#fff;--line:#e7e3da;--accent:#e2732b;--accent2:#c95f1c;--soft:#fdf1e7;--navy:#1d2f5c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.ribbon{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:7px 12px;letter-spacing:.2px}
+.ribbon b{color:#ffb27a}
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:.5px}
+.logo span.mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--navy),#34508f);color:#fff;display:grid;place-items:center;font-size:19px}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{text-decoration:none;font-weight:500;color:var(--ink2);font-size:15px}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px;transition:.2s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(226,115,43,.3)}
+.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+.hero{position:relative;min-height:600px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,24,52,.92) 0%,rgba(14,24,52,.75) 45%,rgba(14,24,52,.25) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:70px;padding-bottom:70px}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 14px;border-radius:999px;font-size:13px;letter-spacing:.4px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.1;max-width:680px;font-weight:800;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:#ffb27a}
+.hero p{max-width:560px;margin:18px 0 28px;font-size:18px;color:#dfe5f3}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chips span{background:rgba(255,255,255,.1);padding:8px 14px;border-radius:10px;font-size:14px;border:1px solid rgba(255,255,255,.18)}
+section{padding:84px 0}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;margin:8px 0 14px;letter-spacing:-.3px}
+.lead{color:var(--ink2);max-width:640px;font-size:17px}
+.center{text-align:center}.center .lead{margin:0 auto}
+.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.prog:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,33,61,.1)}
+.prog img{height:210px;width:100%;object-fit:cover}
+.prog .body{padding:22px 22px 26px;flex:1;display:flex;flex-direction:column}
+.prog h3{font-size:20px;margin-bottom:8px}
+.prog p{color:var(--ink2);font-size:15px;margin-bottom:14px}
+.prog ul{list-style:none;margin-top:auto}
+.prog li{font-size:14px;padding:5px 0 5px 24px;position:relative;color:var(--ink2)}
+.prog li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.more{background:var(--navy);color:#fff}
+.more .lead{color:#c9d3ea}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.skill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px}
+.skill .ic{font-size:28px;margin-bottom:10px}
+.skill h3{font-size:18px;margin-bottom:6px}
+.skill p{font-size:14.5px;color:#c9d3ea}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.why img{border-radius:22px;height:460px;width:100%;object-fit:cover}
+.points{display:grid;gap:18px;margin-top:26px}
+.point{display:flex;gap:16px}
+.point .n{flex:0 0 46px;height:46px;border-radius:12px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:18px}
+.point h4{font-size:17px;margin-bottom:2px}
+.point p{color:var(--ink2);font-size:15px}
+.since{display:inline-block;margin-top:24px;background:var(--soft);color:var(--accent2);font-weight:700;padding:10px 18px;border-radius:12px}
+.enquire{background:linear-gradient(180deg,var(--soft),var(--bg))}
+.enq-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:46px;align-items:start}
+.contact-cards{display:grid;gap:14px;margin-top:26px}
+.cc{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);padding:16px 18px;border-radius:14px;text-decoration:none}
+.cc:hover{border-color:var(--accent)}
+.cc .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--soft);flex:0 0 44px}
+.cc small{display:block;color:var(--muted);font-size:12.5px}
+.cc b{font-size:15.5px;word-break:break-all}
+form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 20px 50px rgba(20,33,61,.08)}
+form h3{font-size:22px;margin-bottom:4px}
+form .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.f{margin-bottom:14px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fdfcfa;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+textarea{min-height:90px;resize:vertical}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+.ok{display:none;margin-top:14px;background:#e9f7ee;color:#1d6b3a;padding:12px 14px;border-radius:10px;font-size:14px}
+.loc{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;align-items:stretch}
+.loc .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.loc .box p{color:var(--ink2);margin:10px 0 18px}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:320px}
+.map iframe{width:100%;height:100%;min-height:320px;border:0}
+.faq{max-width:800px;margin:40px auto 0}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:0 20px}
+summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 18px;color:var(--ink2)}
+footer{background:var(--ink);color:#c9d3ea;padding:50px 0 90px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin-bottom:10px}
+footer a{text-decoration:none;color:#c9d3ea}
+footer a:hover{color:#fff}
+footer ul{list-style:none;display:grid;gap:6px}
+.credits{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:18px;font-size:12px;color:#8e9abb}
+.credits a{text-decoration:underline}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;flex-direction:column;gap:10px}
+.fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:24px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.fab .wa{background:#25d366}.fab .call{background:var(--accent)}
+@media (max-width:900px){
+  nav ul{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+  nav ul.open{display:flex}
+  nav li a{display:block;padding:14px 20px;border-top:1px solid var(--line)}
+  .menu-btn{display:block}
+  .nav .btn{display:none}
+  .programs,.skills{grid-template-columns:1fr}
+  .why,.enq-grid,.loc,.fgrid{grid-template-columns:1fr}
+  .why img{height:300px}
+  .hero{min-height:540px}
+  section{padding:64px 0}
+}
+@media (max-width:520px){.row{grid-template-columns:1fr}form{padding:22px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Demo design by <b>KS Digital Studio</b> — for Vyom Academy</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="mark">V</span><span>VYOM ACADEMY<small>Nava Vadaj · Ahmedabad</small></span></a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#skills">Skill Courses</a></li>
+        <li><a href="#why">Why Vyom</a></li>
+        <li><a href="#enquire">Admission</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#location">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#enquire" class="btn btn-primary">Book a Free Counselling</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="bg" src="img/hero.jpg" alt="Open books on a bright study desk">
+  <div class="wrap">
+    <span class="tag">Admissions open · STD 1 to 12</span>
+    <h1>Building strong concepts, <em>creating future achievers.</em></h1>
+    <p>Coaching for school students from STD 1 to 12 in Science, Commerce and Arts, taught in English, Gujarati and Hindi, with personal attention and clear career guidance.</p>
+    <div class="ctas">
+      <a href="#enquire" class="btn btn-primary">Enquire for Admission →</a>
+      <a href="tel:+919898333578" class="btn btn-ghost">📞 Call 98983 33578</a>
+    </div>
+    <div class="chips">
+      <span>GSEB board focus</span><span>English · Gujarati · Hindi</span><span>Science · Commerce · Arts</span>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="wrap center">
+    <div class="eyebrow">Academic Programs</div>
+    <h2>Coaching for every stage of school</h2>
+    <p class="lead">Concept clarity first, then regular practice, so students go into board and competitive exams feeling ready.</p>
+  </div>
+  <div class="wrap programs">
+    <div class="prog">
+      <img src="img/class.jpg" alt="Coloured pencils" loading="lazy">
+      <div class="body">
+        <h3>Primary &amp; Middle School</h3>
+        <p>STD 1 to 8: strong basics in maths, science, languages and study habits.</p>
+        <ul><li>All subjects covered</li><li>English, Gujarati or Hindi medium</li><li>Regular homework support</li></ul>
+      </div>
+    </div>
+    <div class="prog">
+      <img src="img/notes.jpg" alt="Student writing notes in a notebook" loading="lazy">
+      <div class="body">
+        <h3>STD 9 – 10 Board Prep</h3>
+        <p>Focused GSEB board preparation built on concept clarity and practice.</p>
+        <ul><li>Chapter-wise concept teaching</li><li>Practice papers &amp; revision</li><li>Personal attention to weak areas</li></ul>
+      </div>
+    </div>
+    <div class="prog">
+      <img src="img/board.jpg" alt="Open notebook with pens and glasses on a desk" loading="lazy">
+      <div class="body">
+        <h3>STD 11 – 12 (Sci · Com · Arts)</h3>
+        <p>Board and competitive-exam preparation for all three streams.</p>
+        <ul><li>Science, Commerce &amp; Arts</li><li>Board + competitive exam focus</li><li>Career guidance after 12th</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="skills">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#ffb27a">Beyond School</div>
+    <h2>Skill &amp; higher-education courses</h2>
+    <p class="lead">Practical courses for college students, job seekers and working adults.</p>
+    <div class="skills">
+      <div class="skill"><div class="ic">🎓</div><h3>Higher Education Coaching</h3><p>Guidance and coaching for college-level courses.</p></div>
+      <div class="skill"><div class="ic">💻</div><h3>Computer Training</h3><p>Computer skills for students and working people.</p></div>
+      <div class="skill"><div class="ic">🗣️</div><h3>Spoken English</h3><p>Build confidence to speak English at school, college and work.</p></div>
+      <div class="skill"><div class="ic">📒</div><h3>Accounting</h3><p>Accounting fundamentals for commerce students and professionals.</p></div>
+      <div class="skill"><div class="ic">📈</div><h3>Stock Market &amp; Finance</h3><p>Stock market training and financial management basics.</p></div>
+      <div class="skill"><div class="ic">🧭</div><h3>Career Guidance</h3><p>Help choosing the right stream, course and career path.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap why">
+    <img src="img/hero.jpg" alt="Study desk with books" loading="lazy">
+    <div>
+      <div class="eyebrow">Why Vyom Academy</div>
+      <h2>Results come from clear concepts</h2>
+      <p class="lead">We focus on understanding, not rote learning, so marks improve and confidence grows.</p>
+      <div class="points">
+        <div class="point"><div class="n">1</div><div><h4>Personalised attention</h4><p>Every student's strengths and gaps are tracked and worked on.</p></div></div>
+        <div class="point"><div class="n">2</div><div><h4>Teach in your language</h4><p>Classes in English, Gujarati and Hindi, so no student is left behind.</p></div></div>
+        <div class="point"><div class="n">3</div><div><h4>Result-oriented learning</h4><p>Board-exam pattern practice alongside concept building.</p></div></div>
+        <div class="point"><div class="n">4</div><div><h4>Guidance beyond marks</h4><p>Career counselling to help students and parents make informed choices.</p></div></div>
+      </div>
+      <span class="since">Teaching students since 2001</span>
+    </div>
+  </div>
+</section>
+
+<section class="enquire" id="enquire">
+  <div class="wrap enq-grid">
+    <div>
+      <div class="eyebrow">Admission Enquiry</div>
+      <h2>Book a free counselling session</h2>
+      <p class="lead">Tell us your child's standard and subjects. We'll call back with batch timings and fees.</p>
+      <div class="contact-cards">
+        <a class="cc" href="tel:+919898333578"><span class="ic">📞</span><span><small>Call us</small><b>98983 33578</b></span></a>
+        <a class="cc" href="tel:+918487019921"><span class="ic">☎️</span><span><small>Alternate number</small><b>84870 19921</b></span></a>
+        <a class="cc" href="https://wa.me/919898333578?text=Hello%20Vyom%20Academy%2C%20I%20would%20like%20to%20know%20about%20admission." target="_blank" rel="noopener"><span class="ic">💬</span><span><small>WhatsApp</small><b>Chat with us</b></span></a>
+        <a class="cc" href="mailto:vyomeducationhub@gmail.com"><span class="ic">✉️</span><span><small>Email</small><b>vyomeducationhub@gmail.com</b></span></a>
+      </div>
+    </div>
+    <form id="enqForm" novalidate>
+      <h3>Admission enquiry</h3>
+      <p class="sub">Takes 30 seconds. We'll get back to you soon.</p>
+      <div class="row">
+        <div class="f"><label for="sname">Student name</label><input id="sname" required placeholder="Full name"></div>
+        <div class="f"><label for="phone">Parent's mobile</label><input id="phone" type="tel" required placeholder="10-digit number"></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="std">Standard / course</label>
+          <select id="std" required><option value="">Select</option><option>STD 1 – 4</option><option>STD 5 – 8</option><option>STD 9 – 10</option><option>STD 11 – 12 Science</option><option>STD 11 – 12 Commerce</option><option>STD 11 – 12 Arts</option><option>Spoken English</option><option>Computer Training</option><option>Accounting</option><option>Stock Market &amp; Finance</option><option>Career Guidance</option></select></div>
+        <div class="f"><label for="medium">Medium</label>
+          <select id="medium"><option>English</option><option>Gujarati</option><option>Hindi</option></select></div>
+      </div>
+      <div class="f"><label for="msg">Message (optional)</label><textarea id="msg" placeholder="Subjects, preferred timing, any questions…"></textarea></div>
+      <button class="btn btn-primary" type="submit">Request a Call Back →</button>
+      <div class="ok" id="ok">Thank you! This is a demo form. On the live website, your enquiry would reach Vyom Academy directly.</div>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap center">
+    <div class="eyebrow">FAQ</div>
+    <h2>Questions parents ask</h2>
+  </div>
+  <div class="wrap faq">
+    <details><summary>Which standards do you teach?</summary><p>We teach students from STD 1 to STD 12, including Science, Commerce and Arts streams in STD 11 and 12.</p></details>
+    <details><summary>In which medium are classes taught?</summary><p>Classes are available in English, Gujarati and Hindi.</p></details>
+    <details><summary>Do you prepare students for board exams?</summary><p>Yes. Our focus is concept clarity and result-oriented learning for board as well as competitive exams.</p></details>
+    <details><summary>What are the batch timings and fees?</summary><p>Timings and fees depend on the standard and subjects. Please call, WhatsApp or fill in the enquiry form and we'll share the details.</p></details>
+    <details><summary>Do you offer courses for adults?</summary><p>Yes: spoken English, computer training, accounting, stock market training and financial management, plus higher-education coaching.</p></details>
+    <details><summary>Can you help with choosing a career or stream?</summary><p>Yes. We offer career guidance to help students and parents make informed decisions.</p></details>
+  </div>
+</section>
+
+<section id="location" style="padding-top:0">
+  <div class="wrap loc">
+    <div class="box">
+      <div class="eyebrow">Visit Us</div>
+      <h2 style="font-size:28px">Vyom House, Nava Vadaj</h2>
+      <p>VYOM HOUSE, C/30, Mansukh Nagar Society,<br>near Arjun Complex, opposite Ganesh School,<br>Nava Vadaj, Ahmedabad, Gujarat 380013</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Mansukh+Nagar+Society+Nava+Vadaj+Ahmedabad+380013" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn btn-ghost" href="tel:+919898333578">Call Now</a>
+      </div>
+    </div>
+    <div class="map"><iframe title="Map of Nava Vadaj, Ahmedabad" loading="lazy" src="https://maps.google.com/maps?q=Mansukh%20Nagar%20Society%20Nava%20Vadaj%20Ahmedabad%20380013&amp;z=15&amp;output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>VYOM ACADEMY</h4>
+        <p>Coaching for STD 1–12 and skill courses in Nava Vadaj, Ahmedabad. Building strong concepts, creating future achievers.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="#programs">Programs</a></li><li><a href="#skills">Skill courses</a></li><li><a href="#enquire">Admission enquiry</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="tel:+919898333578">98983 33578</a></li><li><a href="tel:+918487019921">84870 19921</a></li><li><a href="mailto:vyomeducationhub@gmail.com">vyomeducationhub@gmail.com</a></li></ul>
+      </div>
+    </div>
+    <div class="credits" id="credits">Sample photos: <a href="https://commons.wikimedia.org/wiki/File:Cozy_study_space_with_an_open_book,_fresh_apple,_and_laptop_on_a_desk_in_bright_natural_light.jpg" target="_blank" rel="noopener">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Pen-writing-notes-studying.jpg" target="_blank" rel="noopener">Tookapic</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Desk_with_notebook_pens_and_glasses.jpg" target="_blank" rel="noopener">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Buntstifte_--_2021_--_9145.jpg" target="_blank" rel="noopener">Dietmar Rabich</a> (CC BY-SA 4.0) via Wikimedia Commons. Real photos of your business will replace these.</div>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="wa" href="https://wa.me/919898333578" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <a class="call" href="tel:+919898333578" aria-label="Call">📞</a>
+</div>
+
+<script>
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')})});
+document.getElementById('enqForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=this,bad=false;
+  ['sname','phone','std'].forEach(function(id){var el=document.getElementById(id);if(!el.value.trim()){el.style.borderColor='#d9534f';bad=true}else{el.style.borderColor=''}});
+  if(!bad){document.getElementById('ok').style.display='block';f.reset()}
+});
+</script>
+</body>
+</html>

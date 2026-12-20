@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gujarati Tiffin — Home-made Gujarati food, Ahmedabad</title>
+<meta name="description" content="Gujarati Tiffin: home-made Gujarati food delivered at your place in Ahmedabad.">
+<style>
+:root{--cream:#fdf8f0;--ink:#2b2118;--muted:#6f6254;--saffron:#d9822b;--leaf:#3f6b3a;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.ribbon{background:var(--ink);color:#f3e6d3;font-size:.78rem;text-align:center;padding:.4rem 1rem;letter-spacing:.02em}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(253,248,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.25rem;text-decoration:none}
+.logo span{color:var(--saffron)}
+.nav-links{display:flex;gap:1.25rem;font-size:.92rem}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--saffron)}
+@media(max-width:640px){.nav-links{display:none}}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,4,.15) 0%,rgba(20,12,4,.75) 75%)}
+.hero-in{position:relative;z-index:1;max-width:1100px;margin:auto;width:100%;padding:3rem 1.25rem 3.5rem}
+.tag{display:inline-block;background:var(--saffron);color:#fff;font-size:.8rem;font-weight:600;padding:.25rem .7rem;border-radius:99px;margin-bottom:1rem}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.1;margin-bottom:.5rem}
+.hero .gu{font-size:1.25rem;opacity:.95;margin-bottom:.4rem}
+.hero p.lead{max-width:560px;font-size:1.08rem;opacity:.92;margin-bottom:1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.35rem;border-radius:10px;font-weight:600;text-decoration:none;font-size:.98rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--saffron);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-outline{border:1.5px solid var(--ink);color:var(--ink)}
+section{padding:4.5rem 1.25rem}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{color:var(--saffron);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.2;margin:.3rem 0 1rem}
+.sub{color:var(--muted);max-width:620px;margin-bottom:2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(60,40,10,.08);border:1px solid var(--line)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card-b{padding:1.2rem 1.3rem 1.4rem}
+.card h3{font-size:1.15rem;margin-bottom:.35rem}
+.card p{color:var(--muted);font-size:.95rem}
+.price{display:inline-block;margin-top:.8rem;font-size:.85rem;font-weight:600;color:var(--leaf);background:#edf3ea;padding:.2rem .6rem;border-radius:6px}
+.why{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.feat{padding:1.3rem;border-radius:14px;background:var(--cream);border:1px solid var(--line)}
+.feat b{display:block;font-size:1.05rem;margin-bottom:.25rem}
+.feat .ic{font-size:1.5rem;margin-bottom:.4rem;color:var(--saffron);font-weight:700}
+.feat p{color:var(--muted);font-size:.93rem}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.step{position:relative;padding:1.3rem 1.3rem 1.3rem 4rem;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:1.2rem;top:1.2rem;width:2rem;height:2rem;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:700}
+.step p{color:var(--muted);font-size:.93rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.info{background:#fff;border-radius:16px;padding:1.6rem;border:1px solid var(--line)}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:.7rem 1.2rem}
+.info dt{font-weight:700}
+.info dd{color:var(--muted)}
+.map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:300px}
+.map iframe{width:100%;height:100%;min-height:300px;border:0}
+.contact{background:var(--ink);color:#f6ecdf;text-align:center}
+.contact h2{color:#fff}
+.contact .sub{color:#d8c8b4;margin:0 auto 2rem}
+.contact .btns{justify-content:center}
+.contact .btn-outline{border-color:#f6ecdf;color:#f6ecdf}
+footer{background:#1d160f;color:#a89884;font-size:.8rem;padding:2rem 1.25rem;text-align:center}
+footer p{max-width:900px;margin:0 auto .5rem}
+footer a{color:#cdb79c}
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:20;background:var(--saffron);color:#fff;border-radius:99px;padding:.8rem 1.15rem;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:.92rem}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for Gujarati Tiffin</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top">Gujarati <span>Tiffin</span></a>
+    <nav class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#how">How it works</a>
+      <a href="#visit">Area &amp; timings</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <img src="img/hero.jpg" alt="A traditional Gujarati thali with dal, kadhi, rotli, shaak and dhokla" fetchpriority="high">
+    <div class="hero-in">
+      <span class="tag">Home-made · Ahmedabad</span>
+      <h1>Gujarati Tiffin</h1>
+      <p class="gu">ઘર જેવું ગુજરાતી જમણ</p>
+      <p class="lead">Home-made Gujarati food delivered at your place. Simple, fresh and full of ghar no swaad, for students, working professionals and families.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="mailto:mrbcaterers@gmail.com?subject=Tiffin%20enquiry">Order by email</a>
+        <a class="btn btn-ghost" href="#menu">See the menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="eyebrow">What we serve</div>
+      <h2>Your daily Gujarati meal</h2>
+      <p class="sub">A rotating home-style menu. Ask us for today's dishes, plus Jain or less-spicy options.</p>
+      <div class="grid">
+        <article class="card reveal">
+          <img src="img/thali.jpg" alt="Gujarati thali with dal, kadhi, shaak, rotli and farsan" loading="lazy">
+          <div class="card-b">
+            <h3>Full Gujarati Thali</h3>
+            <p>Dal or kadhi, rice, seasonal shaak, rotli and a small farsan or sweet, the way it's made at home.</p>
+            <span class="price">Price on request</span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="img/rotli.jpg" alt="Soft fresh rotli" loading="lazy">
+          <div class="card-b">
+            <h3>Rotli–Shaak Tiffin</h3>
+            <p>A lighter everyday box: fresh thin rotlis with one or two shaaks. Good for office lunches.</p>
+            <span class="price">Price on request</span>
+          </div>
+        </article>
+        <article class="card reveal">
+          <img src="img/farsan.jpg" alt="Soft dhokla topped with coconut and coriander" loading="lazy">
+          <div class="card-b">
+            <h3>Farsan &amp; Tea-time Snacks</h3>
+            <p>Gujarati snacks for tea time and small gatherings. Message us to ask what's available this week.</p>
+            <span class="price">Price on request</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <div class="eyebrow">Why a tiffin from us</div>
+      <h2>Tastes like home, every day</h2>
+      <div class="feats">
+        <div class="feat reveal"><div class="ic">01</div><b>Home-made</b><p>Cooked at home, the way your family would make it.</p></div>
+        <div class="feat reveal"><div class="ic">02</div><b>Delivered to you</b><p>Food comes to your home, PG or office in Ahmedabad.</p></div>
+        <div class="feat reveal"><div class="ic">03</div><b>Flexible plans</b><p>Ask us about daily, weekly or monthly options.</p></div>
+        <div class="feat reveal"><div class="ic">04</div><b>Your preferences</b><p>Tell us about Jain, no onion-garlic or less-oil needs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="eyebrow">How it works</div>
+      <h2>Start your tiffin in 3 steps</h2>
+      <div class="steps">
+        <div class="step reveal"><b>Send a message</b><p>Email or message us with your area and how many meals you need.</p></div>
+        <div class="step reveal"><b>Pick your plan</b><p>Tell us which meals and days you need. We'll confirm the details.</p></div>
+        <div class="step reveal"><b>Enjoy hot food</b><p>Your home-made Gujarati meal arrives at your door.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" style="padding-top:0">
+    <div class="wrap two">
+      <div class="info reveal">
+        <div class="eyebrow">Area &amp; timings</div>
+        <h2 style="font-size:1.8rem">Serving Ahmedabad</h2>
+        <dl>
+          <dt>Kitchen</dt><dd>Ahmedabad 380061, Gujarat</dd>
+          <dt>Delivery</dt><dd>Ask us whether we deliver to your area</dd>
+          <dt>Timings</dt><dd>Message us for meal timings</dd>
+          <dt>Email</dt><dd><a href="mailto:mrbcaterers@gmail.com">mrbcaterers@gmail.com</a></dd>
+        </dl>
+      </div>
+      <div class="map reveal">
+        <iframe title="Map of Ahmedabad 380061" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Ahmedabad%20380061&amp;z=13&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="eyebrow" style="color:#f0b46e">Order now</div>
+      <h2>Hungry for ghar ka khana?</h2>
+      <p class="sub">Send us a message with your area and meal plan. We'll reply with today's menu and details.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="mailto:mrbcaterers@gmail.com?subject=Tiffin%20enquiry">Email us</a>
+        <a class="btn btn-outline" href="https://www.facebook.com/GujaratiTyffyn/" target="_blank" rel="noopener">Message on Facebook</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="yr"></span> Gujarati Tiffin, Ahmedabad. Home-made Gujarati food.</p>
+  <p id="credits">Sample photos.</p>
+  <p>Demo website designed by <a href="https://www.ksdigitalstudio.in" target="_blank" rel="noopener">KS Digital Studio</a>.</p>
+</footer>
+
+<a class="fab" href="mailto:mrbcaterers@gmail.com?subject=Tiffin%20enquiry">Order a tiffin</a>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var credits=[
+ {t:"Authentic gujarati thali",c:"Dvivektx",l:"CC BY 4.0",u:"https://commons.wikimedia.org/w/index.php?curid=146022909"},
+ {t:"Gujarati Thali - Ahmedabad",c:"Nittu Gogoi",l:"CC BY-SA 4.0",u:"https://commons.wikimedia.org/wiki/Special:Redirect/page/203613311"},
+ {t:"Besan Dhokla - Howrah 2015-04-26 8478",c:"Biswarup Ganguly",l:"CC BY 3.0",u:"https://commons.wikimedia.org/w/index.php?curid=39817385"},
+ {t:"2 Chapati warm and ready to be eaten",c:"KittyKaht from Hong Kong, Hong Kong",l:"CC BY-SA 2.0",u:"https://commons.wikimedia.org/w/index.php?curid=33551387"}
+];
+var el=document.getElementById('credits');
+el.innerHTML='Sample photos: '+credits.map(function(x){return '<a href="'+x.u+'" target="_blank" rel="noopener">'+x.t+'</a> by '+x.c+' ('+x.l+')';}).join('; ')+'. Real photos of your business will replace these.';
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(function(n){io?io.observe(n):n.classList.add('in');});
+</script>
+</body>
+</html>
