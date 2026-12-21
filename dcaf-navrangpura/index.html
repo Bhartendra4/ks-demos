@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>D'Caf — Coffee, Food &amp; Vibes · CG Road, Ahmedabad</title>
+<meta name="description" content="D'Caf — a coffee shop on CG Road, Navrangpura, Ahmedabad. Hot coffee, cold coffee and cafe food.">
+<style>
+:root{--bg:#faf6f1;--ink:#2a1d15;--muted:#6f5d50;--accent:#b5652f;--accent-2:#8a4a1f;--card:#fff;--line:#eadfd3;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.ribbon{background:var(--ink);color:#f3e6d8;font-size:.78rem;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.ribbon a{color:#f3c79c}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(250,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;font-weight:700;text-decoration:none;letter-spacing:.01em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;font-size:.92rem}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--accent)}
+@media(max-width:640px){.nav-links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn-wa{background:#25d366;color:#fff}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,6,.15) 0%,rgba(20,12,6,.55) 55%,rgba(20,12,6,.88) 100%)}
+.hero-in{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px 64px;width:100%}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;color:#f3c79c;margin-bottom:10px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,8vw,5rem);line-height:1.02;margin-bottom:14px}
+.hero p{max-width:540px;font-size:1.08rem;color:#f2e8de;margin-bottom:24px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.tag-gu{display:block;font-size:1rem;color:#f3c79c;margin-bottom:6px}
+section{padding:76px 20px}
+.wrap{max-width:1100px;margin:0 auto}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 40px}
+.sec-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:10px}
+.sec-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(60,30,10,.35);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card img{height:230px;width:100%;object-fit:cover}
+.card-body{padding:20px 22px 24px}
+.card h3{font-size:1.18rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;background:#f6ece2;color:var(--accent-2);padding:4px 10px;border-radius:999px}
+.price-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px}
+.vibes{background:var(--ink);color:#f3e6d8}
+.vibes .sec-head p{color:#cdb9a6}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.feat div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:24px}
+.feat .ico{font-size:1.6rem;margin-bottom:8px}
+.feat h3{font-size:1.05rem;margin-bottom:6px;color:#fff}
+.feat p{font-size:.92rem;color:#cdb9a6}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:800px){.visit{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.panel h3{font-family:Georgia,serif;font-size:1.4rem;margin-bottom:14px}
+.row{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.97rem}
+.row:last-child{border-bottom:0}
+.row b{min-width:84px;color:var(--muted);font-weight:600}
+.map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:320px;background:#eee}
+.map iframe{width:100%;height:100%;min-height:320px;border:0}
+.contact{text-align:center}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+form.enq{max-width:560px;margin:34px auto 0;display:grid;gap:12px;text-align:left}
+form.enq input,form.enq textarea,form.enq select{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+form.enq button{border:0;cursor:pointer;justify-self:start}
+.form-msg{font-size:.88rem;color:var(--muted)}
+footer{background:#1d140e;color:#bfae9e;padding:40px 20px 90px;font-size:.88rem}
+footer .wrap{display:grid;gap:14px}
+footer .credits{font-size:.75rem;color:#8e7c6c}
+footer .credits a{color:#bfae9e}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;gap:10px}
+.fab a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:1.4rem;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.fab .f-call{background:var(--accent)}
+.fab .f-wa{background:#25d366}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Demo design by <a href="https://www.ksdigitalstudio.in" target="_blank" rel="noopener">KS Digital Studio</a> — for D'Caf</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="#top" class="logo">D'<span>Caf</span></a>
+    <nav class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#vibes">Why D'Caf</a>
+      <a href="#visit">Visit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="tel:+917863833044" style="padding:9px 18px;font-size:.88rem">Call</a>
+  </div>
+</header>
+
+<section class="hero" id="top" style="padding:0">
+  <img src="img/hero.jpg" alt="Cappuccino with latte art and dessert on a cafe table" fetchpriority="high">
+  <div class="hero-in">
+    <div class="eyebrow">Coffee shop · CG Road, Navrangpura</div>
+    <h1>D'Caf</h1>
+    <span class="tag-gu">ડ્રિંક · ફૂડ · વાઇબ્સ</span>
+    <p>Drink, food &amp; vibes in the heart of Ahmedabad. Freshly made coffee, chilled shakes and cafe favourites — a comfortable spot to meet friends, work or unwind.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#menu">See the menu</a>
+      <a class="btn btn-ghost" href="https://wa.me/917863833044?text=Hi%20D'Caf%2C%20I'd%20like%20to%20know%20more" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>What we serve</h2>
+      <p>A taste of the D'Caf menu. Ask our team for today's specials.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <img src="img/coffee.jpg" alt="Cappuccino with leaf latte art" loading="lazy">
+        <div class="card-body">
+          <h3>Hot Coffee</h3>
+          <p>Espresso-based classics made fresh to order — smooth, rich and just right.</p>
+          <div class="chips"><span class="chip">Cappuccino</span><span class="chip">Latte</span><span class="chip">Americano</span><span class="chip">Espresso</span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="img/cold-coffee.jpg" alt="Cold coffee frappe with whipped cream and chocolate" loading="lazy">
+        <div class="card-body">
+          <h3>Cold Coffee &amp; Shakes</h3>
+          <p>Thick, chilled and made for Ahmedabad afternoons — topped the way you like.</p>
+          <div class="chips"><span class="chip">Cold coffee</span><span class="chip">Frappe</span><span class="chip">Shakes</span><span class="chip">Coolers</span></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="img/pizza.jpg" alt="Margherita pizza slices with basil" loading="lazy">
+        <div class="card-body">
+          <h3>Cafe Food</h3>
+          <p>Freshly prepared bites to go with your drink — perfect for a quick meal or sharing.</p>
+          <div class="chips"><span class="chip">Pizza</span><span class="chip">Sandwiches</span><span class="chip">Snacks</span><span class="chip">Desserts</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="price-note reveal">Full menu &amp; prices on request — call or WhatsApp us.</p>
+  </div>
+</section>
+
+<section class="vibes" id="vibes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Why D'Caf</h2>
+      <p>Good drinks, good food and a space you'll want to come back to.</p>
+    </div>
+    <div class="feat">
+      <div class="reveal"><div class="ico">☕</div><h3>Made to order</h3><p>Every coffee and shake is prepared fresh when you order it.</p></div>
+      <div class="reveal"><div class="ico">🛋️</div><h3>Relaxed seating</h3><p>A comfortable space for catch-ups, dates or a few hours of work.</p></div>
+      <div class="reveal"><div class="ico">📍</div><h3>Right on CG Road</h3><p>Easy to reach in Navrangpura — the heart of the city.</p></div>
+      <div class="reveal"><div class="ico">🎉</div><h3>Small get-togethers</h3><p>Planning a birthday or group meet-up? Message us to plan it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Visit us</h2>
+      <p>Drop in on CG Road — we'd love to make your next coffee.</p>
+    </div>
+    <div class="visit">
+      <div class="panel reveal">
+        <h3>D'Caf</h3>
+        <div class="row"><b>Address</b><span>FLH 1, Samudra Complex, CG Road, Navrangpura, Ahmedabad 380009</span></div>
+        <div class="row"><b>Hours</b><span>Please call or WhatsApp to confirm today's timings</span></div>
+        <div class="row"><b>Phone</b><span><a href="tel:+917863833044">+91 78638 33044</a></span></div>
+        <div class="row"><b>Email</b><span><a href="mailto:dcafahmedabad@gmail.com">dcafahmedabad@gmail.com</a></span></div>
+        <div style="margin-top:18px"><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Samudra+Complex+CG+Road+Navrangpura+Ahmedabad" target="_blank" rel="noopener">Get directions →</a></div>
+      </div>
+      <div class="map reveal">
+        <iframe title="Map: Samudra Complex, CG Road, Ahmedabad" loading="lazy" src="https://maps.google.com/maps?q=Samudra%20Complex%20CG%20Road%20Navrangpura%20Ahmedabad&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" style="background:#f3e9de">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Get in touch</h2>
+      <p>Questions, table plans or group orders — reach us the way you like.</p>
+    </div>
+    <div class="ctas reveal">
+      <a class="btn btn-primary" href="tel:+917863833044">📞 Call</a>
+      <a class="btn btn-wa" href="https://wa.me/917863833044?text=Hi%20D'Caf%2C%20I'd%20like%20to%20know%20more" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn btn-line" href="mailto:dcafahmedabad@gmail.com">✉ Email</a>
+    </div>
+    <form class="enq reveal" id="enq">
+      <input name="name" placeholder="Your name" required>
+      <select name="type"><option>General question</option><option>Table / group booking</option><option>Birthday or small event</option></select>
+      <textarea name="msg" rows="4" placeholder="Your message" required></textarea>
+      <button class="btn btn-primary" type="submit">Send on WhatsApp</button>
+      <div class="form-msg">This opens WhatsApp with your message ready to send.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">D'Caf</b> · FLH 1, Samudra Complex, CG Road, Navrangpura, Ahmedabad 380009 · <a href="tel:+917863833044">+91 78638 33044</a> · <a href="mailto:dcafahmedabad@gmail.com">dcafahmedabad@gmail.com</a></div>
+    <div>© <span id="yr"></span> D'Caf. Website design by <a href="https://www.ksdigitalstudio.in" target="_blank" rel="noopener">KS Digital Studio</a>.</div>
+    <div class="credits" id="credits">Sample photos: “Cappuccino latte art table” by Jakub Kapusnak (CC0 1.0); “Close-up cup cappuccino latte art” (CC0 1.0, rawpixel); “Frappe – coffee milkshake with whipped cream and chocolate” by Ewelina Podrez-Siama (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>); “Margherita pizza” by andersbknudsen (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>). Real photos of your business will replace these.</div>
+  </div>
+</footer>
+
+<div class="fab">
+  <a class="f-wa" href="https://wa.me/917863833044" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <a class="f-call" href="tel:+917863833044" aria-label="Call">📞</a>
+</div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('enq').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,t='Hi D\'Caf, I\'m '+f.name.value+'.\n['+f.type.value+']\n'+f.msg.value;
+  window.open('https://wa.me/917863833044?text='+encodeURIComponent(t),'_blank');
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
