@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Namkeen Corner — Homemade Gujarati Snacks &amp; Sweets, South Bopal, Ahmedabad</title>
+<meta name="description" content="Namkeen Corner, South Bopal, Ahmedabad: 100% homemade, hygienic, authentic Gujarati snacks and sweets, freshly prepared on order.">
+<style>
+:root{--ink:#2b1a0e;--muted:#6f5a48;--cream:#fff8ee;--sand:#f6e7cf;--saffron:#e08a1e;--deep:#8a3b12;--leaf:#2f6b3a;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+.ribbon{background:var(--ink);color:#f3dfc1;font-size:.78rem;text-align:center;padding:.45rem 1rem;letter-spacing:.02em}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid #efdcc0}
+.nav-in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.3rem;color:var(--deep);text-decoration:none}
+.logo span{color:var(--saffron)}
+.nav-links{display:flex;gap:1.3rem;font-size:.92rem}
+.nav-links a{text-decoration:none;color:var(--muted)}
+.nav-links a:hover{color:var(--deep)}
+@media(max-width:720px){.nav-links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.3rem;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.btn-main{background:var(--saffron);color:#fff}
+.btn-wa{background:#1f8f4e;color:#fff}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.6)}
+.btn-line{border:1.5px solid var(--deep);color:var(--deep)}
+.hero{position:relative;min-height:84vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,3,.15) 0%,rgba(20,10,3,.55) 50%,rgba(20,10,3,.88) 100%)}
+.hero-in{position:relative;z-index:2;max-width:1100px;margin:auto;width:100%;padding:3rem 1.2rem 3.5rem}
+.tag{display:inline-block;background:rgba(224,138,30,.95);padding:.3rem .8rem;border-radius:999px;font-size:.8rem;font-weight:600;margin-bottom:1rem}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;margin-bottom:.6rem}
+.hero .guj{font-size:1.15rem;opacity:.95;margin-bottom:.4rem}
+.hero p.lead{max-width:560px;font-size:1.08rem;opacity:.92;margin-bottom:1.6rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+section{padding:4.5rem 1.2rem}
+.wrap{max-width:1100px;margin:auto}
+.eyebrow{color:var(--saffron);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,4vw,2.6rem);margin:.3rem 0 1rem;color:var(--deep)}
+.sub{color:var(--muted);max-width:640px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem}
+.pill{background:#fff;border:1px solid #f0dfc6;border-radius:var(--r);padding:1.3rem}
+.pill b{display:block;font-size:1.05rem;margin-bottom:.25rem;color:var(--deep)}
+.pill small{color:var(--muted);font-size:.92rem}
+.menu{background:var(--sand)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;margin-top:2rem}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(110,60,10,.09);display:flex;flex-direction:column}
+.card img{height:230px;width:100%;object-fit:cover}
+.card-b{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1}
+.card h3{font-family:Georgia,serif;font-size:1.3rem;margin-bottom:.35rem}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.price{margin-top:.9rem;font-size:.85rem;font-weight:600;color:var(--leaf)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin-top:2rem;counter-reset:s}
+.step{background:#fff;border-radius:var(--r);padding:1.4rem;border:1px solid #f0dfc6;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--saffron);color:#fff;font-weight:700;margin-bottom:.7rem}
+.step b{color:var(--deep)}
+.step p{color:var(--muted);font-size:.93rem}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+@media(max-width:760px){.info{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:var(--r);padding:1.6rem;border:1px solid #f0dfc6}
+.box h3{font-family:Georgia,serif;color:var(--deep);margin-bottom:.6rem}
+.box p{color:var(--muted)}
+.map{margin-top:1rem;border-radius:14px;overflow:hidden;border:1px solid #eee;aspect-ratio:16/10}
+.map iframe{width:100%;height:100%;border:0}
+.contact{background:var(--deep);color:#fbe9d3;text-align:center}
+.contact h2{color:#fff}
+.contact .sub{color:#f1d6b6;margin:0 auto 1.8rem}
+.contact .cta{justify-content:center}
+.contact .mail{margin-top:1.2rem;font-size:.95rem}
+footer{background:#1d1209;color:#bfa991;font-size:.8rem;padding:2rem 1.2rem;text-align:center}
+footer .credits{max-width:900px;margin:.8rem auto 0;opacity:.8;line-height:1.5}
+footer a{color:#e7c9a3}
+.float-wa{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.float-wa svg{width:28px;height:28px;fill:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for Namkeen Corner</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top">Namkeen <span>Corner</span></a>
+    <nav class="nav-links">
+      <a href="#menu">Snacks &amp; Sweets</a>
+      <a href="#order">How to Order</a>
+      <a href="#visit">Visit</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-main" href="tel:+919940035878" style="padding:.55rem 1rem;font-size:.85rem">Call to Order</a>
+  </div>
+</header>
+
+<section class="hero" id="top" style="padding:0">
+  <img src="img/hero.jpg" alt="Assorted homemade Gujarati snacks like chakri and crispy namak para" fetchpriority="high">
+  <div class="hero-in">
+    <span class="tag">South Bopal · Ahmedabad</span>
+    <h1>Namkeen Corner</h1>
+    <p class="guj">ઘરનો સ્વાદ, તાજો અને શુદ્ધ</p>
+    <p class="lead">100% homemade, hygienic and authentic Gujarati snacks &amp; sweets — freshly prepared on your order.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="tel:+919940035878">📞 Call to Order</a>
+      <a class="btn btn-wa" href="https://wa.me/919940035878?text=Hi%20Namkeen%20Corner%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">WhatsApp Us</a>
+      <a class="btn btn-ghost" href="#menu">See what we make</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">Why Namkeen Corner</span>
+    <h2>Homemade taste, made fresh for you</h2>
+    <p class="sub">Every batch is prepared at home, in small quantities, only after you order — so what reaches your table is fresh, crisp and full of real Gujarati flavour.</p>
+    <div class="promise">
+      <div class="pill"><b>100% Homemade</b><small>Traditional family recipes, prepared in a home kitchen.</small></div>
+      <div class="pill"><b>Hygienic</b><small>Clean preparation and careful packing for every order.</small></div>
+      <div class="pill"><b>Fresh on Order</b><small>Nothing sits on a shelf — we make it when you ask.</small></div>
+      <div class="pill"><b>Authentic Gujarati</b><small>The snacks and sweets Ahmedabad grew up with.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Snacks &amp; Sweets</span>
+      <h2>Made in our kitchen</h2>
+      <p class="sub">A taste of what we prepare. Ask us on call or WhatsApp for today's full list, festival specials and bulk orders.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <img src="img/chakli.jpg" alt="Bowl of crispy spiral chakri" loading="lazy">
+        <div class="card-b">
+          <h3>Chakri &amp; Farsan</h3>
+          <p>Crunchy spiral chakri and classic Gujarati farsan — perfect with evening chai.</p>
+          <span class="price">Price on request</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="img/sweets.jpg" alt="Bowl of crispy diamond-shaped namak para" loading="lazy">
+        <div class="card-b">
+          <h3>Namkeen &amp; Tea-time Snacks</h3>
+          <p>Crisp namak para, mathri-style bites and other dry snacks, packed fresh for home or gifting.</p>
+          <span class="price">Price on request</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="img/ladoo.jpg" alt="Tray of freshly made yellow laddoos" loading="lazy" style="object-position:center 60%">
+        <div class="card-b">
+          <h3>Homemade Sweets</h3>
+          <p>Traditional mithai like laddoo, made by hand for festivals, poojas and family occasions.</p>
+          <span class="price">Price on request</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap reveal">
+    <span class="eyebrow">How to Order</span>
+    <h2>Fresh snacks in three easy steps</h2>
+    <div class="steps">
+      <div class="step"><b>Tell us what you need</b><p>Call or WhatsApp with the items and quantity you'd like.</p></div>
+      <div class="step"><b>We prepare it fresh</b><p>Your order is made at home, specially for you.</p></div>
+      <div class="step"><b>Pick up or arrange delivery</b><p>Collect from South Bopal, or ask us about delivery options.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit" style="background:var(--sand)">
+  <div class="wrap reveal">
+    <span class="eyebrow">Visit &amp; Timings</span>
+    <h2>Find us in South Bopal</h2>
+    <div class="info">
+      <div class="box">
+        <h3>Address</h3>
+        <p>419, Magnus Complex,<br>Gala Gymkhana Road, South Bopal,<br>Ahmedabad, Gujarat 380058</p>
+        <div class="map"><iframe loading="lazy" title="Map of Namkeen Corner, South Bopal" src="https://maps.google.com/maps?q=Magnus%20Complex%2C%20Gala%20Gymkhana%20Road%2C%20South%20Bopal%2C%20Ahmedabad&z=15&output=embed"></iframe></div>
+      </div>
+      <div class="box">
+        <h3>Timings</h3>
+        <p>Orders taken every day.<br>Since everything is made fresh on order, please call or WhatsApp in advance to confirm timings and pick-up.</p>
+        <h3 style="margin-top:1.4rem">Bulk &amp; festival orders</h3>
+        <p>Planning for Diwali, a wedding, a pooja or an office event? Message us early so we can prepare your order fresh.</p>
+        <div class="cta" style="margin-top:1.2rem">
+          <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Magnus+Complex+Gala+Gymkhana+Road+South+Bopal+Ahmedabad" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="color:#f6b25c">Contact</span>
+    <h2>Order your homemade snacks today</h2>
+    <p class="sub">Call, WhatsApp or email us — we'll confirm your order and get it ready fresh.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="tel:+919940035878">📞 +91 99400 35878</a>
+      <a class="btn btn-wa" href="https://wa.me/919940035878?text=Hi%20Namkeen%20Corner%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:namkeencorner.ahm@gmail.com?subject=Order%20enquiry">✉ Email Us</a>
+    </div>
+    <p class="mail">namkeencorner.ahm@gmail.com</p>
+  </div>
+</section>
+
+<footer>
+  <div>© <span id="yr"></span> Namkeen Corner, South Bopal, Ahmedabad · Website by KS Digital Studio</div>
+  <p class="credits" id="credits">Sample photos: “Diwali snacks”, “Chakli” and “Shankarpali” by spurekar (CC BY 2.0); “Home made laddoo” by Kuchkhaayekya (CC BY-SA 4.0), via Flickr / Wikimedia Commons. Real photos of your business will replace these.</p>
+</footer>
+
+<a class="float-wa" href="https://wa.me/919940035878" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg></a>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+</script>
+</body>
+</html>
