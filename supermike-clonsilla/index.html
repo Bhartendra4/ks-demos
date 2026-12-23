@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Supermike — Hardware, DIY &amp; Building Supplies · Clonsilla, Dublin 15</title>
+<meta name="description" content="Supermike, Weaver's Row, Clonsilla Road, Dublin 15. Hardware, tools, fixings and building materials for trade and DIY.">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+:root{--ink:#14161a;--ink2:#3b4048;--mute:#6b7280;--bg:#f6f4ef;--card:#fff;--line:#e5e1d8;--acc:#e8590c;--acc2:#c2410c;--dark:#1b1e23;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.ribbon{background:var(--dark);color:#d6d9de;font-size:13px;text-align:center;padding:7px 12px}
+.ribbon b{color:#fff;font-weight:600}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:900}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--ink2)}
+.nav ul a:hover{color:var(--acc2)}
+.nav .call{display:none}
+@media(max-width:760px){.nav ul{display:none}.nav .call{display:inline-flex}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:650;font-size:15px;text-decoration:none;border:2px solid transparent;transition:.15s;cursor:pointer}
+.btn-acc{background:var(--acc);color:#fff}.btn-acc:hover{background:var(--acc2)}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}.btn-ghost:hover{background:#fff;color:var(--ink)}
+.btn-line{border-color:var(--ink);color:var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+.btn-sm{padding:9px 16px;font-size:14px}
+.hero{position:relative;min-height:min(86vh,680px);display:flex;align-items:flex-end;color:#fff;background:#222 url(img/hero.jpg) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,15,.25) 0%,rgba(10,12,15,.55) 45%,rgba(10,12,15,.88) 100%)}
+.hero .wrap{position:relative;padding-top:90px;padding-bottom:64px}
+.tag{display:inline-block;background:rgba(232,89,12,.92);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:6px;margin-bottom:18px}
+.hero h1{font-size:clamp(44px,8vw,86px);line-height:.98;letter-spacing:-.035em;font-weight:850}
+.hero p.lead{font-size:clamp(17px,2.2vw,21px);max-width:620px;margin:18px 0 28px;color:#e9eaec}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:14.5px;color:#cfd3d8}
+.hero .meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
+section{padding:84px 0}
+.eyebrow{color:var(--acc2);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.1;letter-spacing:-.025em;margin:8px 0 14px;font-weight:800}
+.sub{color:var(--ink2);max-width:640px;font-size:17px}
+.strip{background:var(--dark);color:#fff;padding:26px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.strip div{font-size:15px;color:#c9cdd3}.strip b{display:block;color:#fff;font-size:17px}
+@media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(20,22,26,.09)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#ddd}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:20px;letter-spacing:-.01em;margin-bottom:6px}
+.card p{color:var(--ink2);font-size:15.5px;flex:1}
+.card ul{list-style:none;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.card li{font-size:12.5px;background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:999px;color:var(--ink2)}
+.card .price{margin-top:14px;font-size:13.5px;color:var(--mute)}
+.why{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+@media(max-width:900px){.why .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.why .grid{grid-template-columns:1fr}}
+.why .it{padding:22px;border-radius:var(--r);background:var(--bg)}
+.why .ic{width:42px;height:42px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.why h4{font-size:17px;margin-bottom:4px}.why p{font-size:15px;color:var(--ink2)}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.panel h3{font-size:20px;margin-bottom:14px}
+table.hours{width:100%;border-collapse:collapse;font-size:16px}
+table.hours td{padding:10px 0;border-bottom:1px dashed var(--line)}
+table.hours td:last-child{text-align:right;font-weight:600}
+table.hours tr.today td{color:var(--acc2)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.status{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px;background:#eee;color:#555}
+.status.open{background:#dcfce7;color:#166534}.status.closed{background:#fee2e2;color:#991b1b}
+.addr{font-size:17px;margin-bottom:18px}
+.map{border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#e9e6df}
+.map iframe{width:100%;height:100%;border:0}
+.contact{background:var(--dark);color:#fff}
+.contact .sub{color:#c9cdd3}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+.cbox{display:block;text-decoration:none;background:#262a30;border:1px solid #343941;border-radius:var(--r);padding:24px;transition:.15s}
+.cbox:hover{border-color:var(--acc);background:#2b3037}
+.cbox small{color:#9aa1ab;font-size:13px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.cbox b{display:block;font-size:20px;margin:6px 0 4px;word-break:break-word}
+.cbox span{color:#c9cdd3;font-size:14.5px}
+form.q{margin-top:28px;background:#262a30;border:1px solid #343941;border-radius:var(--r);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){form.q{grid-template-columns:1fr}}
+form.q label{font-size:13.5px;color:#c9cdd3;display:block;margin-bottom:5px}
+form.q input,form.q textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #3d434c;background:#1b1e23;color:#fff;font:inherit;font-size:15px}
+form.q textarea{min-height:110px;resize:vertical}
+form.q .full{grid-column:1/-1}
+footer{background:#121418;color:#9aa1ab;font-size:13.5px;padding:34px 0 90px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:14px}
+footer b{color:#e5e7eb}
+footer .credits{font-size:12px;color:#7b828c;line-height:1.55}
+footer .credits a{color:#9aa1ab}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px 12px;background:rgba(18,20,24,.96);border-top:1px solid #2b3037}
+.mbar a{flex:1;justify-content:center}
+@media(max-width:760px){.mbar{display:flex}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">Demo design by <b>KS Digital Studio</b> — for Supermike</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark">S</span>Supermike</a>
+    <ul>
+      <li><a href="#range">Our range</a></li>
+      <li><a href="#trade">Trade &amp; DIY</a></li>
+      <li><a href="#visit">Hours &amp; location</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-acc btn-sm call" href="tel:+35318211286">Call</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Supermike hardware store, Clonsilla">
+    <div class="wrap">
+      <span class="tag">Hardware · DIY · Building supplies</span>
+      <h1>Supermike</h1>
+      <p class="lead">Your local hardware and building-supplies store on Weaver's Row, Clonsilla. Tools, fixings and materials for tradespeople and weekend DIY jobs alike.</p>
+      <div class="ctas">
+        <a class="btn btn-acc" href="tel:+35318211286">Call 01 821 1286</a>
+        <a class="btn btn-ghost" href="#visit">Opening hours &amp; directions</a>
+      </div>
+      <div class="meta">
+        <span>Weaver's Row, Clonsilla Rd, Dublin 15</span>
+        <span>Open Monday to Saturday</span>
+        <span>Trade &amp; DIY welcome</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <div><b>Trade counter</b>Early opening on weekdays</div>
+      <div><b>DIY friendly</b>Ask for advice on your project</div>
+      <div><b>Can't see it?</b>Ask us to try and source it</div>
+      <div><b>Local</b>Serving Clonsilla &amp; Dublin 15</div>
+    </div>
+  </div>
+
+  <section id="range">
+    <div class="wrap">
+      <div class="eyebrow">Our range</div>
+      <h2>Everything for the job, under one roof</h2>
+      <p class="sub">From a single box of screws to materials for a full project, call in or phone ahead and we'll have it ready.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="ph"><img src="img/fixings.jpg" alt="Shelves of screws and bolts in a hardware store" loading="lazy" width="900" height="600"></div>
+          <div class="bd">
+            <h3>Fixings &amp; fasteners</h3>
+            <p>Screws, bolts, nails, plugs and anchors in the sizes you need, sold for small jobs and big ones.</p>
+            <ul><li>Screws</li><li>Bolts &amp; nuts</li><li>Wall plugs</li><li>Nails</li></ul>
+            <div class="price">Price on request</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph"><img src="img/tools.jpg" alt="Drill press on a workbench with hand tools on the wall" loading="lazy" width="900" height="1350"></div>
+          <div class="bd">
+            <h3>Tools &amp; hardware</h3>
+            <p>Hand tools, power-tool accessories and everyday hardware to keep the job moving.</p>
+            <ul><li>Hand tools</li><li>Drill bits</li><li>Hardware</li><li>Accessories</li></ul>
+            <div class="price">Price on request</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph"><img src="img/trade.jpg" alt="Traditional hand drill hanging on a workshop wall" loading="lazy" width="900" height="675"></div>
+          <div class="bd">
+            <h3>Building materials</h3>
+            <p>Materials for trade and DIY building work. Tell us what the job is and we'll help you get the right quantities.</p>
+            <ul><li>Trade</li><li>DIY projects</li><li>Sourcing on request</li></ul>
+            <div class="price">Price on request</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="trade">
+    <div class="wrap">
+      <div class="eyebrow">Trade &amp; DIY</div>
+      <h2>Why call into Supermike</h2>
+      <p class="sub">A neighbourhood store that knows the trade, with none of the hassle of a big retail park.</p>
+      <div class="grid">
+        <div class="it"><div class="ic">1</div><h4>Early start</h4><p>Doors open at 7:30 on weekdays, so you can pick up what you need before the job starts.</p></div>
+        <div class="it"><div class="ic">2</div><h4>Straight advice</h4><p>Not sure what fixing or material you need? Ask at the counter.</p></div>
+        <div class="it"><div class="ic">3</div><h4>We'll try to source it</h4><p>If it's not on the shelf, ask and we'll see what we can get in for you.</p></div>
+        <div class="it"><div class="ic">4</div><h4>Phone ahead</h4><p>Call or email your list and collect when it suits you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="eyebrow">Hours &amp; location</div>
+      <h2>Visit us in Clonsilla</h2>
+      <div class="visit">
+        <div class="panel">
+          <span class="status" id="status">Opening hours</span>
+          <h3>Opening hours</h3>
+          <table class="hours" id="hours">
+            <tr data-d="1"><td>Monday</td><td>7:30–13:00 · 13:30–17:00</td></tr>
+            <tr data-d="2"><td>Tuesday</td><td>7:30–13:00 · 13:30–17:00</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>7:30–13:00 · 13:30–17:00</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>7:30–13:00 · 13:30–17:00</td></tr>
+            <tr data-d="5"><td>Friday</td><td>7:30–13:00 · 13:30–17:00</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>8:00–15:00</td></tr>
+            <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+          <p class="note">Hours may change on bank holidays. Please call ahead to check.</p>
+        </div>
+        <div class="panel">
+          <h3>Find us</h3>
+          <p class="addr">Supermike<br>Weaver's Row, Clonsilla Road<br>Clonsilla, Dublin 15, D15 CK07</p>
+          <div class="map"><iframe title="Map showing Supermike, Weaver's Row, Clonsilla" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-6.4157%2C53.3801%2C-6.4038%2C53.3852&amp;layer=mapnik&amp;marker=53.3826684%2C-6.409758"></iframe></div>
+          <p style="margin-top:16px"><a class="btn btn-line btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.3826684,-6.409758" target="_blank" rel="noopener">Get directions</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="eyebrow" style="color:#fb923c">Contact</div>
+      <h2>Need something for the job?</h2>
+      <p class="sub">Phone the shop, or email your list and we'll get back to you.</p>
+      <div class="cgrid">
+        <a class="cbox" href="tel:+35318211286"><small>Call</small><b>01 821 1286</b><span>During opening hours</span></a>
+        <a class="cbox" href="mailto:supermikediy@gmail.com?subject=Enquiry%20from%20website"><small>Email</small><b>supermikediy@gmail.com</b><span>Send us your list or question</span></a>
+        <a class="cbox" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.3826684,-6.409758" target="_blank" rel="noopener"><small>Visit</small><b>Weaver's Row</b><span>Clonsilla Road, Dublin 15</span></a>
+      </div>
+      <form class="q" id="q">
+        <div><label for="n">Your name</label><input id="n" name="n" autocomplete="name" required></div>
+        <div><label for="p">Phone (optional)</label><input id="p" name="p" type="tel" autocomplete="tel"></div>
+        <div class="full"><label for="m">What do you need?</label><textarea id="m" name="m" required placeholder="e.g. 2 boxes of 4x40mm wood screws, wall plugs…"></textarea></div>
+        <div class="full"><button class="btn btn-acc" type="submit">Send by email</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div><b>Supermike</b> · Weaver's Row, Clonsilla Road, Clonsilla, Dublin 15</div>
+      <div>01 821 1286 · supermikediy@gmail.com</div>
+    </div>
+    <p class="credits" id="credits">CREDITS_PLACEHOLDER</p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-acc btn-sm" href="tel:+35318211286">Call</a>
+  <a class="btn btn-ghost btn-sm" href="mailto:supermikediy@gmail.com">Email</a>
+  <a class="btn btn-ghost btn-sm" href="#visit">Hours</a>
+</div>
+
+<script>
+(function(){
+  try{
+    var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Dublin'}));
+    var d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+    var row=document.querySelector('#hours tr[data-d="'+d+'"]');if(row)row.className='today';
+    var slots={0:[],6:[[480,900]]};var wk=[[450,780],[810,1020]];
+    var s=slots.hasOwnProperty(d)?slots[d]:wk;
+    var open=s.some(function(x){return m>=x[0]&&m<x[1]});
+    var el=document.getElementById('status');
+    el.textContent=open?'Open now':'Closed now';el.className='status '+(open?'open':'closed');
+  }catch(e){}
+  var f=document.getElementById('q');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var body='Name: '+f.n.value+'\nPhone: '+f.p.value+'\n\n'+f.m.value;
+    location.href='mailto:supermikediy@gmail.com?subject='+encodeURIComponent('Enquiry from '+f.n.value)+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
