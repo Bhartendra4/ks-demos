@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Blue Bakehouse Cafe | Bakery and cafe in Ōpōtiki</title>
+<meta name="description" content="Bakery goods, coffee and meals in midtown Ōpōtiki. 114 Church Street.">
+<style>
+:root{--ink:#12263f;--blue:#1f5fa8;--deep:#0f3560;--pale:#eaf2fa;--crust:#f2b34c;--mute:#50627a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+img{display:block;width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--crust);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.ribbon{background:var(--ink);color:#dce8f5;text-align:center;font-size:.8rem;padding:7px 14px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d9e4ef}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.logo{font:700 1.15rem Georgia,serif;text-decoration:none;color:var(--deep)}
+nav{display:flex;align-items:center;gap:24px}
+nav a{text-decoration:none;font-size:.95rem}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:650;text-decoration:none;background:var(--crust);color:var(--ink)}
+.btn:hover{background:#ffc566}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.line:hover{background:#ffffff22}
+nav .btn{padding:9px 16px}
+.hero{background:var(--deep);color:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.hero>div{padding:72px 48px 72px max(20px,calc((100vw - 1080px)/2));align-self:center}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.4rem)}
+.hero p{margin:20px 0 28px;max-width:34ch;font-size:1.15rem;color:#d8e6f4}
+.hero img{height:100%;object-fit:cover}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+section{padding:80px 0}
+.lead{color:var(--mute);max-width:56ch;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.cards img{aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.cards h3{font-size:1.45rem;margin:18px 0 6px}
+.cards p{color:var(--mute)}
+.visit{background:var(--pale)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+dl{margin-top:24px}
+dt{font-weight:650;margin-top:18px}
+dd{margin:0;color:var(--mute);overflow-wrap:anywhere}
+.today{align-self:start;background:#fff;border-radius:12px;padding:32px}
+.today p{margin:12px 0 22px;color:var(--mute)}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:.95rem}
+input,textarea{width:100%;font:inherit;padding:12px;border:1px solid #8da3ba;border-radius:8px;margin-top:5px;color:inherit;background:#fff}
+button{border:0;font:inherit;cursor:pointer;justify-self:start}
+footer{background:var(--ink);color:#c5d5e6;padding:36px 0 96px;font-size:.88rem}
+footer p+p{margin-top:12px}
+.bar{display:none}
+@media(max-width:800px){
+nav{display:none}
+.hero{grid-template-columns:1fr;min-height:0}
+.hero>div{padding:44px 20px;order:2}
+.hero img{height:270px}
+section{padding:56px 0}
+.cards,.two{grid-template-columns:1fr}
+.two{gap:36px}
+.bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:6;background:#fff;border-top:1px solid #d9e4ef;padding:9px 12px;gap:10px}
+.bar a{text-align:center;padding:11px}
+.bar .dir{background:var(--deep);color:#fff}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for The Blue Bakehouse Cafe</div>
+<header><div class="wrap">
+<a class="logo" href="#top">The Blue Bakehouse Cafe</a>
+<nav aria-label="Main"><a href="#food">Food &amp; coffee</a><a href="#visit">Visit</a><a href="#contact">Contact</a><a class="btn" href="tel:+64278009033">Call us</a></nav>
+</div></header>
+<main id="top">
+<div class="hero">
+<div><h1>The Blue Bakehouse Cafe</h1>
+<p>Kia ora, Ōpōtiki. Good baking, coffee and meals at a reasonable price, right in midtown.</p>
+<div class="row"><a class="btn" href="tel:+64278009033">Call 027 800 9033</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=114+Church+Street+Opotiki+3122+New+Zealand" target="_blank" rel="noopener">Get directions</a></div></div>
+<img src="img/hero.jpg" alt="Golden crusty bread rolls stacked together">
+</div>
+<section id="food"><div class="wrap">
+<h2>What we make</h2>
+<p class="lead">Come in for a quick bite or sit down for a meal. Ask at the counter for today's selection and prices.</p>
+<div class="cards">
+<article><img src="img/bakery.jpg" loading="lazy" alt="Two loaves of bread on a cooling rack"><h3>From the bakery</h3><p>Bakery goods to eat here or take home. Price on request.</p></article>
+<article><img src="img/coffee.jpg" loading="lazy" alt="Cup of coffee with latte art"><h3>Coffee</h3><p>A hot cup to go with your baking, or to take with you. Price on request.</p></article>
+<article><img src="img/meals.jpg" loading="lazy" alt="Cooked breakfast with eggs, bacon and tomato"><h3>Meals</h3><p>Something more filling when you have time to sit down. Price on request.</p></article>
+</div></div></section>
+<section id="visit" class="visit"><div class="wrap two">
+<div><h2>Find us on Church Street</h2>
+<dl><dt>Address</dt><dd>114 Church Street, Ōpōtiki 3122, New Zealand</dd>
+<dt>Phone</dt><dd><a href="tel:+64278009033">+64 27 800 9033</a></dd>
+<dt>Email</dt><dd><a href="mailto:idangnov@gmail.com">idangnov@gmail.com</a></dd>
+<dt>Collection</dt><dd>In-store collection available</dd></dl></div>
+<div class="today"><h3>Opening hours</h3><p>Your weekly hours will go here. Until then, please call or check Facebook for today's times and holiday closures.</p>
+<div class="row"><a class="btn" href="tel:+64278009033">Call for today's hours</a><a class="btn" style="background:var(--pale)" href="https://www.facebook.com/people/The-blue-bakehouse-cafe-opotiki/100054512858594/" target="_blank" rel="noopener">Facebook</a></div></div>
+</div></section>
+<section id="contact"><div class="wrap two">
+<div><h2>Ask us or order ahead</h2><p class="lead">Need baking for a group, or want something put aside? Write your message and it will open in your email app, ready to send.</p></div>
+<form id="f"><label>Your name<input name="name" autocomplete="name" required></label>
+<label>What would you like?<textarea name="msg" rows="4" required></textarea></label>
+<button class="btn">Open in email</button></form>
+</div></section>
+</main>
+<footer><div class="wrap"><p>The Blue Bakehouse Cafe, 114 Church Street, Ōpōtiki</p>
+<p>Sample photos: <a href="https://www.flickr.com/photos/26406919@N00/4511498998" rel="noopener">Real food - fresh bread</a> by Unhindered by Talent (<a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">CC BY-SA 2.0</a>) · <a href="https://www.flickr.com/photos/11018968@N00/8597067925" rel="noopener">Loaves</a> by Editor B (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>) · <a href="https://www.flickr.com/photos/34948727@N00/17350959312" rel="noopener">Flat white coffee at Axil Coffee in Hawthorn</a> by ultrakml (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Brickendon_The_Farmers_Boy_pub_fried_breakfast_Hertfordshire_England_01.jpg" rel="noopener">Brickendon The Farmers Boy pub fried breakfast Hertfordshire England 01</a> by Acabashi (<a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>). Photos were resized. Real photos of your business will replace these.</p></div></footer>
+<div class="bar"><a class="btn" href="tel:+64278009033">Call</a><a class="btn dir" href="https://www.google.com/maps/search/?api=1&amp;query=114+Church+Street+Opotiki+3122+New+Zealand" target="_blank" rel="noopener">Directions</a></div>
+<script>
+document.getElementById('f').addEventListener('submit',function(ev){
+ev.preventDefault();
+var d=new FormData(this);
+location.href='mailto:idangnov@gmail.com?subject='+encodeURIComponent('Website enquiry from '+d.get('name'))+'&body='+encodeURIComponent(d.get('msg'));
+});
+</script>
+</body>
+</html>
