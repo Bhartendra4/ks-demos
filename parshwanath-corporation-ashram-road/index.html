@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Parshwanath Corporation | Homes and commercial spaces in Ahmedabad since 1967</title>
+<meta name="description" content="Parshwanath Corporation builds homes, townships and commercial spaces across Ahmedabad and Adalaj. Ongoing project: Parshwanath Emerald, 2 BHK homes at Adalaj.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b3272d'/%3E%3Cpath d='M7 16l9-8 9 8v9H7z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#22252a;--soft:#5b6068;--paper:#fff;--stone:#f3f1ed;--line:#dcd8d0;--red:#b3272d;--redd:#8f1d22;--serif:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 17px/1.6 var(--sans);color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,2.7rem)}
+h3{font-size:1.25rem}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:clamp(60px,9vw,108px) 0}
+.ribbon{background:var(--ink);color:#fff;text-align:center;font-size:.82rem;padding:8px 14px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
+.logo{text-decoration:none;font:700 1.12rem/1.15 var(--sans);letter-spacing:.01em}
+.logo small{display:block;font-weight:500;font-size:.76rem;color:var(--soft)}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;font-size:.96rem;font-weight:500}
+nav a:not(.btn):hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 22px;border:1.5px solid var(--red);background:var(--red);color:#fff;border-radius:4px;font:600 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .18s}
+.btn:hover{background:var(--redd)}
+.btn.line{background:transparent;border-color:currentColor;color:var(--ink)}
+.btn.line:hover{background:var(--stone)}
+:focus-visible{outline:3px solid #e39a3b;outline-offset:2px}
+#menu{display:none}
+.hero{padding:0;background:var(--stone)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:600px}
+.ht{padding:72px 56px 72px max(20px,calc((100vw - 1160px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.gu{font-size:1.35rem;color:var(--red);font-weight:600;margin-bottom:12px}
+h1{font-size:clamp(2.2rem,4.3vw,3.3rem);letter-spacing:-.015em}
+.ht p.l{font-size:1.13rem;color:var(--soft);margin:20px 0 30px;max-width:33em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hi{position:relative;min-height:320px}
+.hi img{position:absolute;inset:0;object-position:60% 50%}
+.now{position:absolute;left:0;bottom:0;background:#fff;padding:20px 26px;text-decoration:none;max-width:320px}
+.now b{display:block;font:600 1.3rem var(--serif)}
+.now span{font-size:.94rem;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:start}
+.lead{color:var(--soft);margin-top:16px;max-width:60ch}
+.pic{aspect-ratio:4/3;overflow:hidden;border-radius:4px}
+.addr{margin:22px 0;padding:16px 0;border-block:1px solid var(--line);font-size:.98rem}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:.98rem}
+.ticks li{padding-left:22px;position:relative}
+.ticks li:before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;background:var(--red)}
+.specs{margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.specs div{border-top:1px solid var(--line);padding:16px 0 20px}
+.specs dt{font-weight:600}.specs dd{margin:3px 0 0;color:var(--soft);font-size:.96rem}
+.stone{background:var(--stone)}
+.types{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin-top:40px}
+.types article{display:flex;flex-direction:column}
+.types .pic{aspect-ratio:auto;height:330px;margin-bottom:18px}
+.types p{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 20px}
+.chips button{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:#fff;border-radius:4px;font:500 .96rem var(--sans);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:.9rem;font-weight:600;color:var(--soft)}
+th,td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line)}
+td:first-child{font:600 1.08rem/1.35 var(--serif)}
+@media(max-width:520px){th,td{font-size:.94rem;padding-right:0}td:first-child{font-size:1rem}td:nth-child(2),th:nth-child(2){padding-left:10px}}
+.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:0;padding-left:16px}
+.dark{background:var(--ink);color:#fff}
+.dark .lead{color:#c3c6cb}
+.time{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+.time li{border-top:3px solid var(--red);padding-top:16px;color:#d5d7db;font-size:.99rem}
+.time b{display:block;font:600 1.9rem var(--serif);color:#fff;margin-bottom:6px}
+.why{display:grid;gap:26px}
+.why p{color:var(--soft);margin-top:5px}
+form{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(20px,4vw,34px);display:grid;gap:16px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+input,select,textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid #a9a59d;border-radius:4px;font:400 1rem var(--sans);color:var(--ink);background:#fff}
+.ok{background:#e9f3ea;color:#1d5127;padding:13px 15px;border-radius:4px}
+.cl{list-style:none;padding:0;margin-top:26px}
+.cl li{padding:14px 0;border-top:1px solid var(--line)}
+.cl span{display:block;font-size:.9rem;color:var(--soft)}
+.cl a{font-weight:600;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 34px 18px 0;font:600 1.12rem var(--serif);list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:6px;top:13px;font:400 1.6rem/1.2 var(--sans);color:var(--red)}
+details[open] summary:after{content:"\2212"}
+details p{padding:0 0 20px;color:var(--soft);max-width:65ch}
+footer{background:var(--ink);color:#c3c6cb;padding:44px 0 50px;font-size:.92rem}
+footer b{color:#fff}footer p+p{margin-top:12px}
+.mob{display:none}
+@media(max-width:900px){
+ #menu{display:inline-flex;min-height:44px;padding:8px 16px}
+ nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}nav a:not(.btn){padding:13px 0;border-bottom:1px solid var(--line)}nav .btn{margin-top:16px}
+ .hg{grid-template-columns:1fr;min-height:0}.hi{order:-1;height:340px}.ht{padding:38px 20px 52px}
+ .two,.types{grid-template-columns:1fr}.specs{grid-template-columns:1fr 1fr}.time{grid-template-columns:1fr 1fr}
+ .mob{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;inset:auto 0 0;z-index:30;background:#fff;border-top:1px solid var(--line)}
+ .mob a{min-height:54px;display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:.96rem}
+ .mob a:last-child{background:var(--red);color:#fff}
+ footer{padding-bottom:100px}
+}
+@media(max-width:520px){.specs,.ticks{grid-template-columns:1fr}.types .pic{height:240px}.acts .btn{width:100%}.now{padding:14px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Demo design by KS Digital Studio — for Parshwanath Corporation</div>
+<header><div class="w bar">
+ <a class="logo" href="#top">Parshwanath Corporation<small>Building in Ahmedabad since 1967</small></a>
+ <button class="btn line" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav"><a href="#emerald">Emerald, Adalaj</a><a href="#spaces">Homes &amp; offices</a><a href="#completed">Completed projects</a><a href="#history">Our history</a><a class="btn" href="#enquire">Book a site visit</a></nav>
+</div></header>
+<main id="top">
+<section class="hero"><div class="hg">
+ <div class="ht">
+  <p class="gu" lang="gu">ઘરનું ઘર</p>
+  <h1>A home of your own, from a builder Ahmedabad knows.</h1>
+  <p class="l">Parshwanath has built homes, townships and commercial spaces across the city since 1967. Our ongoing project is Parshwanath Emerald at Adalaj.</p>
+  <div class="acts"><a class="btn" href="#enquire">Book a site visit</a><a class="btn line" href="https://wa.me/919712088888">WhatsApp us</a></div>
+ </div>
+ <div class="hi"><img src="img/hero.jpg" alt="Apartment building with rows of balconies under a clear blue sky (sample photo)"><a class="now" href="#emerald"><b>Parshwanath Emerald</b><span>2 BHK homes at Adalaj. See the details</span></a></div>
+</div></section>
+
+<section id="emerald"><div class="w">
+ <div class="two">
+  <div><h2>Parshwanath Emerald, Adalaj</h2>
+   <p class="lead">2 BHK homes on the Ahmedabad–Kalol Highway, next to our own Parshwanath Royal Residency.</p>
+   <p class="addr">Opp. Petrol Pump, B/h. Shreenath Residency, B/s. Parshwanath Royal Residency, Ahmedabad–Kalol Highway, Adalaj 382421</p>
+   <div class="acts"><a class="btn" href="#enquire" data-i="Parshwanath Emerald, 2 BHK">Ask for price and availability</a><a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Parshwanath+Royal+Residency+Adalaj">Directions</a></div>
+   <ul class="ticks"><li>Children's play area</li><li>Landscaped common plot</li><li>Paved parking</li><li>Internal roads with street lights</li><li>Main gate and compound wall</li><li>Security</li></ul>
+  </div>
+  <div class="pic"><img src="img/living.jpg" loading="lazy" alt="Bright living room with a grey sofa and wooden table (sample photo)"></div>
+ </div>
+ <dl class="specs">
+  <div><dt>Flooring</dt><dd>Vitrified flooring in all rooms</dd></div>
+  <div><dt>Kitchen</dt><dd>Granite platform with stainless steel sink, glazed tiles up to lintel level</dd></div>
+  <div><dt>Toilets</dt><dd>Glazed wall tiles, branded sanitary ware and fittings</dd></div>
+  <div><dt>Doors and windows</dt><dd>Laminated main door, fully glazed aluminium sliding windows</dd></div>
+  <div><dt>Electrical</dt><dd>Concealed copper wiring with branded switches</dd></div>
+  <div><dt>Walls and terrace</dt><dd>Smooth plaster with putty inside, apex paint outside, waterproofed china mosaic terrace</dd></div>
+ </dl>
+</div></section>
+
+<section class="stone" id="spaces"><div class="w">
+ <h2>Homes to live in, offices to work from</h2>
+ <div class="types">
+  <article><div class="pic"><img src="img/kitchen.jpg" loading="lazy" alt="Modern fitted kitchen with a window (sample photo)"></div><h3>Homes</h3><p>Flats, tenements, bungalows and full townships, from Naroda and Odhav to Chandkheda and Adalaj.</p></article>
+  <article><div class="pic"><img src="img/office.jpg" loading="lazy" alt="Office desk beside large windows (sample photo)"></div><h3>Commercial</h3><p>Office and business spaces, including Parshwanath Business Park and Parshwanath Esquare at Prahladnagar.</p></article>
+ </div>
+</div></section>
+
+<section id="completed"><div class="w">
+ <h2>Find a Parshwanath project near you</h2>
+ <p class="lead">A selection of completed projects. Choose an area to see what we have built there.</p>
+ <div class="chips" id="chips" role="group" aria-label="Filter by area"></div>
+ <table><thead><tr><th scope="col">Project</th><th scope="col">Area</th><th scope="col" class="n">Units</th><th scope="col" class="n">Year</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+
+<section class="dark" id="history"><div class="w">
+ <h2>Since 1967</h2>
+ <p class="lead">It started with one twin-tenement society in Sabarmati.</p>
+ <ol class="time">
+  <li><b>1967</b>Varahi, our first residential society, at D-Cabin, Sabarmati.</li>
+  <li><b>1975</b>Our first township of 1,000 tenements, at Jantanagar, Ramol, with a hire-purchase instalment system.</li>
+  <li><b>1978</b>Our first industrial estate of sheds and godowns, at Naroda.</li>
+  <li><b>1985</b>Parshwanath Housing Finance Corporation Ltd. is established.</li>
+ </ol>
+</div></section>
+
+<section><div class="w two">
+ <h2>Buying a home should feel clear at every step</h2>
+ <div class="why">
+  <div><h3>See it before you decide</h3><p>Visit the site, walk the location and ask your questions in person.</p></div>
+  <div><h3>Look at our earlier work</h3><p>Completed projects stand across the city, so you can go and see how they have lasted.</p></div>
+  <div><h3>Talk to us directly</h3><p>Call, WhatsApp or visit our Ashram Road office.</p></div>
+ </div>
+</div></section>
+
+<section class="stone" id="enquire"><div class="w two">
+ <div><h2>Book a site visit</h2><p class="lead">Tell us what you are looking for and our team will call you back.</p>
+  <ul class="cl">
+   <li><span>Marketing</span><a href="tel:+917927540848">+91 79 2754 0848</a></li>
+   <li><span>WhatsApp</span><a href="https://wa.me/919712088888">+91 97120 88888</a></li>
+   <li><span>Email</span><a href="mailto:marketing@parshwanath.co.in">marketing@parshwanath.co.in</a></li>
+   <li><span>Office</span>50, Third Floor, Harsiddha Chambers, Income Tax Cross Roads, Ashram Road, Ahmedabad 380014<br><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Harsiddha+Chambers+Income+Tax+Cross+Roads+Ahmedabad">Open in Google Maps</a></li>
+  </ul></div>
+ <form id="f">
+  <label>Your name<input name="name" autocomplete="name" required></label>
+  <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ \-]{10,16}" title="Enter a mobile number with at least 10 digits"></label>
+  <label>I am interested in<select name="i" id="i"><option>Parshwanath Emerald, 2 BHK</option><option>Commercial space</option><option>Becoming a channel partner</option><option>Something else</option></select></label>
+  <label>Preferred visit date<input name="d" type="date"></label>
+  <label>Message (optional)<textarea name="m" rows="3"></textarea></label>
+  <button class="btn">Request a call back</button>
+  <p class="ok" id="ok" role="status" hidden>This is a demo form, so nothing was sent. On the live website, this enquiry would reach your sales team.</p>
+ </form>
+</div></section>
+
+<section><div class="w two">
+ <h2>Questions buyers ask</h2>
+ <div>
+  <details open><summary>Where is Parshwanath Emerald?</summary><p>On the Ahmedabad–Kalol Highway at Adalaj, beside Parshwanath Royal Residency and opposite the petrol pump.</p></details>
+  <details><summary>What size homes are available?</summary><p>Emerald offers 2 BHK homes. Please contact our marketing team for current availability, layouts and prices.</p></details>
+  <details><summary>How do I arrange a site visit?</summary><p>Fill in the form above with a preferred date, or call or WhatsApp us.</p></details>
+  <details><summary>Where can I check the RERA registration?</summary><p>The project's RERA number and a link to the Gujarat RERA portal will be placed here on the final website.</p></details>
+  <details><summary>Do you work with channel partners?</summary><p>Yes. Choose “Becoming a channel partner” in the enquiry form and our team will get in touch.</p></details>
+ </div>
+</div></section>
+</main>
+<footer><div class="w">
+ <p><b>Parshwanath Corporation</b><br>50, Third Floor, Harsiddha Chambers, Income Tax Cross Roads, Ashram Road, Ahmedabad 380014</p>
+ <p>Sample photos: <a href="https://commons.wikimedia.org/wiki/File:Apartment_Building_in_Lyon.jpg">“Apartment Building in Lyon”</a> by Victor Grigas (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, resized); <a href="https://www.rawpixel.com/image/5915137/image-light-public-domain-plants">“Free modern living room interior”</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>); <a href="https://www.rawpixel.com/image/5912749/image-public-domain-kitchen-interior">“Free modern kitchen interior image”</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>); <a href="https://www.rawpixel.com/image/5916279/photo-image-background-design-public-domain">“Home Office, Interior design”</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>). Real photos of your business will replace these.</p>
+ <p>Demo design by KS Digital Studio. This is a design preview, not the official website.</p>
+</div></footer>
+<div class="mob"><a href="tel:+917927540848">Call</a><a href="https://wa.me/919712088888">WhatsApp</a><a href="#enquire">Site visit</a></div>
+<script>
+const P=[["Parshwanath Business Park","Prahladnagar",133,2010],["Parshwanath Om Residency","Adalaj",234,2009],["Parshwanath Atlantis Park","Sughad",918,2009],["Parshwanath Esquare","Prahladnagar",48,2008],["Parshwanath Homes","Adalaj",109,2008],["Parshwanath Metro City","Chandkheda",390,2007],["Parshwanath Royal Residency","Adalaj",192,2006],["Kalptarupark Flats","Naroda",129,2003],["Rajvilas Bungalows","Satellite",28,2003],["Parshwanath Township Vi. 1, 2","Naroda",1189,1990],["New Kamalkunj (Paras)","Chandkheda",171,1990],["Parshwanath Towers","Memnagar",223,1988]];
+const $=s=>document.querySelector(s),areas=["All areas",...new Set(P.map(p=>p[1]))];
+function show(a){$("#rows").innerHTML=P.filter(p=>a==="All areas"||p[1]===a).map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td class="n">${p[2].toLocaleString("en-IN")}</td><td class="n">${p[3]}</td></tr>`).join("");document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===a))}
+areas.forEach(a=>{const b=document.createElement("button");b.type="button";b.textContent=a;b.onclick=()=>show(a);$("#chips").append(b)});show("All areas");
+const nav=$("#nav"),m=$("#menu"),tg=o=>{nav.classList.toggle("open",o);m.setAttribute("aria-expanded",o);m.textContent=o?"Close":"Menu"};
+m.onclick=()=>tg(!nav.classList.contains("open"));nav.onclick=e=>{if(e.target.closest("a"))tg(false)};
+document.querySelectorAll("[data-i]").forEach(a=>a.onclick=()=>{$("#i").value=a.dataset.i});
+$("#f").onsubmit=e=>{e.preventDefault();$("#ok").hidden=false};
+</script>
+</body></html>
