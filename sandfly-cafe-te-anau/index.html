@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sandfly Cafe | Coffee, breakfast and lunch in Te Anau</title>
+<meta name="description" content="Licensed corner cafe at 9 The Lane, Te Anau. Coffee, breakfast, lunch and takeaways from 7am.">
+<style>
+:root{--ink:#1d2a2b;--teal:#0f6470;--deep:#0b3f47;--mist:#e6f1f1;--sun:#f4b942;--mute:#516365;--line:#cfdedf}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.6 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{line-height:1.1;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.5vw,2.9rem)}
+img{display:block;width:100%;object-fit:cover}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.ribbon{background:var(--ink);color:#d9e8e8;text-align:center;font-size:.8rem;padding:7px 14px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:16px}
+.logo{font-weight:700;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;color:var(--deep)}
+nav{display:none}
+.btn{display:inline-block;padding:13px 22px;border:0;border-radius:99px;font:inherit;font-weight:650;text-decoration:none;text-align:center;background:var(--sun);color:var(--ink);cursor:pointer}
+.btn:hover{background:#ffcb61}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffffb0}
+.btn.alt:hover{background:#ffffff1f}
+.hero{background:var(--deep);color:#fff}
+.hero img{height:300px;object-position:20% 60%}
+.hero .copy{padding:36px 20px 48px}
+.hero h1{font-size:clamp(2.7rem,7vw,5rem)}
+.hero p{margin:18px 0 26px;font-size:1.15rem;max-width:36ch;color:#d5e8e9}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.open{display:inline-block;margin-top:24px;font-size:.95rem;color:#d5e8e9}
+section{padding:60px 0}
+.lead{color:var(--mute);max-width:58ch;margin-top:14px}
+.food{display:grid;gap:36px;margin-top:36px}
+.food img{aspect-ratio:3/2;border-radius:14px}
+.food h3{font-size:1.5rem;margin:18px 0 6px}
+.food p{color:var(--mute)}
+.early{background:var(--sun)}
+.early .wrap{display:grid;gap:22px}
+.early p{max-width:54ch;margin-top:12px}
+.early .btn{background:var(--ink);color:#fff;justify-self:start}
+.early .btn:hover{background:var(--deep)}
+.two{display:grid;gap:40px}
+dl{margin-top:22px}
+dt{font-weight:650;margin-top:16px}
+dd{margin:0;color:var(--mute);overflow-wrap:anywhere}
+.map{background:var(--mist);border-radius:14px;padding:30px;align-self:start}
+.map p{margin:12px 0 20px;color:var(--mute)}
+#contact{background:var(--mist)}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:.95rem}
+input,textarea{width:100%;font:inherit;color:inherit;padding:12px;margin-top:5px;border:1px solid #7f9698;border-radius:10px;background:#fff}
+form .btn{justify-self:start}
+footer{background:var(--ink);color:#c4d5d6;padding:36px 0 104px;font-size:.88rem;overflow-wrap:anywhere}
+footer p+p{margin-top:12px}
+.bar{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:9px 12px;background:#fff;border-top:1px solid var(--line)}
+.bar .btn{padding:11px}
+.bar .dir{background:var(--teal);color:#fff}
+@media(min-width:820px){
+nav{display:flex;align-items:center;gap:26px}
+nav a{text-decoration:none}
+nav .btn{padding:9px 18px}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;min-height:600px}
+.hero .copy{align-self:center;padding:64px 48px 64px max(20px,calc((100vw - 1080px)/2))}
+.hero img{height:100%;order:2}
+section{padding:92px 0}
+.food{grid-template-columns:1.35fr 1fr;gap:36px 44px}
+.food article:first-child{grid-row:span 2}
+.food article:first-child img{aspect-ratio:4/5}
+.early .wrap{grid-template-columns:1fr auto;align-items:center}
+.early{padding:60px 0}
+.two{grid-template-columns:1fr 1fr;gap:64px}
+.bar{display:none}
+footer{padding-bottom:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<div class="ribbon">Demo design by KS Digital Studio — for Sandfly Cafe</div>
+<header><div class="wrap">
+<a class="logo" href="#top">Sandfly Cafe</a>
+<nav aria-label="Main"><a href="#food">Food &amp; coffee</a><a href="#visit">Visit</a><a href="#contact">Contact</a><a class="btn" href="tel:+6432499529">Call 03 249 9529</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<img src="img/hero.jpg" alt="Latte with heart pattern in a teal cup on a timber table" width="1600" height="1068">
+<div class="copy">
+<h1>Sandfly Cafe, Te Anau</h1>
+<p>Coffee, breakfast and lunch in a sunny corner at the top end of town. Stay a while, or take it with you into Fiordland.</p>
+<div class="row"><a class="btn" href="tel:+6432499529">Call the cafe</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=Sandfly+Cafe+9+The+Lane+Te+Anau" target="_blank" rel="noopener">Get directions</a></div>
+<span class="open" id="open">Open from 7:00am</span>
+</div>
+</div>
+
+<section id="food"><div class="wrap">
+<h2>Good coffee, homestyle food</h2>
+<p class="lead">Take a table inside or sit out in the sun. The cafe is licensed too, if the day’s walking is already done.</p>
+<div class="food">
+<article><img src="img/breakfast.jpg" alt="Eggs Benedict on a plate" loading="lazy"><h3>Breakfast and lunch</h3><p>A proper plate before the road to Milford Sound, or a slow lunch when you are back. Ask for today’s menu and prices.</p></article>
+<article><img src="img/coffee.jpg" alt="Hands holding a cappuccino with latte art" loading="lazy"><h3>Coffee</h3><p>Made the way you like it, from the first cup at 7am. Dine in or takeaway.</p></article>
+<article><img src="img/baking.jpg" alt="Scone filled with red jam" loading="lazy"><h3>Homestyle treats</h3><p>Something sweet with your coffee, or something for the daypack. See what is in the cabinet today.</p></article>
+</div>
+</div></section>
+
+<section class="early"><div class="wrap">
+<div><h2>Early start for Milford Sound?</h2><p>The doors open at 7:00am, so you can have breakfast here or pick up coffee and food for the drive.</p></div>
+<a class="btn" href="tel:+6432499529">Call 03 249 9529</a>
+</div></section>
+
+<section id="visit"><div class="wrap two">
+<div>
+<h2>Find us on The Lane</h2>
+<dl>
+<dt>Address</dt><dd>9 The Lane, Te Anau 9600</dd>
+<dt>Hours</dt><dd>7:00am – 4:30pm, every day. Hours can change on public holidays, so call to check.</dd>
+<dt>Seating</dt><dd>Indoor and outdoor</dd>
+<dt>Takeaway</dt><dd>Coffee and food to go</dd>
+</dl>
+</div>
+<div class="map">
+<h3>Top end of town</h3>
+<p>A cosy corner cafe with outdoor seats that catch the sun all day.</p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sandfly+Cafe+9+The+Lane+Te+Anau" target="_blank" rel="noopener">Open in Google Maps</a>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap two">
+<div>
+<h2>Get in touch</h2>
+<p class="lead">Coming with a group, or have a question about the menu? Send a note or give us a ring.</p>
+<dl>
+<dt>Phone</dt><dd><a href="tel:+6432499529">03 249 9529</a></dd>
+<dt>Email</dt><dd><a href="mailto:thefoxs@xtra.co.nz">thefoxs@xtra.co.nz</a></dd>
+<dt>Facebook</dt><dd><a href="https://www.facebook.com/people/Sandfly-Cafe/100063619539706/" target="_blank" rel="noopener">Sandfly Cafe</a></dd>
+</dl>
+</div>
+<form id="form">
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Message<textarea name="msg" rows="5" required></textarea></label>
+<button class="btn">Write the email</button>
+<p class="lead" style="margin:0;font-size:.9rem">This opens your email app with the message ready to send.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>Sandfly Cafe, 9 The Lane, Te Anau 9600</p>
+<p>Sample photos: <a href="https://commons.wikimedia.org/wiki/File:Blue_coffee_cup_(Unsplash).jpg">Blue coffee cup (Unsplash)</a> by rawpixel.com rawpixel (<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>); <a href="https://www.flickr.com/photos/10559879@N00/4186910695">Eggs Benedict - Servery and Spoon AUD13.50</a> by avlxyz (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:A_person_holds_a_cup_of_cappuccino_featuring_intricate_latte_art,_sitting_at_a_caf%C3%A9_table.jpg">A person holds a cup of cappuccino featuring intricate latte art, sitting at a c</a> by Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Lemon_Scone_with_Jam_(6849605425).jpg">Lemon Scone with Jam (6849605425)</a> by Benson Kua from Toronto, Canada (<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>). Real photos of your business will replace these.</p>
+</div></footer>
+<div class="bar"><a class="btn" href="tel:+6432499529">Call</a><a class="btn dir" href="https://www.google.com/maps/search/?api=1&amp;query=Sandfly+Cafe+9+The+Lane+Te+Anau" target="_blank" rel="noopener">Directions</a></div>
+<script>
+(function(){
+var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Pacific/Auckland',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':');
+var m=p[0]*60+ +p[1];
+document.getElementById('open').textContent=m<420?'Opens at 7:00am':m<990?'Usually open now, until 4:30pm':'Opens again at 7:00am';
+document.getElementById('form').addEventListener('submit',function(e){
+e.preventDefault();var f=e.target.elements;
+location.href='mailto:thefoxs@xtra.co.nz?subject='+encodeURIComponent('Message from '+f.name.value)+'&body='+encodeURIComponent(f.msg.value);
+});
+})();
+</script>
+</body>
+</html>
